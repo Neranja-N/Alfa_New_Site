@@ -54,7 +54,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.4"
+          php-version: "8.3"
           extensions: pdo_mysql, mbstring, gd, intl, zip, sodium
 
       - name: Install Production Composer Dependencies & Bundle vendor.zip
@@ -73,6 +73,7 @@ jobs:
           username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           protocol: ftps
+          timeout: 300000
           local-dir: apps/api/
           server-dir: ${{ vars.API_FTP_DIR || '/domains/alfa.lk/public_html/api/' }}
           exclude: |
