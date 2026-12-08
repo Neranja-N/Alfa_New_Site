@@ -2,9 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  experimental: {
-    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
-  },
+  ...(process.platform === "win32"
+    ? {
+        experimental: {
+          turbopackPluginRuntimeStrategy: "forceWorkerThreads" as const,
+        },
+      }
+    : {}),
   images: {
     unoptimized: true,
     remotePatterns: [

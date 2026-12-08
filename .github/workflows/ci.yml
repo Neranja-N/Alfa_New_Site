@@ -36,7 +36,7 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_API_URL: https://api.alfa.lk
-          NEXT_PUBLIC_SITE_URL: https://dev.alfa.lk
+          NEXT_PUBLIC_SITE_URL: https://new.alfa.lk
 
   admin-build:
     runs-on: ubuntu-latest
@@ -52,4 +52,4 @@ jobs:
       - run: npm run build
         env:
           VITE_API_URL: https://api.alfa.lk
-          VITE_STOREFRONT_URL: https://dev.alfa.lk
+          VITE_STOREFRONT_URL: https://new.alfa.lk

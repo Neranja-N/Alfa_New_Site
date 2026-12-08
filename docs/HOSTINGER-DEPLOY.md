@@ -4,9 +4,9 @@ All three apps live cleanly inside the `alfa-platform` Git repository and deploy
 
 | Subdomain | App Folder | Hostinger Deployment Type |
 |---|---|---|
-| `api.alfa.lk` | `apps/api` | PHP 8.4 Website (Document Root → `apps/api/public`) + MySQL/MariaDB |
-| `dev.alfa.lk` | `apps/storefront` | Hostinger **Web App** (Next.js SSR preset, Node.js 22 LTS) |
-| `admin.alfa.lk` | `apps/admin` | Static React SPA (`npm run build` → `apps/admin/dist`) |
+| `api.alfa.lk` | `apps/api` | PHP 8.4 Website (`/domains/alfa.lk/public_html/api`) + MySQL |
+| `new.alfa.lk` | `apps/storefront` | Hostinger **Web App** (Next.js SSR preset, Node.js 22 LTS, `/domains/new.alfa.lk/public_html`) |
+| `admin.alfa.lk` | `apps/admin` | Static React SPA (`/domains/alfa.lk/public_html/admin`) |
 
 ---
 

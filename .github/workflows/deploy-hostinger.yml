@@ -7,7 +7,7 @@ on:
 
 concurrency:
   group: hostinger-ftp-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy-admin:
@@ -26,7 +26,7 @@ jobs:
         working-directory: apps/admin
         env:
           VITE_API_URL: https://api.alfa.lk
-          VITE_STOREFRONT_URL: https://dev.alfa.lk
+          VITE_STOREFRONT_URL: https://new.alfa.lk
         run: |
           npm ci
           npm run build

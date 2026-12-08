@@ -2,7 +2,7 @@ export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://dev.alfa.lk";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://new.alfa.lk";
 
 export function mediaUrl(path?: string | null): string {
   if (!path) return "/brand/logo-white.png";
