@@ -14,40 +14,57 @@ import {
   Award,
   Play,
   Pause,
-  Sparkles,
 } from "lucide-react";
 import { mediaUrl } from "@/lib/api";
 import type { HeroSlide } from "@/types";
 
-const STUDIO_VISUALS = [
-  "/hero/hero-ups.jpg",
-  "/hero/hero-ups.jpg",
-  "/hero/hero-battery.jpg",
-  "/hero/hero-solar.jpg",
-];
+interface RealProductStage {
+  primary: string;
+  secondary?: string;
+  primaryAlt: string;
+  secondaryAlt?: string;
+  spotlight: string;
+  specs: Array<{ label: string; value: string }>;
+}
 
-const SLIDE_SPECS: Array<Array<{ label: string; value: string }>> = [
-  [
-    { label: "Topology", value: "True Online 0ms" },
-    { label: "Efficiency", value: "98.5% ECO" },
-    { label: "Coverage", value: "Islandwide LK" },
-  ],
-  [
-    { label: "Series", value: "Neo Plus 1–10kVA" },
-    { label: "Power Factor", value: "0.99 APFC" },
-    { label: "Input Range", value: "110–300V AC" },
-  ],
-  [
-    { label: "Range", value: "5Ah – 100Ah" },
-    { label: "Chemistry", value: "AGM / VRLA" },
-    { label: "Program", value: "Battery Buy-Back" },
-  ],
-  [
-    { label: "Waveform", value: "Pure Sine Wave" },
-    { label: "Isolation", value: "1–10kVA 1Ø / 3Ø" },
-    { label: "Warranty", value: "Official Alfa" },
-  ],
-];
+const REAL_PRODUCT_STAGES: Record<number, RealProductStage> = {
+  1: {
+    primary: "/hero/alfa-ups-tower.webp",
+    secondary: "/hero/alfa-ups-3kva.webp",
+    primaryAlt: "Alfa Energy Neo Plus 10KVA Online UPS",
+    secondaryAlt: "Alfa Energy Neo Plus 3KVA Online UPS",
+    spotlight: "rgba(56, 189, 248, 0.34)",
+    specs: [
+      { label: "Series", value: "Neo Plus 1–10kVA" },
+      { label: "Efficiency", value: "98.5% ECO Mode" },
+      { label: "Transfer Time", value: "0 ms Double Conv." },
+    ],
+  },
+  2: {
+    primary: "/hero/alfa-battery-stack.webp",
+    secondary: "/hero/alfa-battery-black.webp",
+    primaryAlt: "Alfa Energy VRLA Battery Bank",
+    secondaryAlt: "Alfa Energy Deep Cycle Battery",
+    spotlight: "rgba(50, 160, 100, 0.34)",
+    specs: [
+      { label: "Capacity", value: "5Ah – 100Ah" },
+      { label: "Chemistry", value: "Sealed AGM VRLA" },
+      { label: "Service", value: "Battery Buy-Back" },
+    ],
+  },
+  3: {
+    primary: "/hero/alfa-solar-unit.webp",
+    secondary: "/hero/alfa-sline-ups.webp",
+    primaryAlt: "Alfa Energy Solar Power System",
+    secondaryAlt: "Alfa Energy SLine Line-Interactive UPS",
+    spotlight: "rgba(242, 162, 29, 0.32)",
+    specs: [
+      { label: "Output", value: "Pure Sine Wave" },
+      { label: "Isolation", value: "1–10kVA 1Ø / 3Ø" },
+      { label: "Warranty", value: "Official Alfa LK" },
+    ],
+  },
+};
 
 export function HeroSlider({
   slides,
@@ -96,10 +113,8 @@ export function HeroSlider({
 
   if (!slides.length) return null;
   const current = slides[index];
-  const accent = current.accent_color || "#f2a21d";
-  const specs = SLIDE_SPECS[index % SLIDE_SPECS.length];
-  const studioImg = STUDIO_VISUALS[index % STUDIO_VISUALS.length];
   const isVideoSlide = current.media_type === "video" && !!current.media_url;
+  const stage = REAL_PRODUCT_STAGES[index] || REAL_PRODUCT_STAGES[1];
 
   return (
     <section
@@ -107,35 +122,84 @@ export function HeroSlider({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Dynamic Luminous Ambient Glow Orbs */}
-      <div
-        className="pointer-events-none absolute -top-28 right-[8%] h-[520px] w-[520px] rounded-full opacity-25 blur-[130px] transition-colors duration-700"
-        style={{ backgroundColor: accent }}
-      />
-      <div className="pointer-events-none absolute -bottom-24 left-[2%] h-[380px] w-[380px] rounded-full bg-cyan-500/15 blur-[120px]" />
+      {/* FULL-BLEED BACKGROUND LAYER (Edge-to-Edge Video or Studio Architectural Stage) */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`bg-${current.id}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.65 }}
+          className="absolute inset-0 z-0"
+        >
+          {isVideoSlide ? (
+            <>
+              {/* Full-Bleed Bright Edge-to-Edge Background Video */}
+              <video
+                ref={videoRef}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover object-center brightness-110 contrast-105 saturate-110"
+                src={mediaUrl(current.media_url)}
+              />
+              {/* Directional readability scrim ONLY on the left edge behind copy — right 60% stays bright & crystal clear */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(5,10,24,0.88) 0%, rgba(5,10,24,0.68) 34%, rgba(5,10,24,0.18) 62%, rgba(5,10,24,0.06) 100%)",
+                }}
+              />
+              <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060b18] via-[#060b18]/55 to-transparent" />
+              <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#060b18]/65 to-transparent" />
+            </>
+          ) : (
+            <>
+              {/* Clean Enterprise Futuristic Studio Architectural Backdrop for Real Hardware Cutouts */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: `radial-gradient(circle 520px at 73% 46%, ${stage.spotlight} 0%, rgba(15, 29, 60, 0.55) 45%, rgba(6, 11, 24, 1) 85%)`,
+                }}
+              />
+              {/* Subtle futuristic horizon line & floor sheen */}
+              <div className="absolute inset-x-0 bottom-[132px] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+              <div
+                className="absolute inset-x-0 bottom-0 h-[132px]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(16, 28, 56, 0.45) 0%, rgba(6, 11, 24, 0.98) 100%)",
+                }}
+              />
+            </>
+          )}
+        </motion.div>
+      </AnimatePresence>
 
-      {/* Main 12-Column Split Futuristic Stage */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 pt-10 pb-10 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* LEFT 6 COLS: Typography & Actions */}
+      {/* FOREGROUND CONTENT STAGE */}
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12 lg:min-h-[660px] flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+          {/* LEFT 6 COLS: Enterprise Typography & Actions */}
           <div className="lg:col-span-6 space-y-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-5"
               >
                 {current.badge && (
-                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/12 px-4 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-amber-300 shadow-[0_0_25px_-6px_rgba(242,162,29,0.5)]">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-slate-950/65 backdrop-blur-md px-4 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-amber-300 shadow-lg">
                     <Zap className="h-3.5 w-3.5 shrink-0" />
                     <span>{current.badge}</span>
                   </div>
                 )}
 
-                <h1 className="font-display text-4xl sm:text-5xl xl:text-[58px] font-bold leading-[1.06] tracking-tight text-white">
+                <h1 className="font-display text-4xl sm:text-5xl xl:text-[60px] font-bold leading-[1.05] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
                   {current.title.includes(",") ? (
                     <>
                       {current.title.split(",")[0]},{" "}
@@ -149,18 +213,17 @@ export function HeroSlider({
                 </h1>
 
                 {current.subtitle && (
-                  <p className="font-display text-base sm:text-lg font-medium text-amber-300">
+                  <p className="font-display text-base sm:text-xl font-medium text-amber-300 drop-shadow">
                     {current.subtitle}
                   </p>
                 )}
 
                 {current.description && (
-                  <p className="max-w-xl text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+                  <p className="max-w-xl text-sm sm:text-[15px] text-slate-200 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
                     {current.description}
                   </p>
                 )}
 
-                {/* CTAs */}
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   {current.cta_label && (
                     <Link
@@ -174,7 +237,7 @@ export function HeroSlider({
                   {current.secondary_cta_label && (
                     <Link
                       href={current.secondary_cta_url || "/quotation"}
-                      className="btn-glass rounded-2xl px-6 py-3.5 text-sm font-semibold whitespace-nowrap inline-flex items-center gap-2"
+                      className="rounded-2xl border border-white/25 bg-slate-950/55 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/15 hover:border-white/40 whitespace-nowrap inline-flex items-center gap-2 transition"
                     >
                       <FileText className="h-4 w-4 text-emerald-400 shrink-0" />
                       <span>{current.secondary_cta_label}</span>
@@ -184,14 +247,14 @@ export function HeroSlider({
               </motion.div>
             </AnimatePresence>
 
-            {/* Slide Selector Tabs + Arrows */}
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+            {/* Controls Row */}
+            <div className="pt-3 flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={prev}
                   aria-label="Previous slide"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl glass-panel text-white hover:border-amber-400/60 hover:text-amber-400 transition"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-slate-950/65 backdrop-blur-md text-white hover:border-amber-400/70 hover:text-amber-300 transition"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -199,13 +262,13 @@ export function HeroSlider({
                   type="button"
                   onClick={next}
                   aria-label="Next slide"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl glass-panel text-white hover:border-amber-400/60 hover:text-amber-400 transition"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-slate-950/65 backdrop-blur-md text-white hover:border-amber-400/70 hover:text-amber-300 transition"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="font-mono text-xs text-slate-400 whitespace-nowrap">
+              <div className="font-mono text-xs text-slate-300 whitespace-nowrap">
                 <span className="text-white font-bold">0{index + 1}</span> / 0{count}
               </div>
 
@@ -218,83 +281,69 @@ export function HeroSlider({
                     aria-label={`Slide ${i + 1}`}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       i === index
-                        ? "flex-[2.2] bg-gradient-to-r from-amber-400 to-emerald-400 shadow-[0_0_12px_rgba(242,162,29,0.75)]"
-                        : "flex-1 bg-white/20 hover:bg-white/40"
+                        ? "flex-[2.4] bg-gradient-to-r from-amber-400 to-emerald-400 shadow-[0_0_12px_rgba(242,162,29,0.85)]"
+                        : "flex-1 bg-white/30 hover:bg-white/55"
                     }`}
                   />
                 ))}
               </div>
+
+              {isVideoSlide && (
+                <button
+                  type="button"
+                  onClick={toggleVideo}
+                  className="ml-auto sm:ml-2 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-950/65 backdrop-blur-md px-3 py-2 text-[11px] font-mono text-slate-200 hover:border-amber-400/60 hover:text-amber-300 transition"
+                >
+                  {videoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  <span>{videoPlaying ? "Pause Reel" : "Play Reel"}</span>
+                </button>
+              )}
             </div>
           </div>
 
-          {/* RIGHT 6 COLS: Bright, Crisp, High-Visibility Futuristic Showcase Frame */}
+          {/* RIGHT 6 COLS: Open for Full-Bleed Video on Slide 1, OR Real Alfa Product Cutout Stage on Slides 2–4 */}
           <div className="lg:col-span-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97, y: -10 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="relative group"
-              >
-                {/* Luminous Outer Rim Glow */}
-                <div
-                  className="pointer-events-none absolute -inset-1 rounded-[30px] opacity-40 blur-xl transition-colors duration-700"
-                  style={{
-                    background: `linear-gradient(135deg, ${accent}66 0%, #38bdf844 55%, #32a06455 100%)`,
-                  }}
-                />
+            {!isVideoSlide && (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`stage-${current.id}`}
+                  initial={{ opacity: 0, x: 24, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -16, scale: 0.97 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[420px]"
+                >
+                  {/* Luminous Studio Backlight Halo so Matte-Black Hardware Silhouettes Pop Clearly */}
+                  <div
+                    className="pointer-events-none absolute h-72 w-72 sm:h-96 sm:w-96 rounded-full blur-[70px] opacity-80"
+                    style={{
+                      background: `radial-gradient(circle, rgba(255,255,255,0.22) 0%, ${stage.spotlight} 55%, transparent 80%)`,
+                    }}
+                  />
 
-                {/* Glass Showcase Viewport */}
-                <div className="relative overflow-hidden rounded-[26px] border border-white/20 bg-[#0b1428] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] aspect-[16/10]">
-                  {isVideoSlide ? (
-                    <>
-                      <video
-                        ref={videoRef}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        poster={studioImg}
-                        className="h-full w-full object-cover brightness-125 contrast-110 saturate-110"
-                        src={mediaUrl(current.media_url)}
-                      />
-                      {/* Top-left Live Badge + Top-right Play/Pause */}
-                      <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/70 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-semibold uppercase tracking-widest text-amber-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        ALFA ENERGY SHOWCASE
-                      </div>
-                      <button
-                        type="button"
-                        onClick={toggleVideo}
-                        aria-label={videoPlaying ? "Pause video" : "Play video"}
-                        className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl border border-white/25 bg-slate-950/70 backdrop-blur-md text-white hover:border-amber-400 hover:text-amber-300 transition"
-                      >
-                        {videoPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                      </button>
-                    </>
-                  ) : (
-                    <>
+                  {/* Illuminated Elliptical Studio Platform Base */}
+                  <div className="pointer-events-none absolute bottom-10 h-12 w-[82%] max-w-[480px] rounded-[100%] border border-cyan-300/25 bg-gradient-to-r from-transparent via-cyan-400/15 to-transparent blur-[2px]" />
+
+                  {/* Real Transparent Alfa Energy Hardware Cutouts */}
+                  <div className="relative z-10 flex items-end justify-center gap-3 sm:gap-5 px-4 pb-8">
+                    <img
+                      src={stage.primary}
+                      alt={stage.primaryAlt}
+                      className="max-h-[290px] sm:max-h-[360px] w-auto object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,0.85)] brightness-110 contrast-105"
+                    />
+                    {stage.secondary && (
                       <img
-                        src={studioImg}
-                        alt={current.title}
-                        className="h-full w-full object-cover object-right brightness-110 contrast-105 transition-transform duration-700 group-hover:scale-103"
+                        src={stage.secondary}
+                        alt={stage.secondaryAlt || ""}
+                        className="max-h-[195px] sm:max-h-[240px] w-auto object-contain -ml-6 sm:-ml-8 drop-shadow-[0_20px_30px_rgba(0,0,0,0.9)] brightness-115 contrast-105"
                       />
-                      <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/65 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-semibold uppercase tracking-widest text-cyan-300">
-                        <Sparkles className="h-3 w-3 text-amber-400" />
-                        ENGINEERED IN SRI LANKA
-                      </div>
-                    </>
-                  )}
+                    )}
+                  </div>
 
-                  {/* Subtle bottom gradient ONLY behind the floating glass HUD */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060b18]/90 via-[#060b18]/35 to-transparent" />
-
-                  {/* Floating Glass Spec HUD inside the Frame */}
-                  <div className="absolute inset-x-3.5 bottom-3.5 grid grid-cols-3 gap-2 rounded-2xl border border-white/15 bg-[#070f22]/78 backdrop-blur-xl px-3.5 py-2.5">
-                    {specs.map((sp) => (
-                      <div key={sp.label} className="min-w-0">
+                  {/* Clean Floating Glass Technical Spec Pill Strip */}
+                  <div className="relative z-20 grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-lg rounded-2xl border border-white/15 bg-[#070f22]/80 backdrop-blur-xl px-4 py-2.5 shadow-xl">
+                    {stage.specs.map((sp) => (
+                      <div key={sp.label} className="min-w-0 text-center sm:text-left">
                         <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400 truncate">
                           {sp.label}
                         </div>
@@ -304,9 +353,9 @@ export function HeroSlider({
                       </div>
                     ))}
                   </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                </motion.div>
+              </AnimatePresence>
+            )}
           </div>
         </div>
 
@@ -340,14 +389,14 @@ export function HeroSlider({
           ].map((m) => (
             <div
               key={m.label}
-              className="glass-panel rounded-2xl px-4 py-3.5 flex items-center gap-3.5"
+              className="rounded-2xl border border-white/12 bg-[#070e20]/78 backdrop-blur-xl px-4 py-3.5 flex items-center gap-3.5 shadow-lg"
             >
               <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${m.ring}`}>
                 <m.icon className="h-5 w-5" />
               </div>
               <div className="min-w-0">
                 <div className="font-mono text-lg font-bold text-white leading-tight">{m.value}</div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-400 truncate">
+                <div className="text-[11px] uppercase tracking-wider text-slate-300 truncate">
                   {m.label}
                 </div>
               </div>
