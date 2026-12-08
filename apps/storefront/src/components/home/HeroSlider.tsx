@@ -109,17 +109,6 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
     rawY.set(0);
   };
 
-  // Enforce calm slow-motion playback (0.42x) on the Data Center video
-  const applySlowMotion = useCallback(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 0.42;
-    }
-  }, []);
-
-  useEffect(() => {
-    applySlowMotion();
-  }, [index, applySlowMotion]);
-
   const count = slides.length;
   const next = useCallback(
     () => setIndex((i) => (i + 1) % Math.max(1, count)),
@@ -140,7 +129,6 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
-      v.playbackRate = 0.42;
       v.play().catch(() => {});
       setVideoPlaying(true);
     } else {
@@ -163,7 +151,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       onMouseLeave={handleMouseLeave}
     >
       <div className="relative min-h-[600px] lg:h-[690px] w-full flex flex-col justify-between">
-        {/* LAYER 1: Full-Bleed Background Plane (Calm 0.42x Cinema OR Architectural Studio Cyclorama) */}
+        {/* LAYER 1: Full-Bleed Background Plane (Smooth Native 30fps Cinema OR Architectural Studio Cyclorama) */}
         <motion.div
           style={{ y: bgScrollY, scale: bgScrollScale, x: bgShiftX, translateY: bgShiftY }}
           className="pointer-events-none absolute -inset-5 z-0 will-change-transform"
@@ -179,24 +167,23 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             >
               {isCinema ? (
                 <>
-                  {/* Pure Calm Slow-Motion (0.42x) Data Center Cinema — Soft Depth Blur, Zero Clutter */}
+                  {/* Naturally Slow, Smooth Native 30fps Data Center Fiber-Optics & Server Hardware */}
                   <video
                     ref={videoRef}
                     autoPlay
                     muted
                     loop
                     playsInline
-                    onLoadedMetadata={applySlowMotion}
-                    onPlay={applySlowMotion}
-                    className="h-full w-full object-cover object-center blur-[1.2px] brightness-90 contrast-105 saturate-105"
-                    src="/hero/datacenter-bg.mp4"
+                    preload="auto"
+                    className="h-full w-full object-cover object-center"
+                    src="/hero/datacenter-slow.mp4"
                   />
-                  {/* Refined executive gradient scrim: dark calm left, atmospheric blue depth right */}
+                  {/* Refined executive gradient scrim: calm readable left, rich hardware depth right */}
                   <div
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(95deg, rgba(5,10,22,0.88) 0%, rgba(5,10,22,0.68) 38%, rgba(7,15,32,0.34) 72%, rgba(5,10,22,0.45) 100%)",
+                        "linear-gradient(95deg, rgba(5,10,22,0.86) 0%, rgba(5,10,22,0.62) 38%, rgba(6,13,28,0.26) 72%, rgba(5,10,22,0.38) 100%)",
                     }}
                   />
                 </>
