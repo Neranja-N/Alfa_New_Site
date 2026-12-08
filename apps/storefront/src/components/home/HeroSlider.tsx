@@ -3,83 +3,47 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  FileText,
-  ShieldCheck,
-  Zap,
-  Clock,
-  Award,
-  Play,
-  Pause,
-} from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { mediaUrl } from "@/lib/api";
 import type { HeroSlide } from "@/types";
 
-interface RealProductStage {
-  image: string;
-  alt: string;
-  spotlight: string;
-  ringColor: string;
-  specs: Array<{ label: string; value: string }>;
+interface SlideVisual {
+  tabLabel: string;
+  image?: string;
+  alt?: string;
 }
 
-const REAL_PRODUCT_STAGES: Record<number, RealProductStage> = {
-  1: {
+const SLIDE_VISUALS: SlideVisual[] = [
+  {
+    tabLabel: "Powering The Future",
+  },
+  {
+    tabLabel: "Enterprise Online UPS",
     image: "/hero/alfa-enterprise-lineup.webp",
     alt: "Alfa Energy Tech Online UPS, Modular Towers & VRLA Battery Ecosystem",
-    spotlight: "rgba(56, 189, 248, 0.42)",
-    ringColor: "rgba(56, 189, 248, 0.35)",
-    specs: [
-      { label: "Series", value: "Neo Plus 1–10kVA" },
-      { label: "Efficiency", value: "98.5% ECO Mode" },
-      { label: "Transfer Time", value: "0 ms Double Conv." },
-    ],
   },
-  2: {
+  {
+    tabLabel: "SLine UPS & Batteries",
     image: "/hero/alfa-sline-lineup.webp",
     alt: "Alfa Energy Tech SLine Line-Interactive UPS Family",
-    spotlight: "rgba(50, 160, 100, 0.40)",
-    ringColor: "rgba(52, 211, 153, 0.35)",
-    specs: [
-      { label: "UPS & Batteries", value: "650VA – 3kVA / 5–100Ah" },
-      { label: "Protection", value: "AVR + Surge Guard" },
-      { label: "Program", value: "Battery Buy-Back" },
-    ],
   },
-  3: {
+  {
+    tabLabel: "Solar & Isolation",
     image: "/hero/alfa-solar-unit.webp",
-    alt: "Alfa Energy Tech Solar & Clean Power Solutions",
-    spotlight: "rgba(242, 162, 29, 0.38)",
-    ringColor: "rgba(251, 191, 36, 0.35)",
-    specs: [
-      { label: "Output", value: "Pure Sine Wave" },
-      { label: "Isolation", value: "1–10kVA 1Ø / 3Ø" },
-      { label: "Warranty", value: "Official Alfa LK" },
-    ],
+    alt: "Alfa Energy Tech Solar & Clean Power Systems",
   },
-};
+];
 
-export function HeroSlider({
-  slides,
-  stats,
-}: {
-  slides: HeroSlide[];
-  stats?: {
-    products_count: number;
-    orders_fulfilled: number;
-    categories_count: number;
-    warranty_support: string;
-  };
-}) {
+const SLIDE_DURATION_MS = 7000;
+
+export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const count = slides.length;
+
   const next = useCallback(
     () => setIndex((i) => (i + 1) % Math.max(1, count)),
     [count]
@@ -91,9 +55,9 @@ export function HeroSlider({
 
   useEffect(() => {
     if (paused || count <= 1) return;
-    const t = setInterval(next, 7500);
+    const t = setInterval(next, SLIDE_DURATION_MS);
     return () => clearInterval(t);
-  }, [paused, count, next]);
+  }, [paused, count, next, index]);
 
   const toggleVideo = () => {
     const v = videoRef.current;
@@ -110,290 +74,238 @@ export function HeroSlider({
   if (!slides.length) return null;
   const current = slides[index];
   const isVideoSlide = current.media_type === "video" && !!current.media_url;
-  const stage = REAL_PRODUCT_STAGES[index] || REAL_PRODUCT_STAGES[1];
+  const visual = SLIDE_VISUALS[index] || SLIDE_VISUALS[1];
 
   return (
     <section
-      className="relative w-full overflow-hidden border-b border-white/10 bg-[#060b18]"
+      className="relative w-full overflow-hidden bg-[#060c1a] border-b border-white/10 select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* FULL-BLEED BACKGROUND LAYER */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`bg-${current.id}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6 }}
-          className="absolute inset-0 z-0"
-        >
-          {isVideoSlide ? (
-            <>
-              <video
-                ref={videoRef}
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="h-full w-full object-cover object-center brightness-110 contrast-105 saturate-110"
-                src={mediaUrl(current.media_url)}
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(90deg, rgba(5,10,24,0.88) 0%, rgba(5,10,24,0.68) 34%, rgba(5,10,24,0.18) 62%, rgba(5,10,24,0.06) 100%)",
-                }}
-              />
-              <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060b18] via-[#060b18]/55 to-transparent" />
-              <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#060b18]/65 to-transparent" />
-            </>
-          ) : (
-            <>
-              {/* Luminous Studio Spotlight Backdrop so Matte-Black Hardware Pops Crisply */}
-              <div
-                className="absolute inset-0"
-                style={{
-                  background: `radial-gradient(ellipse 62% 72% at 74% 46%, rgba(255,255,255,0.22) 0%, ${stage.spotlight} 28%, rgba(16, 30, 62, 0.72) 58%, rgba(6, 11, 24, 1) 88%)`,
-                }}
-              />
-              <div className="absolute inset-x-0 bottom-[130px] h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-              <div
-                className="absolute inset-x-0 bottom-0 h-[130px]"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(16, 28, 56, 0.45) 0%, rgba(6, 11, 24, 0.98) 100%)",
-                }}
-              />
-            </>
-          )}
-        </motion.div>
-      </AnimatePresence>
+      {/* Main Clean Enterprise Viewport — True Widescreen Proportions (ABB / Vertiv / KSTAR rhythm) */}
+      <div className="relative h-[540px] sm:h-[580px] lg:h-[640px] w-full">
+        {/* BACKGROUND LAYER */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`bg-${current.id}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+            className="absolute inset-0 z-0"
+          >
+            {isVideoSlide ? (
+              <>
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="h-full w-full object-cover object-center brightness-105 contrast-105"
+                  src={mediaUrl(current.media_url)}
+                />
+                {/* Clean, restrained left editorial scrim — video stays crisp & unobstructed */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(6,12,26,0.90) 0%, rgba(6,12,26,0.72) 32%, rgba(6,12,26,0.20) 58%, rgba(6,12,26,0.04) 100%)",
+                  }}
+                />
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060c1a]/95 via-[#060c1a]/45 to-transparent" />
+              </>
+            ) : (
+              <>
+                {/* Crisp Corporate Architectural Studio Gradient (Clean Light-to-Dark Depth, Zero Muddy Blobs) */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(112deg, #060c1a 0%, #0a162e 42%, #13284f 74%, #1a3566 100%)",
+                  }}
+                />
+                {/* Subtle precision architectural grid on right */}
+                <div
+                  className="absolute inset-0 opacity-30"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+                    backgroundSize: "72px 72px",
+                  }}
+                />
+                {/* Soft architectural studio key light behind the hardware composition */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 46% 68% at 74% 48%, rgba(255,255,255,0.22) 0%, rgba(148,197,255,0.12) 42%, transparent 72%)",
+                  }}
+                />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#060c1a] via-[#060c1a]/40 to-transparent" />
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
 
-      {/* FOREGROUND CONTENT STAGE */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:min-h-[660px] flex flex-col justify-between">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center my-auto">
-          {/* LEFT 6 COLS: Enterprise Typography & Actions */}
-          <div className="lg:col-span-6 space-y-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-5"
-              >
-                {current.badge && (
-                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-slate-950/65 backdrop-blur-md px-4 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-amber-300 shadow-lg">
-                    <Zap className="h-3.5 w-3.5 shrink-0" />
-                    <span>{current.badge}</span>
+        {/* FOREGROUND CONTENT — Clean Two-Column Corporate Grid */}
+        <div className="relative z-10 mx-auto h-full max-w-[1440px] px-6 sm:px-14 lg:px-20 pb-16 flex items-center">
+          <div className="grid w-full grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* LEFT: Clean, Minimal Authoritative Copy (Zero Clutter) */}
+            <div className="lg:col-span-6">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="max-w-xl space-y-5"
+                >
+                  {/* Clean Corporate Accent Bar + Eyebrow (ABB / Vertiv style) */}
+                  <div className="flex items-center gap-3">
+                    <span className="h-[3px] w-10 bg-amber-400" />
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-400">
+                      {current.badge || "ALFA ENERGY TECH"}
+                    </span>
                   </div>
-                )}
 
-                <h1 className="font-display text-4xl sm:text-5xl xl:text-[60px] font-bold leading-[1.05] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
-                  {current.title.includes(",") ? (
-                    <>
-                      {current.title.split(",")[0]},{" "}
-                      <span className="energy-gradient-text">
-                        {current.title.split(",").slice(1).join(",")}
-                      </span>
-                    </>
-                  ) : (
-                    current.title
-                  )}
-                </h1>
+                  {/* Authoritative Crisp White Headline */}
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+                    {current.title}
+                  </h1>
 
-                {current.subtitle && (
-                  <p className="font-display text-base sm:text-xl font-medium text-amber-300 drop-shadow">
-                    {current.subtitle}
+                  {/* Concise 1-2 line Subtitle / Description */}
+                  <p className="text-base sm:text-lg text-slate-200/90 leading-relaxed font-normal max-w-lg">
+                    {current.subtitle || current.description}
                   </p>
-                )}
 
-                {current.description && (
-                  <p className="max-w-xl text-sm sm:text-[15px] text-slate-200 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
-                    {current.description}
-                  </p>
-                )}
-
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  {current.cta_label && (
+                  {/* Clean Corporate CTAs */}
+                  <div className="flex flex-wrap items-center gap-5 pt-2">
                     <Link
                       href={current.cta_url || "/shop"}
-                      className="btn-energy rounded-2xl px-6 py-3.5 text-sm whitespace-nowrap inline-flex items-center gap-2"
+                      className="btn-energy rounded-lg px-7 py-3.5 text-sm font-bold whitespace-nowrap inline-flex items-center gap-2.5"
                     >
-                      <span>{current.cta_label}</span>
+                      <span>{current.cta_label || "Explore Products"}</span>
                       <ArrowRight className="h-4 w-4 shrink-0" />
                     </Link>
-                  )}
-                  {current.secondary_cta_label && (
-                    <Link
-                      href={current.secondary_cta_url || "/quotation"}
-                      className="rounded-2xl border border-white/25 bg-slate-950/55 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/15 hover:border-white/40 whitespace-nowrap inline-flex items-center gap-2 transition"
-                    >
-                      <FileText className="h-4 w-4 text-emerald-400 shrink-0" />
-                      <span>{current.secondary_cta_label}</span>
-                    </Link>
-                  )}
-                </div>
-              </motion.div>
-            </AnimatePresence>
 
-            {/* Controls Row */}
-            <div className="pt-3 flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={prev}
-                  aria-label="Previous slide"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-slate-950/65 backdrop-blur-md text-white hover:border-amber-400/70 hover:text-amber-300 transition"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={next}
-                  aria-label="Next slide"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-slate-950/65 backdrop-blur-md text-white hover:border-amber-400/70 hover:text-amber-300 transition"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div className="font-mono text-xs text-slate-300 whitespace-nowrap">
-                <span className="text-white font-bold">0{index + 1}</span> / 0{count}
-              </div>
-
-              <div className="flex items-center gap-2 flex-1 max-w-[220px]">
-                {slides.map((s, i) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setIndex(i)}
-                    aria-label={`Slide ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      i === index
-                        ? "flex-[2.4] bg-gradient-to-r from-amber-400 to-emerald-400 shadow-[0_0_12px_rgba(242,162,29,0.85)]"
-                        : "flex-1 bg-white/30 hover:bg-white/55"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              {isVideoSlide && (
-                <button
-                  type="button"
-                  onClick={toggleVideo}
-                  className="ml-auto sm:ml-2 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-950/65 backdrop-blur-md px-3 py-2 text-[11px] font-mono text-slate-200 hover:border-amber-400/60 hover:text-amber-300 transition"
-                >
-                  {videoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  <span>{videoPlaying ? "Pause Reel" : "Play Reel"}</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* RIGHT 6 COLS: Open for Full-Bleed Video (Slide 1), OR Commanding Prepared Enterprise Product Lineup (Slides 2–4) */}
-          <div className="lg:col-span-6">
-            {!isVideoSlide && (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`stage-${current.id}`}
-                  initial={{ opacity: 0, x: 26, scale: 0.95 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -16, scale: 0.97 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex flex-col items-center justify-center"
-                >
-                  {/* Luminous Soft White-Cyan Rim Backlight so Dark Matte UPS Cabinets Pop Vividly */}
-                  <div
-                    className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[340px] w-[340px] sm:h-[430px] sm:w-[460px] rounded-full blur-[72px]"
-                    style={{
-                      background: `radial-gradient(circle, rgba(255,255,255,0.38) 0%, ${stage.spotlight} 48%, transparent 78%)`,
-                    }}
-                  />
-
-                  {/* Glowing Elliptical Showcase Floor Ring */}
-                  <div
-                    className="pointer-events-none absolute bottom-14 h-12 w-[88%] max-w-[540px] rounded-[100%] blur-[2px]"
-                    style={{
-                      border: `1px solid ${stage.ringColor}`,
-                      background: `radial-gradient(ellipse at center, ${stage.spotlight} 0%, transparent 72%)`,
-                    }}
-                  />
-
-                  {/* User-Prepared High-Impact Product Composition */}
-                  <div className="relative z-10 flex items-center justify-center w-full">
-                    <img
-                      src={stage.image}
-                      alt={stage.alt}
-                      className="max-h-[340px] sm:max-h-[420px] lg:max-h-[450px] w-auto object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)] brightness-108 contrast-105"
-                    />
-                  </div>
-
-                  {/* Sleek Floating Glass Technical Spec Strip */}
-                  <div className="relative z-20 -mt-3 grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xl rounded-2xl border border-white/15 bg-[#070f22]/82 backdrop-blur-xl px-4 py-2.5 shadow-2xl">
-                    {stage.specs.map((sp) => (
-                      <div key={sp.label} className="min-w-0 text-center sm:text-left">
-                        <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400 truncate">
-                          {sp.label}
-                        </div>
-                        <div className="text-xs font-display font-bold text-white truncate">
-                          {sp.value}
-                        </div>
-                      </div>
-                    ))}
+                    {current.secondary_cta_label && (
+                      <Link
+                        href={current.secondary_cta_url || "/quotation"}
+                        className="group inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-amber-300 transition whitespace-nowrap"
+                      >
+                        <span className="border-b border-white/35 pb-0.5 group-hover:border-amber-300 transition">
+                          {current.secondary_cta_label}
+                        </span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    )}
                   </div>
                 </motion.div>
               </AnimatePresence>
-            )}
+            </div>
+
+            {/* RIGHT: Unobstructed Prepared Product Composition (Slides 2–4) */}
+            <div className="hidden lg:flex lg:col-span-6 items-center justify-center">
+              {!isVideoSlide && visual.image && (
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`img-${current.id}`}
+                    initial={{ opacity: 0, x: 30, scale: 0.97 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    exit={{ opacity: 0, x: -20, scale: 0.97 }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative flex items-center justify-center w-full"
+                  >
+                    <img
+                      src={visual.image}
+                      alt={visual.alt || current.title}
+                      className="max-h-[470px] xl:max-h-[500px] w-auto object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.65)]"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Bottom Full-Width Aligned Telemetry Strip */}
-        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {[
-            {
-              icon: Zap,
-              value: `${stats?.products_count ?? 37}+`,
-              label: "Power Systems",
-              ring: "bg-amber-400/15 border-amber-400/35 text-amber-400",
-            },
-            {
-              icon: Award,
-              value: `${stats?.orders_fulfilled ?? 475}+`,
-              label: "Orders Delivered",
-              ring: "bg-emerald-400/15 border-emerald-400/35 text-emerald-400",
-            },
-            {
-              icon: ShieldCheck,
-              value: "0 ms",
-              label: "Online Transfer Time",
-              ring: "bg-cyan-400/15 border-cyan-400/35 text-cyan-400",
-            },
-            {
-              icon: Clock,
-              value: "24/7",
-              label: "Islandwide Tech Support",
-              ring: "bg-amber-300/15 border-amber-300/35 text-amber-300",
-            },
-          ].map((m) => (
-            <div
-              key={m.label}
-              className="rounded-2xl border border-white/12 bg-[#070e20]/78 backdrop-blur-xl px-4 py-3.5 flex items-center gap-3.5 shadow-lg"
-            >
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${m.ring}`}>
-                <m.icon className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="font-mono text-lg font-bold text-white leading-tight">{m.value}</div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-300 truncate">
-                  {m.label}
-                </div>
-              </div>
-            </div>
-          ))}
+        {/* Minimal Far-Edge Prev/Next Arrows (Clean, Non-Intrusive) */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous slide"
+          className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-slate-950/45 backdrop-blur-md text-white/80 hover:border-amber-400/70 hover:text-white hover:bg-slate-950/75 transition"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next slide"
+          className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-slate-950/45 backdrop-blur-md text-white/80 hover:border-amber-400/70 hover:text-white hover:bg-slate-950/75 transition"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        {/* Minimal Corner Video Toggle (only on video slide) */}
+        {isVideoSlide && (
+          <button
+            type="button"
+            onClick={toggleVideo}
+            aria-label={videoPlaying ? "Pause background video" : "Play background video"}
+            className="absolute right-6 bottom-20 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-slate-950/55 backdrop-blur-md text-white/85 hover:border-amber-400 hover:text-amber-300 transition"
+          >
+            {videoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          </button>
+        )}
+
+        {/* SIGNATURE ENTERPRISE BOTTOM TAB PROGRESS BAR (ABB / Vertiv / KSTAR Standard) */}
+        <div className="absolute inset-x-0 bottom-0 z-20 border-t border-white/12 bg-[#050a16]/80 backdrop-blur-xl">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-2 sm:grid-cols-4 px-4 sm:px-10 lg:px-14">
+            {slides.map((s, i) => {
+              const active = i === index;
+              const tabTitle = SLIDE_VISUALS[i]?.tabLabel || s.title;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  className={`relative flex items-center gap-3 py-4 pr-4 text-left transition ${
+                    active ? "text-white" : "text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  {/* Animated Active Top Progress Line */}
+                  <span className="absolute left-0 right-4 top-0 h-[2px] bg-white/10 overflow-hidden">
+                    {active && (
+                      <motion.span
+                        key={`prog-${index}-${paused}`}
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: paused ? 0.5 : 1 }}
+                        transition={{
+                          duration: paused ? 0.2 : SLIDE_DURATION_MS / 1000,
+                          ease: "linear",
+                        }}
+                        style={{ transformOrigin: "left" }}
+                        className="block h-full w-full bg-amber-400"
+                      />
+                    )}
+                  </span>
+
+                  <span
+                    className={`font-mono text-xs font-bold ${
+                      active ? "text-amber-400" : "text-slate-500"
+                    }`}
+                  >
+                    0{i + 1}
+                  </span>
+                  <span className="text-xs sm:text-[13px] font-medium truncate">
+                    {tabTitle}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

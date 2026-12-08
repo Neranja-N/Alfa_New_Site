@@ -70,8 +70,27 @@ export default async function HomePage() {
 
   return (
     <div className="w-full">
-      {/* 1. Full-Width Cinematic Hero Slider */}
-      <HeroSlider slides={data.slides} stats={data.stats} />
+      {/* 1. Full-Width Enterprise Hero Slider (Clean ABB / Vertiv / KSTAR Layout) */}
+      <HeroSlider slides={data.slides} />
+
+      {/* 1b. Clean Architectural Trust Bar (Below Hero, Never Covering Media) */}
+      <section className="w-full border-b border-white/[0.07] bg-[#070e1f]/90">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+            {[
+              { value: `${data.stats.products_count}+`, label: "Engineered Power Systems", accent: "text-amber-400" },
+              { value: `${data.stats.orders_fulfilled}+`, label: "Orders Delivered Across LK", accent: "text-emerald-400" },
+              { value: "0 ms", label: "True Online Transfer Time", accent: "text-cyan-400" },
+              { value: "24/7", label: "Colombo Technical Support", accent: "text-white" },
+            ].map((m) => (
+              <div key={m.label} className="flex items-baseline gap-3 pt-2 lg:pt-0 lg:pl-6 first:pl-0 first:pt-0">
+                <span className={`font-mono text-xl sm:text-2xl font-bold ${m.accent}`}>{m.value}</span>
+                <span className="text-xs uppercase tracking-wider text-slate-400">{m.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 2. Structured Power Category Matrix */}
       <section className="w-full py-16">
