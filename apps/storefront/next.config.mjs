@@ -1,14 +1,6 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   poweredByHeader: false,
-  ...(process.platform === "win32"
-    ? {
-        experimental: {
-          turbopackPluginRuntimeStrategy: "forceWorkerThreads" as const,
-        },
-      }
-    : {}),
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -30,14 +22,6 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 

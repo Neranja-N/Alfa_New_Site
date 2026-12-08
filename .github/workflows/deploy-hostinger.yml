@@ -3,6 +3,10 @@ name: Deploy API & Admin to Hostinger (FTP)
 on:
   push:
     branches: [main]
+    paths:
+      - "apps/api/**"
+      - "apps/admin/**"
+      - ".github/workflows/deploy-hostinger.yml"
   workflow_dispatch:
 
 concurrency:
