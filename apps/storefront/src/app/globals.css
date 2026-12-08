@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #040712;
-  --bg-deep: #070d1f;
-  --bg-surface: #0c1428;
+  --bg-obsidian: #060b18;
+  --bg-deep: #0a1226;
+  --bg-surface: #0f1a34;
   --brand-amber: #f2a21d;
   --brand-emerald: #32a064;
   --brand-cyan: #38bdf8;
   --brand-navy: #1f305a;
-  --glass-bg: rgba(13, 21, 42, 0.58);
-  --glass-bg-strong: rgba(9, 15, 32, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-border-hover: rgba(242, 162, 29, 0.42);
+  --glass-bg: rgba(15, 25, 50, 0.62);
+  --glass-bg-strong: rgba(10, 18, 38, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-border-hover: rgba(242, 162, 29, 0.48);
 }
 
 @theme inline {
@@ -28,99 +28,107 @@ html {
 
 body {
   background-color: var(--bg-obsidian);
-  color: #f1f5f9;
+  color: #f8fafc;
   font-family: var(--font-sans);
   overflow-x: hidden;
   min-height: 100vh;
 }
 
-/* Futuristic tech grid backdrop */
+/* Luminous futuristic architectural grid backdrop */
 .alfa-grid-bg {
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(242, 162, 29, 0.10), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(50, 160, 100, 0.09), transparent 60%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(56, 189, 248, 0.18), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 8%, rgba(242, 162, 29, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 38% at 12% 72%, rgba(50, 160, 100, 0.11), transparent 60%),
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 60px 60px, 60px 60px;
 }
 
-/* Glassmorphism surfaces */
+/* Frosted Glass Surfaces with crisp specular top edges */
 .glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  background: linear-gradient(165deg, rgba(22, 36, 68, 0.68) 0%, rgba(11, 19, 40, 0.62) 100%);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
   border: 1px solid var(--glass-border);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
-    0 20px 50px -20px rgba(0, 0, 0, 0.75);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.10),
+    0 20px 50px -20px rgba(0, 0, 0, 0.72);
 }
 
 .glass-strong {
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(180deg, rgba(13, 22, 46, 0.90) 0%, rgba(7, 13, 28, 0.94) 100%);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
     0 25px 60px -15px rgba(0, 0, 0, 0.85);
 }
 
 .glass-card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(13, 21, 42, 0.55) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.085);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s ease,
-              box-shadow 0.35s ease;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(14, 24, 50, 0.65) 100%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 14px 36px -18px rgba(0, 0, 0, 0.7);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.32s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(242, 162, 29, 0.38);
+  transform: translateY(-3px);
+  border-color: rgba(242, 162, 29, 0.45);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 20px 45px -15px rgba(0, 0, 0, 0.8),
-    0 0 32px -10px rgba(242, 162, 29, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 50px -16px rgba(0, 0, 0, 0.82),
+    0 0 36px -10px rgba(242, 162, 29, 0.28);
 }
 
 .energy-gradient-text {
-  background: linear-gradient(105deg, #ffffff 0%, #f2a21d 48%, #32a064 100%);
+  background: linear-gradient(100deg, #ffffff 0%, #fbbf24 52%, #34d399 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .btn-energy {
-  background: linear-gradient(135deg, #f2a21d 0%, #e0820b 100%);
-  color: #040712;
+  background: linear-gradient(135deg, #fbbf24 0%, #f2a21d 55%, #d97706 100%);
+  color: #060b18;
   font-weight: 700;
-  box-shadow: 0 10px 28px -8px rgba(242, 162, 29, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 28px -8px rgba(242, 162, 29, 0.62);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-energy:hover {
   transform: translateY(-1px);
-  filter: brightness(1.07);
-  box-shadow: 0 14px 34px -6px rgba(242, 162, 29, 0.72);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 16px 36px -6px rgba(242, 162, 29, 0.78);
 }
 
 .btn-glass {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
   color: #f8fafc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-glass:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
   transform: translateY(-1px);
 }
 
-/* Prose styling for product descriptions and blog articles */
+/* Prose styling */
 .alfa-prose {
   color: #cbd5e1;
   line-height: 1.75;
@@ -140,14 +148,14 @@ body {
 .alfa-prose ol { list-style-type: decimal; }
 .alfa-prose li { margin-bottom: 0.45rem; }
 .alfa-prose strong { color: #ffffff; font-weight: 600; }
-.alfa-prose img { border-radius: 1rem; margin: 1.25rem 0; border: 1px solid rgba(255,255,255,0.1); }
+.alfa-prose img { border-radius: 1rem; margin: 1.25rem 0; border: 1px solid rgba(255,255,255,0.12); }
 .alfa-prose a { color: #38bdf8; text-decoration: underline; }
 
-/* Custom sleek dark scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #040712; }
-::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(242, 162, 29, 0.55); }
+::-webkit-scrollbar-track { background: #060b18; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(242, 162, 29, 0.62); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
