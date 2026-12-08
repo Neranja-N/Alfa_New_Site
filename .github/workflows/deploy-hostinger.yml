@@ -1,0 +1,81 @@
+name: Deploy API & Admin to Hostinger (FTP)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger-ftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy-admin:
+    name: Build & Deploy Admin Pro (admin.alfa.lk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/admin/package-lock.json
+
+      - name: Build Admin SPA
+        working-directory: apps/admin
+        env:
+          VITE_API_URL: https://api.alfa.lk
+          VITE_STOREFRONT_URL: https://dev.alfa.lk
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy Admin to Hostinger via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: apps/admin/dist/
+          server-dir: ${{ vars.ADMIN_FTP_DIR || '/admin/' }}
+          dangerous-clean-slate: false
+
+  deploy-api:
+    name: Build & Deploy Laravel 13 API (api.alfa.lk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: pdo_mysql, mbstring, gd, intl, zip, sodium
+
+      - name: Install Production Composer Dependencies
+        working-directory: apps/api
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      - name: Deploy API to Hostinger via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: apps/api/
+          server-dir: ${{ vars.API_FTP_DIR || '/api/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .env
+            .env.*
+            tests/**
+            node_modules/**
+            storage/logs/**
+            storage/app/private/**
+            storage/framework/cache/**
+            storage/framework/sessions/**
+            storage/framework/views/**
+            database/*.sqlite
