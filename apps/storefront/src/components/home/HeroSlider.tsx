@@ -19,21 +19,19 @@ import { mediaUrl } from "@/lib/api";
 import type { HeroSlide } from "@/types";
 
 interface RealProductStage {
-  primary: string;
-  secondary?: string;
-  primaryAlt: string;
-  secondaryAlt?: string;
+  image: string;
+  alt: string;
   spotlight: string;
+  ringColor: string;
   specs: Array<{ label: string; value: string }>;
 }
 
 const REAL_PRODUCT_STAGES: Record<number, RealProductStage> = {
   1: {
-    primary: "/hero/alfa-ups-tower.webp",
-    secondary: "/hero/alfa-ups-3kva.webp",
-    primaryAlt: "Alfa Energy Neo Plus 10KVA Online UPS",
-    secondaryAlt: "Alfa Energy Neo Plus 3KVA Online UPS",
-    spotlight: "rgba(56, 189, 248, 0.34)",
+    image: "/hero/alfa-enterprise-lineup.webp",
+    alt: "Alfa Energy Tech Online UPS, Modular Towers & VRLA Battery Ecosystem",
+    spotlight: "rgba(56, 189, 248, 0.42)",
+    ringColor: "rgba(56, 189, 248, 0.35)",
     specs: [
       { label: "Series", value: "Neo Plus 1–10kVA" },
       { label: "Efficiency", value: "98.5% ECO Mode" },
@@ -41,23 +39,21 @@ const REAL_PRODUCT_STAGES: Record<number, RealProductStage> = {
     ],
   },
   2: {
-    primary: "/hero/alfa-battery-stack.webp",
-    secondary: "/hero/alfa-battery-black.webp",
-    primaryAlt: "Alfa Energy VRLA Battery Bank",
-    secondaryAlt: "Alfa Energy Deep Cycle Battery",
-    spotlight: "rgba(50, 160, 100, 0.34)",
+    image: "/hero/alfa-sline-lineup.webp",
+    alt: "Alfa Energy Tech SLine Line-Interactive UPS Family",
+    spotlight: "rgba(50, 160, 100, 0.40)",
+    ringColor: "rgba(52, 211, 153, 0.35)",
     specs: [
-      { label: "Capacity", value: "5Ah – 100Ah" },
-      { label: "Chemistry", value: "Sealed AGM VRLA" },
-      { label: "Service", value: "Battery Buy-Back" },
+      { label: "UPS & Batteries", value: "650VA – 3kVA / 5–100Ah" },
+      { label: "Protection", value: "AVR + Surge Guard" },
+      { label: "Program", value: "Battery Buy-Back" },
     ],
   },
   3: {
-    primary: "/hero/alfa-solar-unit.webp",
-    secondary: "/hero/alfa-sline-ups.webp",
-    primaryAlt: "Alfa Energy Solar Power System",
-    secondaryAlt: "Alfa Energy SLine Line-Interactive UPS",
-    spotlight: "rgba(242, 162, 29, 0.32)",
+    image: "/hero/alfa-solar-unit.webp",
+    alt: "Alfa Energy Tech Solar & Clean Power Solutions",
+    spotlight: "rgba(242, 162, 29, 0.38)",
+    ringColor: "rgba(251, 191, 36, 0.35)",
     specs: [
       { label: "Output", value: "Pure Sine Wave" },
       { label: "Isolation", value: "1–10kVA 1Ø / 3Ø" },
@@ -122,19 +118,18 @@ export function HeroSlider({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* FULL-BLEED BACKGROUND LAYER (Edge-to-Edge Video or Studio Architectural Stage) */}
+      {/* FULL-BLEED BACKGROUND LAYER */}
       <AnimatePresence mode="wait">
         <motion.div
           key={`bg-${current.id}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.6 }}
           className="absolute inset-0 z-0"
         >
           {isVideoSlide ? (
             <>
-              {/* Full-Bleed Bright Edge-to-Edge Background Video */}
               <video
                 ref={videoRef}
                 autoPlay
@@ -144,7 +139,6 @@ export function HeroSlider({
                 className="h-full w-full object-cover object-center brightness-110 contrast-105 saturate-110"
                 src={mediaUrl(current.media_url)}
               />
-              {/* Directional readability scrim ONLY on the left edge behind copy — right 60% stays bright & crystal clear */}
               <div
                 className="absolute inset-0"
                 style={{
@@ -157,17 +151,16 @@ export function HeroSlider({
             </>
           ) : (
             <>
-              {/* Clean Enterprise Futuristic Studio Architectural Backdrop for Real Hardware Cutouts */}
+              {/* Luminous Studio Spotlight Backdrop so Matte-Black Hardware Pops Crisply */}
               <div
                 className="absolute inset-0"
                 style={{
-                  background: `radial-gradient(circle 520px at 73% 46%, ${stage.spotlight} 0%, rgba(15, 29, 60, 0.55) 45%, rgba(6, 11, 24, 1) 85%)`,
+                  background: `radial-gradient(ellipse 62% 72% at 74% 46%, rgba(255,255,255,0.22) 0%, ${stage.spotlight} 28%, rgba(16, 30, 62, 0.72) 58%, rgba(6, 11, 24, 1) 88%)`,
                 }}
               />
-              {/* Subtle futuristic horizon line & floor sheen */}
-              <div className="absolute inset-x-0 bottom-[132px] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+              <div className="absolute inset-x-0 bottom-[130px] h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
               <div
-                className="absolute inset-x-0 bottom-0 h-[132px]"
+                className="absolute inset-x-0 bottom-0 h-[130px]"
                 style={{
                   background:
                     "linear-gradient(180deg, rgba(16, 28, 56, 0.45) 0%, rgba(6, 11, 24, 0.98) 100%)",
@@ -179,17 +172,17 @@ export function HeroSlider({
       </AnimatePresence>
 
       {/* FOREGROUND CONTENT STAGE */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12 lg:min-h-[660px] flex flex-col justify-between">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:min-h-[660px] flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center my-auto">
           {/* LEFT 6 COLS: Enterprise Typography & Actions */}
           <div className="lg:col-span-6 space-y-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-5"
               >
                 {current.badge && (
@@ -301,47 +294,46 @@ export function HeroSlider({
             </div>
           </div>
 
-          {/* RIGHT 6 COLS: Open for Full-Bleed Video on Slide 1, OR Real Alfa Product Cutout Stage on Slides 2–4 */}
+          {/* RIGHT 6 COLS: Open for Full-Bleed Video (Slide 1), OR Commanding Prepared Enterprise Product Lineup (Slides 2–4) */}
           <div className="lg:col-span-6">
             {!isVideoSlide && (
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`stage-${current.id}`}
-                  initial={{ opacity: 0, x: 24, scale: 0.96 }}
+                  initial={{ opacity: 0, x: 26, scale: 0.95 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   exit={{ opacity: 0, x: -16, scale: 0.97 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[420px]"
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative flex flex-col items-center justify-center"
                 >
-                  {/* Luminous Studio Backlight Halo so Matte-Black Hardware Silhouettes Pop Clearly */}
+                  {/* Luminous Soft White-Cyan Rim Backlight so Dark Matte UPS Cabinets Pop Vividly */}
                   <div
-                    className="pointer-events-none absolute h-72 w-72 sm:h-96 sm:w-96 rounded-full blur-[70px] opacity-80"
+                    className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[340px] w-[340px] sm:h-[430px] sm:w-[460px] rounded-full blur-[72px]"
                     style={{
-                      background: `radial-gradient(circle, rgba(255,255,255,0.22) 0%, ${stage.spotlight} 55%, transparent 80%)`,
+                      background: `radial-gradient(circle, rgba(255,255,255,0.38) 0%, ${stage.spotlight} 48%, transparent 78%)`,
                     }}
                   />
 
-                  {/* Illuminated Elliptical Studio Platform Base */}
-                  <div className="pointer-events-none absolute bottom-10 h-12 w-[82%] max-w-[480px] rounded-[100%] border border-cyan-300/25 bg-gradient-to-r from-transparent via-cyan-400/15 to-transparent blur-[2px]" />
+                  {/* Glowing Elliptical Showcase Floor Ring */}
+                  <div
+                    className="pointer-events-none absolute bottom-14 h-12 w-[88%] max-w-[540px] rounded-[100%] blur-[2px]"
+                    style={{
+                      border: `1px solid ${stage.ringColor}`,
+                      background: `radial-gradient(ellipse at center, ${stage.spotlight} 0%, transparent 72%)`,
+                    }}
+                  />
 
-                  {/* Real Transparent Alfa Energy Hardware Cutouts */}
-                  <div className="relative z-10 flex items-end justify-center gap-3 sm:gap-5 px-4 pb-8">
+                  {/* User-Prepared High-Impact Product Composition */}
+                  <div className="relative z-10 flex items-center justify-center w-full">
                     <img
-                      src={stage.primary}
-                      alt={stage.primaryAlt}
-                      className="max-h-[290px] sm:max-h-[360px] w-auto object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,0.85)] brightness-110 contrast-105"
+                      src={stage.image}
+                      alt={stage.alt}
+                      className="max-h-[340px] sm:max-h-[420px] lg:max-h-[450px] w-auto object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)] brightness-108 contrast-105"
                     />
-                    {stage.secondary && (
-                      <img
-                        src={stage.secondary}
-                        alt={stage.secondaryAlt || ""}
-                        className="max-h-[195px] sm:max-h-[240px] w-auto object-contain -ml-6 sm:-ml-8 drop-shadow-[0_20px_30px_rgba(0,0,0,0.9)] brightness-115 contrast-105"
-                      />
-                    )}
                   </div>
 
-                  {/* Clean Floating Glass Technical Spec Pill Strip */}
-                  <div className="relative z-20 grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-lg rounded-2xl border border-white/15 bg-[#070f22]/80 backdrop-blur-xl px-4 py-2.5 shadow-xl">
+                  {/* Sleek Floating Glass Technical Spec Strip */}
+                  <div className="relative z-20 -mt-3 grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xl rounded-2xl border border-white/15 bg-[#070f22]/82 backdrop-blur-xl px-4 py-2.5 shadow-2xl">
                     {stage.specs.map((sp) => (
                       <div key={sp.label} className="min-w-0 text-center sm:text-left">
                         <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400 truncate">
@@ -360,7 +352,7 @@ export function HeroSlider({
         </div>
 
         {/* Bottom Full-Width Aligned Telemetry Strip */}
-        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             {
               icon: Zap,
