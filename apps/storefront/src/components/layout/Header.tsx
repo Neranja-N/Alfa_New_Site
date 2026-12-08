@@ -1,0 +1,399 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ChevronDown,
+  Search,
+  ShoppingBag,
+  User,
+  GitCompareArrows,
+  FileText,
+  Zap,
+  BatteryCharging,
+  Sun,
+  Cpu,
+  Wind,
+  Plug,
+  ShieldCheck,
+  Menu,
+  X,
+  ArrowRight,
+  Phone,
+} from "lucide-react";
+import { useShopStore } from "@/store/useShopStore";
+import { apiFetch, formatShortLKR, mediaUrl } from "@/lib/api";
+import type { Category } from "@/types";
+
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  Zap,
+  BatteryCharging,
+  Sun,
+  Cpu,
+  Wind,
+  Plug,
+  ShieldCheck,
+};
+
+export function Header() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [activeCat, setActiveCat] = useState<Category | null>(null);
+
+  const cart = useShopStore((s) => s.cart);
+  const compareCount = useShopStore((s) => s.compareList.length);
+  const user = useShopStore((s) => s.user);
+  const setCartOpen = useShopStore((s) => s.setCartOpen);
+  const setSearchOpen = useShopStore((s) => s.setSearchOpen);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    apiFetch<{ categories: Category[] }>("/categories", { revalidate: 120 })
+      .then((res) => {
+        setCategories(res.categories || []);
+        if (res.categories?.length) setActiveCat(res.categories[0]);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [setSearchOpen]);
+
+  const itemCount = cart?.item_count ?? 0;
+
+  return (
+    <>
+      {/* Top thin utility strip */}
+      <div className="hidden lg:block w-full border-b border-white/[0.06] bg-[#040712]/90 text-xs text-slate-400">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-2">
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-1.5 text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Islandwide Delivery • Free Over LKR 150,000
+            </span>
+            <span className="text-slate-500">|</span>
+            <span>18 Campbell Place, Dehiwala, Sri Lanka</span>
+          </div>
+          <div className="flex items-center gap-5">
+            <a href="tel:+94112738800" className="flex items-center gap-1.5 hover:text-amber-400 transition">
+              <Phone className="h-3.5 w-3.5 text-amber-400" />
+              +94 11 273 8800
+            </a>
+            <Link href="/quotation" className="hover:text-amber-400 transition">
+              Instant PDF Quotation
+            </Link>
+            <Link href="/compare" className="hover:text-amber-400 transition">
+              Compare ({compareCount})
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main sticky glass navigation */}
+      <header
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+          scrolled
+            ? "glass-strong border-b border-white/10 py-2.5 shadow-2xl"
+            : "bg-[#040712]/70 backdrop-blur-xl border-b border-white/[0.06] py-3.5"
+        }`}
+        onMouseLeave={() => setMegaOpen(false)}
+      >
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <img
+              src="/brand/logo-white.png"
+              alt="Alfa Energy Tech"
+              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1">
+            <Link
+              href="/"
+              className={`px-3.5 py-2 rounded-xl text-sm font-medium transition ${
+                pathname === "/" ? "text-amber-400 bg-amber-400/10" : "text-slate-200 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              Home
+            </Link>
+
+            <button
+              type="button"
+              onMouseEnter={() => setMegaOpen(true)}
+              onClick={() => setMegaOpen((v) => !v)}
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition ${
+                megaOpen || pathname.startsWith("/shop")
+                  ? "text-amber-400 bg-amber-400/10"
+                  : "text-slate-200 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              Products
+              <ChevronDown className={`h-4 w-4 transition-transform ${megaOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            <Link
+              href="/shop?category=ups"
+              className="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition"
+            >
+              UPS Systems
+            </Link>
+            <Link
+              href="/shop?category=battery"
+              className="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition"
+            >
+              Batteries
+            </Link>
+            <Link
+              href="/shop?category=inverters"
+              className="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition"
+            >
+              Inverters
+            </Link>
+            <Link
+              href="/blog"
+              className={`px-3.5 py-2 rounded-xl text-sm font-medium transition ${
+                pathname.startsWith("/blog") ? "text-amber-400 bg-amber-400/10" : "text-slate-200 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              Knowledge Hub
+            </Link>
+          </nav>
+
+          {/* Right Action Controls */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Search button */}
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-sm text-slate-300 hover:border-amber-400/40 hover:text-white transition"
+              aria-label="Search catalog"
+            >
+              <Search className="h-4 w-4 text-amber-400" />
+              <span className="hidden xl:inline text-xs text-slate-400">Search UPS, Battery, SKU...</span>
+              <kbd className="hidden xl:inline rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-slate-400">
+                ⌘K
+              </kbd>
+            </button>
+
+            {/* Compare */}
+            <Link
+              href="/compare"
+              className="relative hidden sm:flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition"
+              title="Compare Products"
+            >
+              <GitCompareArrows className="h-4 w-4" />
+              {compareCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-400 px-1 text-[10px] font-bold text-slate-950">
+                  {compareCount}
+                </span>
+              )}
+            </Link>
+
+            {/* Quotation CTA */}
+            <Link
+              href="/quotation"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Get Quote
+            </Link>
+
+            {/* Account */}
+            <Link
+              href="/account"
+              className="hidden sm:flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white transition"
+            >
+              <User className="h-4 w-4 text-amber-400" />
+              <span className="hidden xl:inline max-w-[90px] truncate">
+                {user ? user.name.split(" ")[0] : "Account"}
+              </span>
+            </Link>
+
+            {/* Cart Trigger */}
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="relative flex h-10 items-center gap-2 rounded-xl btn-energy px-3.5 text-xs sm:text-sm"
+              aria-label="Open shopping cart"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span className="hidden sm:inline">Cart</span>
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-slate-950/90 px-1.5 text-[11px] font-bold text-amber-400">
+                {itemCount}
+              </span>
+            </button>
+
+            {/* Mobile Hamburger */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Full-Width Glass Mega Menu */}
+        <AnimatePresence>
+          {megaOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="hidden lg:block absolute left-0 right-0 top-full border-b border-white/10 bg-[#060b1a]/95 backdrop-blur-2xl shadow-2xl"
+            >
+              <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-6 px-6 py-7">
+                {/* Category list */}
+                <div className="col-span-4 space-y-1.5 border-r border-white/10 pr-5">
+                  <div className="mb-3 text-[11px] font-mono uppercase tracking-widest text-slate-400">
+                    Power Engineering Categories
+                  </div>
+                  {categories.map((cat) => {
+                    const Icon = iconMap[cat.icon || "Zap"] || Zap;
+                    const selected = activeCat?.id === cat.id;
+                    return (
+                      <Link
+                        key={cat.id}
+                        href={`/shop?category=${cat.slug}`}
+                        onMouseEnter={() => setActiveCat(cat)}
+                        onClick={() => setMegaOpen(false)}
+                        className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition ${
+                          selected
+                            ? "bg-gradient-to-r from-amber-500/20 to-emerald-500/10 text-white border border-amber-400/30"
+                            : "text-slate-300 hover:bg-white/5 hover:text-white"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <Icon className={`h-4 w-4 ${selected ? "text-amber-400" : "text-slate-400"}`} />
+                          {cat.name}
+                        </span>
+                        <span className="text-xs font-mono text-slate-400">
+                          {cat.products_count ?? 0}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                  <Link
+                    href="/shop"
+                    onClick={() => setMegaOpen(false)}
+                    className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs font-semibold text-amber-400 hover:bg-white/10 transition"
+                  >
+                    <span>View All Products &amp; Technical Filter Finder</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+
+                {/* Live Category Product Preview */}
+                <div className="col-span-8">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-white">
+                        {activeCat?.name || "Featured Equipment"}
+                      </h3>
+                      <p className="text-xs text-slate-400 line-clamp-1">
+                        {activeCat?.description}
+                      </p>
+                    </div>
+                    {activeCat && (
+                      <Link
+                        href={`/shop?category=${activeCat.slug}`}
+                        onClick={() => setMegaOpen(false)}
+                        className="text-xs font-semibold text-amber-400 hover:underline flex items-center gap-1"
+                      >
+                        Browse all {activeCat.name} <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4">
+                    {(activeCat?.products || []).map((prod) => (
+                      <Link
+                        key={prod.id}
+                        href={`/product/${prod.slug}`}
+                        onClick={() => setMegaOpen(false)}
+                        className="glass-card rounded-2xl p-3.5 flex flex-col gap-3 group"
+                      >
+                        <div className="h-28 w-full rounded-xl bg-white/[0.95] p-2 flex items-center justify-center overflow-hidden">
+                          <img
+                            src={mediaUrl(prod.primary_image)}
+                            alt={prod.name}
+                            className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="text-xs font-semibold text-white line-clamp-2 group-hover:text-amber-300 transition">
+                          {prod.name}
+                        </div>
+                        <div className="mt-auto font-mono text-xs font-bold text-amber-400">
+                          {formatShortLKR(prod.effective_price)}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Mobile Dropdown Navigation */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="lg:hidden overflow-hidden border-t border-white/10 bg-[#060b1a]/98 backdrop-blur-2xl"
+            >
+              <div className="space-y-1 px-4 py-4">
+                {[
+                  { href: "/", label: "Home" },
+                  { href: "/shop", label: "All Products & Filter Finder" },
+                  { href: "/shop?category=ups", label: "UPS Systems" },
+                  { href: "/shop?category=battery", label: "UPS & Deep Cycle Batteries" },
+                  { href: "/shop?category=inverters", label: "Inverters & Solar" },
+                  { href: "/shop?category=isolation-transformer", label: "Isolation Transformers" },
+                  { href: "/compare", label: `Compare Products (${compareCount})` },
+                  { href: "/quotation", label: "Generate Official Quotation PDF" },
+                  { href: "/blog", label: "Knowledge Hub / Blog" },
+                  { href: "/account", label: "My Account & Orders" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-amber-400 transition"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
+  );
+}

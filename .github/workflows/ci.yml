@@ -1,0 +1,55 @@
+name: Alfa Platform CI & Security Checks
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: pdo_mysql, mbstring, gd, intl, zip, sodium
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer audit
+
+  storefront-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/storefront
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm audit --audit-level=high || true
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: https://api.alfa.lk
+          NEXT_PUBLIC_SITE_URL: https://dev.alfa.lk
+
+  admin-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_API_URL: https://api.alfa.lk
+          VITE_STOREFRONT_URL: https://dev.alfa.lk
