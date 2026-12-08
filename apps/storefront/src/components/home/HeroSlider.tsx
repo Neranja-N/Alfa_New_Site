@@ -2,7 +2,14 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { HeroSlide } from "@/types";
 
@@ -13,6 +20,7 @@ interface SlideVisual {
   useDataCenterVideo?: boolean;
   bgGradient: string;
   keyLight: string;
+  accentHex: string;
 }
 
 const SLIDE_VISUALS: SlideVisual[] = [
@@ -23,44 +31,88 @@ const SLIDE_VISUALS: SlideVisual[] = [
     useDataCenterVideo: true,
     bgGradient: "linear-gradient(112deg, #060c1a 0%, #0a162e 45%, #13284f 100%)",
     keyLight:
-      "radial-gradient(ellipse 46% 68% at 74% 50%, rgba(255,255,255,0.28) 0%, rgba(56,189,248,0.16) 44%, transparent 74%)",
+      "radial-gradient(ellipse 52% 72% at 68% 50%, rgba(255,255,255,0.28) 0%, rgba(56,189,248,0.18) 42%, transparent 74%)",
+    accentHex: "#f2a21d",
   },
   {
     tabLabel: "SLine UPS Family",
     image: "/hero/alfa-sline-lineup.webp",
     alt: "Alfa Energy Tech SLine Line-Interactive UPS Family",
     useDataCenterVideo: false,
-    bgGradient: "linear-gradient(112deg, #060c1a 0%, #0a1730 42%, #132a52 74%, #1a386b 100%)",
+    bgGradient: "linear-gradient(112deg, #050b18 0%, #0a1833 42%, #132c57 74%, #1c3d75 100%)",
     keyLight:
-      "radial-gradient(ellipse 46% 68% at 74% 50%, rgba(255,255,255,0.26) 0%, rgba(56,189,248,0.14) 44%, transparent 74%)",
+      "radial-gradient(ellipse 52% 72% at 68% 50%, rgba(255,255,255,0.28) 0%, rgba(56,189,248,0.16) 44%, transparent 74%)",
+    accentHex: "#38bdf8",
   },
   {
     tabLabel: "VRLA & Deep Cycle",
     image: "/hero/alfa-vrla-batteries.webp",
     alt: "Alfa Energy Tech VRLA & Deep Cycle Backup Batteries",
     useDataCenterVideo: false,
-    bgGradient: "linear-gradient(112deg, #060c1a 0%, #091a28 45%, #0f2c3c 78%, #153c4d 100%)",
+    bgGradient: "linear-gradient(112deg, #050b18 0%, #091d2c 45%, #0f3042 78%, #164458 100%)",
     keyLight:
-      "radial-gradient(ellipse 46% 68% at 74% 50%, rgba(255,255,255,0.24) 0%, rgba(52,211,153,0.16) 44%, transparent 74%)",
+      "radial-gradient(ellipse 52% 72% at 68% 50%, rgba(255,255,255,0.25) 0%, rgba(52,211,153,0.18) 44%, transparent 74%)",
+    accentHex: "#34d399",
   },
   {
     tabLabel: "Solar & Isolation",
     image: "/hero/alfa-solar-unit.webp",
     alt: "Alfa Energy Tech Solar & Electrical Isolation Systems",
     useDataCenterVideo: false,
-    bgGradient: "linear-gradient(112deg, #060c1a 0%, #11182d 45%, #1b2847 78%, #263457 100%)",
+    bgGradient: "linear-gradient(112deg, #060c1a 0%, #121b33 45%, #1d2d52 78%, #293c66 100%)",
     keyLight:
-      "radial-gradient(ellipse 46% 68% at 74% 50%, rgba(255,255,255,0.24) 0%, rgba(242,162,29,0.16) 44%, transparent 74%)",
+      "radial-gradient(ellipse 52% 72% at 68% 50%, rgba(255,255,255,0.26) 0%, rgba(242,162,29,0.18) 44%, transparent 74%)",
+    accentHex: "#f2a21d",
   },
 ];
 
-const SLIDE_DURATION_MS = 7000;
+const SLIDE_DURATION_MS = 7500;
 
 export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  // 1. Scroll-Driven Multi-Layer Parallax
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgScrollY = useTransform(scrollYProgress, [0, 1], [0, 130]);
+  const bgScrollScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.14]);
+  const gridScrollY = useTransform(scrollYProgress, [0, 1], [0, 65]);
+  const productScrollY = useTransform(scrollYProgress, [0, 1], [0, -52]);
+  const copyScrollY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const copyScrollOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
+
+  // 2. Smooth Spring Cursor 3D Parallax
+  const rawMouseX = useMotionValue(0);
+  const rawMouseY = useMotionValue(0);
+  const mouseX = useSpring(rawMouseX, { stiffness: 75, damping: 22, mass: 0.6 });
+  const mouseY = useSpring(rawMouseY, { stiffness: 75, damping: 22, mass: 0.6 });
+
+  const bgMouseX = useTransform(mouseX, [-0.5, 0.5], [14, -14]);
+  const bgMouseY = useTransform(mouseY, [-0.5, 0.5], [10, -10]);
+  const glowMouseX = useTransform(mouseX, [-0.5, 0.5], [-26, 26]);
+  const glowMouseY = useTransform(mouseY, [-0.5, 0.5], [-18, 18]);
+  const prodMouseX = useTransform(mouseX, [-0.5, 0.5], [-18, 18]);
+  const prodMouseY = useTransform(mouseY, [-0.5, 0.5], [-12, 12]);
+  const prodRotateY = useTransform(mouseX, [-0.5, 0.5], [-3.2, 3.2]);
+  const prodRotateX = useTransform(mouseY, [-0.5, 0.5], [1.8, -1.8]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    rawMouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    rawMouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    setPaused(false);
+    rawMouseX.set(0);
+    rawMouseY.set(0);
+  };
 
   const count = slides.length;
 
@@ -98,90 +150,115 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <section
+      ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#060c1a] border-b border-white/10 select-none"
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
     >
-      {/* Clean Enterprise Widescreen Hero Stage (ABB / Vertiv / KSTAR Standard) */}
-      <div className="relative h-[540px] sm:h-[580px] lg:h-[640px] w-full">
-        {/* FULL-BLEED BACKGROUND LAYER */}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={`bg-${current.id}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            className="absolute inset-0 z-0"
-          >
-            {showVideo ? (
-              <>
-                {/* Full-Bleed Enterprise Data Center / Power Infrastructure Background Video */}
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="h-full w-full object-cover object-center brightness-95 contrast-110 saturate-115"
-                  src="/hero/datacenter-bg.mp4"
-                />
-                {/* Restrained corporate overlay: readable left typography + crisp glowing studio backdrop behind right hardware */}
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(95deg, rgba(6,12,26,0.92) 0%, rgba(6,12,26,0.72) 38%, rgba(8,18,40,0.42) 68%, rgba(8,18,40,0.52) 100%)",
-                  }}
-                />
-                {/* Subtle studio key light directly behind the Alfa Energy hardware lineup */}
-                <div className="absolute inset-0" style={{ background: visual.keyLight }} />
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060c1a] via-[#060c1a]/50 to-transparent" />
-              </>
-            ) : (
-              <>
-                <div className="absolute inset-0" style={{ background: visual.bgGradient }} />
-                <div
-                  className="absolute inset-0 opacity-25"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-                    backgroundSize: "72px 72px",
-                  }}
-                />
-                <div className="absolute inset-0" style={{ background: visual.keyLight }} />
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#060c1a] via-[#060c1a]/40 to-transparent" />
-              </>
-            )}
-          </motion.div>
-        </AnimatePresence>
+      {/* Grand Enterprise Parallax Viewport */}
+      <div className="relative min-h-[640px] lg:h-[710px] w-full flex flex-col justify-between">
+        {/* LAYER 1: Deep Background Parallax Plane (Video / Corporate Gradient) */}
+        <motion.div
+          style={{
+            y: bgScrollY,
+            scale: bgScrollScale,
+            x: bgMouseX,
+            translateY: bgMouseY,
+          }}
+          className="pointer-events-none absolute -inset-6 z-0 will-change-transform"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={`bg-${current.id}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              className="h-full w-full"
+            >
+              {showVideo ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="h-full w-full object-cover object-center brightness-95 contrast-110 saturate-115"
+                    src="/hero/datacenter-bg.mp4"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(96deg, rgba(6,12,26,0.92) 0%, rgba(6,12,26,0.72) 34%, rgba(8,18,40,0.38) 66%, rgba(8,18,40,0.48) 100%)",
+                    }}
+                  />
+                </>
+              ) : (
+                <div className="h-full w-full" style={{ background: visual.bgGradient }} />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
 
-        {/* FOREGROUND CONTENT — Clean Two-Column Corporate Grid */}
-        <div className="relative z-10 mx-auto h-full max-w-[1440px] px-6 sm:px-14 lg:px-20 pb-16 flex items-center">
-          <div className="grid w-full grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* LEFT 6 COLS: Authoritative Enterprise Copy */}
-            <div className="lg:col-span-6">
+        {/* LAYER 2: Mid-Depth Architectural Grid & Dynamic Key Light Parallax Plane */}
+        <motion.div
+          style={{ y: gridScrollY, x: glowMouseX, translateY: glowMouseY }}
+          className="pointer-events-none absolute inset-0 z-[1] will-change-transform"
+        >
+          {!showVideo && (
+            <div
+              className="absolute inset-0 opacity-25"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)",
+                backgroundSize: "72px 72px",
+              }}
+            />
+          )}
+          <div
+            className="absolute inset-0 transition-all duration-700"
+            style={{ background: visual.keyLight }}
+          />
+        </motion.div>
+
+        {/* Soft Bottom Edge Vignette into Page */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 z-[2] bg-gradient-to-t from-[#060c1a] via-[#060c1a]/55 to-transparent" />
+
+        {/* LAYER 3: Foreground Content Stage (5-Col Editorial Copy + 7-Col Oversized Hardware Showcase) */}
+        <div className="relative z-10 mx-auto w-full flex-1 max-w-[1440px] px-6 sm:px-14 lg:px-20 pt-10 pb-20 lg:pt-6 lg:pb-16 flex items-center">
+          <div className="grid w-full grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+            {/* LEFT 5 COLS: Clean Authoritative Editorial Typography */}
+            <motion.div
+              style={{ y: copyScrollY, opacity: copyScrollOpacity }}
+              className="lg:col-span-5 z-20 will-change-transform"
+            >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={current.id}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  className="max-w-xl space-y-5"
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="h-[3px] w-10 bg-amber-400" />
+                    <span
+                      className="h-[3px] w-10 transition-colors duration-500"
+                      style={{ backgroundColor: visual.accentHex }}
+                    />
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-400">
                       {current.badge || "ALFA ENERGY TECH"}
                     </span>
                   </div>
 
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
+                  <h1 className="font-display text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
                     {current.title}
                   </h1>
 
-                  <p className="text-base sm:text-lg text-slate-200/95 leading-relaxed font-normal max-w-lg drop-shadow">
+                  <p className="text-base sm:text-lg text-slate-200/95 leading-relaxed font-normal max-w-md drop-shadow">
                     {current.subtitle || current.description}
                   </p>
 
@@ -208,27 +285,37 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   </div>
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </motion.div>
 
-            {/* RIGHT 6 COLS: Commanding Prepared Alfa Energy Product Lineup on ALL Slides */}
-            <div className="hidden lg:flex lg:col-span-6 items-center justify-center">
+            {/* RIGHT 7 COLS: Oversized, Commanding 3D-Parallax Real Alfa Hardware Showcase */}
+            <motion.div
+              style={{
+                y: productScrollY,
+                x: prodMouseX,
+                translateY: prodMouseY,
+                rotateY: prodRotateY,
+                rotateX: prodRotateX,
+                transformPerspective: 1200,
+              }}
+              className="lg:col-span-7 flex items-center justify-center lg:justify-end will-change-transform"
+            >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`img-${current.id}`}
-                  initial={{ opacity: 0, x: 28, scale: 0.97 }}
+                  initial={{ opacity: 0, x: 40, scale: 0.94 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -18, scale: 0.97 }}
-                  transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, x: -24, scale: 0.96 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className="relative flex items-center justify-center w-full"
                 >
                   <img
                     src={visual.image}
                     alt={visual.alt}
-                    className="max-h-[455px] xl:max-h-[490px] w-auto object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.85)] brightness-105 contrast-105"
+                    className="w-full max-w-[540px] sm:max-w-[640px] lg:max-w-[740px] xl:max-w-[780px] max-h-[340px] sm:max-h-[440px] lg:max-h-[545px] xl:max-h-[580px] object-contain drop-shadow-[0_32px_55px_rgba(0,0,0,0.88)] brightness-106 contrast-105"
                   />
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </motion.div>
           </div>
         </div>
 
@@ -262,8 +349,8 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           </button>
         )}
 
-        {/* Signature Enterprise Bottom 4-Tab Progress Bar */}
-        <div className="absolute inset-x-0 bottom-0 z-20 border-t border-white/12 bg-[#050a16]/82 backdrop-blur-xl">
+        {/* Signature Bottom 4-Tab Interactive Progress Bar */}
+        <div className="relative z-20 border-t border-white/12 bg-[#050a16]/84 backdrop-blur-xl">
           <div className="mx-auto grid max-w-[1440px] grid-cols-2 sm:grid-cols-4 px-4 sm:px-10 lg:px-14">
             {slides.map((s, i) => {
               const active = i === index;

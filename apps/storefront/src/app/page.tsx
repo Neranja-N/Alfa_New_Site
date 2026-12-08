@@ -1,13 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Zap,
-  BatteryCharging,
-  Sun,
-  Cpu,
-  Wind,
-  Plug,
-  ShieldCheck,
   FileText,
   GitCompareArrows,
   Clock,
@@ -16,6 +9,7 @@ import {
 } from "lucide-react";
 import { apiFetch, mediaUrl } from "@/lib/api";
 import { HeroSlider } from "@/components/home/HeroSlider";
+import { PowerBentoSection } from "@/components/home/PowerBentoSection";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import type { BlogPost, Brand, Category, HeroSlide, Product } from "@/types";
 
@@ -28,23 +22,7 @@ interface HomePayload {
   best_sellers: Product[];
   latest_posts: BlogPost[];
   brands: Brand[];
-  stats: {
-    products_count: number;
-    orders_fulfilled: number;
-    categories_count: number;
-    warranty_support: string;
-  };
 }
-
-const catIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  Zap,
-  BatteryCharging,
-  Sun,
-  Cpu,
-  Wind,
-  Plug,
-  ShieldCheck,
-};
 
 export default async function HomePage() {
   let data: HomePayload = {
@@ -54,98 +32,21 @@ export default async function HomePage() {
     best_sellers: [],
     latest_posts: [],
     brands: [],
-    stats: {
-      products_count: 37,
-      orders_fulfilled: 475,
-      categories_count: 7,
-      warranty_support: "24/7 Islandwide",
-    },
   };
 
   try {
-    data = await apiFetch<HomePayload>("/home", { revalidate: 60 });
+    data = await apiFetch<HomePayload>("/home", { revalidate: 30 });
   } catch {
     // Graceful empty fallback if API is offline during static analysis
   }
 
   return (
     <div className="w-full">
-      {/* 1. Full-Width Enterprise Hero Slider (Clean ABB / Vertiv / KSTAR Layout) */}
+      {/* 1. Full-Width Multi-Layer Parallax Hero Slider */}
       <HeroSlider slides={data.slides} />
 
-      {/* 1b. Clean Architectural Trust Bar (Below Hero, Never Covering Media) */}
-      <section className="w-full border-b border-white/[0.07] bg-[#070e1f]/90">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-5">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
-            {[
-              { value: `${data.stats.products_count}+`, label: "Engineered Power Systems", accent: "text-amber-400" },
-              { value: `${data.stats.orders_fulfilled}+`, label: "Orders Delivered Across LK", accent: "text-emerald-400" },
-              { value: "0 ms", label: "True Online Transfer Time", accent: "text-cyan-400" },
-              { value: "24/7", label: "Colombo Technical Support", accent: "text-white" },
-            ].map((m) => (
-              <div key={m.label} className="flex items-baseline gap-3 pt-2 lg:pt-0 lg:pl-6 first:pl-0 first:pt-0">
-                <span className={`font-mono text-xl sm:text-2xl font-bold ${m.accent}`}>{m.value}</span>
-                <span className="text-xs uppercase tracking-wider text-slate-400">{m.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Structured Power Category Matrix */}
-      <section className="w-full py-16">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <div className="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 mb-2">
-                Engineered Product Lines
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
-                Explore by Power Architecture
-              </h2>
-            </div>
-            <Link
-              href="/shop"
-              className="btn-glass rounded-xl px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-2 self-start sm:self-auto"
-            >
-              Open Technical Filter Finder <ArrowRight className="h-4 w-4 text-amber-400" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {data.categories.map((cat) => {
-              const Icon = catIcons[cat.icon || "Zap"] || Zap;
-              return (
-                <Link
-                  key={cat.id}
-                  href={`/shop?category=${cat.slug}`}
-                  className="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 group relative overflow-hidden"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400/20 to-emerald-400/10 border border-amber-400/25 text-amber-400 group-hover:scale-110 transition-transform">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-300">
-                      {cat.products_count ?? 0} models
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-white group-hover:text-amber-300 transition">
-                      {cat.name}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                      {cat.description}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-                    Explore Lineup <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 2. Clean Asymmetrical Power Portfolio Bento Showcase */}
+      <PowerBentoSection categories={data.categories} />
 
       {/* 3. Featured Systems Sliding Carousel */}
       <ProductCarousel
@@ -156,12 +57,15 @@ export default async function HomePage() {
         actionLabel="Browse Full Catalog"
       />
 
-      {/* 4. Futuristic Glass Engineering Pillars (Redlines-inspired dramatic full-width showcase) */}
+      {/* 4. Engineering Value Pillars */}
       <section className="w-full py-16 border-y border-white/[0.07] bg-[#060b19]/80">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
           <div className="max-w-2xl mb-10">
-            <div className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400 mb-2">
-              Why Alfa Energy Tech
+            <div className="flex items-center gap-3 mb-2.5">
+              <span className="h-[2px] w-8 bg-cyan-400" />
+              <span className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">
+                Why Alfa Energy Tech
+              </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
               Precision Power. <span className="energy-gradient-text">Zero Downtime.</span>
@@ -286,8 +190,11 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <div className="text-xs font-mono uppercase tracking-[0.22em] text-amber-400 mb-2">
-                  Insights &amp; Technical Guides
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="h-[2px] w-8 bg-amber-400" />
+                  <span className="text-xs font-mono uppercase tracking-[0.22em] text-amber-400">
+                    Insights &amp; Technical Guides
+                  </span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
                   Alfa Energy Knowledge Hub
