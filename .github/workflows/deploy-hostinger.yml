@@ -7,7 +7,7 @@ on:
 
 concurrency:
   group: hostinger-ftp-deploy
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy-admin:
@@ -53,14 +53,16 @@ jobs:
           php-version: "8.4"
           extensions: pdo_mysql, mbstring, gd, intl, zip, sodium
 
-      - name: Install Production Composer Dependencies & Prepare Storage
+      - name: Install Production Composer Dependencies & Bundle vendor.zip
         working-directory: apps/api
         run: |
           composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+          zip -qr vendor.zip vendor
+          rm -rf vendor
           mkdir -p storage/app/private storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
           touch storage/app/private/.keep storage/framework/cache/data/.keep storage/framework/sessions/.keep storage/framework/views/.keep storage/logs/.keep
 
-      - name: Deploy API to Hostinger via FTPS
+      - name: Deploy API to Hostinger via FTPS (Fast Sync)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_SERVER }}
@@ -74,6 +76,7 @@ jobs:
             **/.git*/**
             .env
             .env.*
+            vendor/**
             tests/**
             node_modules/**
             storage/logs/*.log

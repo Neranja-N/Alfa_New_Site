@@ -7,7 +7,7 @@ DirectoryIndex public/index.php
     RewriteEngine On
 
     # Block direct access to sensitive files and directories (OWASP)
-    RewriteRule ^(\.env|composer\.(json|lock)|artisan|phpunit\.xml|package\.json|default\.php) - [F,L,NC]
+    RewriteRule ^(\.env|composer\.(json|lock)|artisan|phpunit\.xml|package\.json|default\.php|vendor\.zip) - [F,L,NC]
     RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L,NC]
 
     # Route all requests cleanly to Laravel's /public front controller
