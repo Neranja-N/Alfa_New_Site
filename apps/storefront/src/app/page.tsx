@@ -19,6 +19,8 @@ import { HeroSlider } from "@/components/home/HeroSlider";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import type { BlogPost, Brand, Category, HeroSlide, Product } from "@/types";
 
+export const revalidate = 30;
+
 interface HomePayload {
   slides: HeroSlide[];
   categories: Category[];

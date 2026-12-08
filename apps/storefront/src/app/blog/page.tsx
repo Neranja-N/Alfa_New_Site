@@ -4,6 +4,8 @@ import { ArrowRight, Clock, BookOpen } from "lucide-react";
 import { apiFetch, mediaUrl } from "@/lib/api";
 import type { BlogPost } from "@/types";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Knowledge Hub & Power Engineering Blog",
   description:

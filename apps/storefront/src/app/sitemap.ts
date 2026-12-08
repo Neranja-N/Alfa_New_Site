@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { apiFetch, SITE_URL } from "@/lib/api";
 
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1.0 },
