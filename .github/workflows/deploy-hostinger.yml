@@ -7,7 +7,7 @@ on:
 
 concurrency:
   group: hostinger-ftp-deploy
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy-admin:
@@ -39,7 +39,7 @@ jobs:
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           protocol: ftps
           local-dir: apps/admin/dist/
-          server-dir: ${{ vars.ADMIN_FTP_DIR || '/admin/' }}
+          server-dir: ${{ vars.ADMIN_FTP_DIR || '/domains/alfa.lk/public_html/admin/' }}
           dangerous-clean-slate: false
 
   deploy-api:
@@ -53,9 +53,12 @@ jobs:
           php-version: "8.4"
           extensions: pdo_mysql, mbstring, gd, intl, zip, sodium
 
-      - name: Install Production Composer Dependencies
+      - name: Install Production Composer Dependencies & Prepare Storage
         working-directory: apps/api
-        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+        run: |
+          composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+          mkdir -p storage/app/private storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+          touch storage/app/private/.keep storage/framework/cache/data/.keep storage/framework/sessions/.keep storage/framework/views/.keep storage/logs/.keep
 
       - name: Deploy API to Hostinger via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -65,7 +68,7 @@ jobs:
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           protocol: ftps
           local-dir: apps/api/
-          server-dir: ${{ vars.API_FTP_DIR || '/api/' }}
+          server-dir: ${{ vars.API_FTP_DIR || '/domains/alfa.lk/public_html/api/' }}
           exclude: |
             **/.git*
             **/.git*/**
@@ -73,9 +76,6 @@ jobs:
             .env.*
             tests/**
             node_modules/**
-            storage/logs/**
-            storage/app/private/**
-            storage/framework/cache/**
-            storage/framework/sessions/**
-            storage/framework/views/**
+            storage/logs/*.log
+            storage/framework/views/*.php
             database/*.sqlite
