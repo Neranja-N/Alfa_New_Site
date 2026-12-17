@@ -152,5 +152,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/users', [AdminSettingsController::class, 'users'])->middleware('staff:users.manage');
         Route::post('/users/staff', [AdminSettingsController::class, 'createStaff'])->middleware('staff:users.manage');
         Route::get('/audit-logs', [AdminSettingsController::class, 'auditLogs'])->middleware('staff:audit.view');
+        Route::get('/system/status', [AdminSettingsController::class, 'systemStatus'])->middleware('staff:settings.manage');
+        Route::post('/system/sync', [AdminSettingsController::class, 'runSystemSync'])->middleware('staff:settings.manage');
     });
 });

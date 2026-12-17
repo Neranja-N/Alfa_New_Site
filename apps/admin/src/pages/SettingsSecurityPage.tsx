@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShieldCheck, Users, Layers, Tag, Lock } from "lucide-react";
+import { ShieldCheck, Users, Layers, Tag, Lock, Database, RefreshCw, CheckCircle2, AlertTriangle } from "lucide-react";
 import { adminFetch } from "../lib/api";
 
 interface AuditRow {
@@ -40,12 +40,31 @@ interface UserRow {
   two_factor_confirmed_at?: string | null;
 }
 
+interface SystemStatus {
+  projects_table: boolean;
+  inquiries_table: boolean;
+  blog_gallery_column: boolean;
+  projects_count: number;
+  needs_sync: boolean;
+}
+
+interface SystemSyncResult {
+  message: string;
+  projects_count: number;
+  migrate_output: string;
+  import_output: string;
+  status: SystemStatus;
+}
+
 export function SettingsSecurityPage() {
-  const [tab, setTab] = useState<"audit" | "slides" | "coupons" | "staff">("audit");
+  const [tab, setTab] = useState<"audit" | "slides" | "coupons" | "staff" | "system">("audit");
   const [logs, setLogs] = useState<AuditRow[]>([]);
   const [slides, setSlides] = useState<SlideRow[]>([]);
   const [coupons, setCoupons] = useState<CouponRow[]>([]);
   const [users, setUsers] = useState<UserRow[]>([]);
+  const [sysStatus, setSysStatus] = useState<SystemStatus | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [syncLog, setSyncLog] = useState<{ migrate: string; importOut: string } | null>(null);
   const [msg, setMsg] = useState("");
 
   // New coupon
@@ -60,18 +79,41 @@ export function SettingsSecurityPage() {
   const [sPass, setSPass] = useState("");
 
   const load = async () => {
-    const [mRes, aRes, uRes] = await Promise.all([
+    const [mRes, aRes, uRes, sRes] = await Promise.all([
       adminFetch<{ slides: SlideRow[]; coupons: CouponRow[] }>("/admin/meta"),
       adminFetch<{ data: AuditRow[] }>("/admin/audit-logs").catch(() => ({ data: [] })),
       adminFetch<{ data: UserRow[] }>("/admin/users").catch(() => ({ data: [] })),
+      adminFetch<SystemStatus>("/admin/system/status").catch(() => null),
     ]);
     setSlides(mRes.slides || []);
     setCoupons(mRes.coupons || []);
     setLogs(aRes.data || []);
     setUsers(uRes.data || []);
+    if (sRes) setSysStatus(sRes);
   };
 
   useEffect(() => { load(); }, []);
+
+  const runSystemSync = async () => {
+    setSyncing(true);
+    setMsg("");
+    try {
+      const res = await adminFetch<SystemSyncResult>("/admin/system/sync", {
+        method: "POST",
+      });
+      setSysStatus(res.status);
+      setSyncLog({
+        migrate: res.migrate_output || "Nothing to migrate.",
+        importOut: res.import_output || "Completed.",
+      });
+      setMsg(res.message);
+      await load();
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : "Database sync failed.");
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const addCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -115,10 +157,11 @@ export function SettingsSecurityPage() {
 
       <div className="flex flex-wrap gap-2">
         {[
-          { id: "audit", label: "OWASP Audit Logs", icon: ShieldCheck },
+          { id: "audit", label: "Audit Logs", icon: ShieldCheck },
           { id: "staff", label: "Staff & Customers", icon: Users },
           { id: "slides", label: "Hero Slides", icon: Layers },
           { id: "coupons", label: "Coupons", icon: Tag },
+          { id: "system", label: sysStatus?.needs_sync ? "System & DB Sync (Action Needed)" : "System & DB Sync", icon: Database },
         ].map((t) => (
           <button
             key={t.id}
@@ -241,6 +284,68 @@ export function SettingsSecurityPage() {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {tab === "system" && (
+          <div className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+              <div>
+                <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
+                  <Database className="h-5 w-5 text-amber-400" /> Live Database Migrations &amp; Portfolio Sync
+                </h2>
+                <p className="text-xs text-slate-400 mt-1 max-w-2xl">
+                  Runs pending Laravel database migrations, syncs the 8 commissioned Alfa Energy Tech portfolio projects and RBAC permissions, and clears application caches safely without SSH.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={syncing}
+                onClick={runSystemSync}
+                className="btn-energy rounded-xl px-5 py-3 text-xs font-bold inline-flex items-center justify-center gap-2 shrink-0 disabled:opacity-60"
+              >
+                <RefreshCw className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`} />
+                {syncing ? "Running Migrations & Sync..." : "Run Pending DB Migrations & Sync Projects"}
+              </button>
+            </div>
+
+            {sysStatus && (
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+                {[
+                  { label: "Projects Table", ok: sysStatus.projects_table, detail: sysStatus.projects_table ? `${sysStatus.projects_count} Projects Live` : "Pending Migration" },
+                  { label: "Contact Inquiries Table", ok: sysStatus.inquiries_table, detail: sysStatus.inquiries_table ? "Ready (info@alfa.lk)" : "Pending Migration" },
+                  { label: "Blog Gallery Column", ok: sysStatus.blog_gallery_column, detail: sysStatus.blog_gallery_column ? "Ready" : "Pending Migration" },
+                  { label: "Overall DB Status", ok: !sysStatus.needs_sync, detail: sysStatus.needs_sync ? "Click Sync Button Above" : "Up to Date" },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-400">{item.label}</span>
+                      {item.ok ? (
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                      ) : (
+                        <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" />
+                      )}
+                    </div>
+                    <div className={`mt-2 font-mono text-xs font-bold ${item.ok ? "text-emerald-300" : "text-amber-300"}`}>
+                      {item.detail}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {syncLog && (
+              <div className="space-y-3">
+                <div className="rounded-2xl border border-white/10 bg-[#050814] p-4">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-amber-400 mb-2">Migration Output</div>
+                  <pre className="text-[11px] font-mono text-slate-300 whitespace-pre-wrap overflow-x-auto">{syncLog.migrate}</pre>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-[#050814] p-4">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">Portfolio &amp; Permissions Sync Output</div>
+                  <pre className="text-[11px] font-mono text-slate-300 whitespace-pre-wrap overflow-x-auto">{syncLog.importOut}</pre>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

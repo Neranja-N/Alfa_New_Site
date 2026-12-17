@@ -8,11 +8,14 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Coupon;
 use App\Models\HeroSlide;
+use App\Models\Project;
 use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
@@ -160,5 +163,67 @@ class AdminSettingsController extends Controller
         }
 
         return response()->json($query->paginate(40));
+    }
+
+    public function systemStatus(): JsonResponse
+    {
+        $hasProjects = Schema::hasTable('projects');
+        $hasInquiries = Schema::hasTable('contact_inquiries');
+        $hasBlogGallery = Schema::hasTable('blog_posts') && Schema::hasColumn('blog_posts', 'gallery');
+        $projectsCount = $hasProjects ? Project::count() : 0;
+
+        return response()->json([
+            'projects_table' => $hasProjects,
+            'inquiries_table' => $hasInquiries,
+            'blog_gallery_column' => $hasBlogGallery,
+            'projects_count' => $projectsCount,
+            'needs_sync' => ! ($hasProjects && $hasInquiries && $hasBlogGallery) || $projectsCount === 0,
+        ]);
+    }
+
+    public function runSystemSync(Request $request): JsonResponse
+    {
+        Artisan::call('migrate', ['--force' => true]);
+        $migrateOutput = trim(Artisan::output());
+
+        Artisan::call('legacy:import-projects');
+        $importOutput = trim(Artisan::output());
+
+        foreach (['config:clear', 'route:clear', 'view:clear'] as $cmd) {
+            try {
+                Artisan::call($cmd);
+            } catch (\Throwable) {
+                // Non-fatal on shared hosting
+            }
+        }
+
+        $hasProjects = Schema::hasTable('projects');
+        $hasInquiries = Schema::hasTable('contact_inquiries');
+        $hasBlogGallery = Schema::hasTable('blog_posts') && Schema::hasColumn('blog_posts', 'gallery');
+        $projectsCount = $hasProjects ? Project::count() : 0;
+
+        AuditLog::record(
+            'system.migrated_and_synced',
+            'system',
+            null,
+            null,
+            ['projects_count' => $projectsCount],
+            $request->user(),
+            $request
+        );
+
+        return response()->json([
+            'message' => 'Database migrations applied, portfolio projects synced, and caches cleared.',
+            'projects_count' => $projectsCount,
+            'migrate_output' => $migrateOutput,
+            'import_output' => $importOutput,
+            'status' => [
+                'projects_table' => $hasProjects,
+                'inquiries_table' => $hasInquiries,
+                'blog_gallery_column' => $hasBlogGallery,
+                'projects_count' => $projectsCount,
+                'needs_sync' => ! ($hasProjects && $hasInquiries && $hasBlogGallery) || $projectsCount === 0,
+            ],
+        ]);
     }
 }
