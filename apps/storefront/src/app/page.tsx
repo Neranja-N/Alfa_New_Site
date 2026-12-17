@@ -1,22 +1,17 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Zap,
-  BatteryCharging,
-  Sun,
-  Cpu,
-  Wind,
-  Plug,
-  ShieldCheck,
   FileText,
   GitCompareArrows,
-  Clock,
-  Wrench,
   BookOpen,
 } from "lucide-react";
 import { apiFetch, mediaUrl } from "@/lib/api";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
+import {
+  HomeCategorySpotlightGrid,
+  HomeEngineeringTelemetry,
+} from "@/components/home/HomeInteractiveSections";
 import type { BlogPost, Brand, Category, HeroSlide, Product } from "@/types";
 
 export const revalidate = 30;
@@ -29,16 +24,6 @@ interface HomePayload {
   latest_posts: BlogPost[];
   brands: Brand[];
 }
-
-const catIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  Zap,
-  BatteryCharging,
-  Sun,
-  Cpu,
-  Wind,
-  Plug,
-  ShieldCheck,
-};
 
 export default async function HomePage() {
   let data: HomePayload = {
@@ -81,38 +66,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {data.categories.map((cat) => {
-              const Icon = catIcons[cat.icon || "Zap"] || Zap;
-              return (
-                <Link
-                  key={cat.id}
-                  href={`/shop?category=${cat.slug}`}
-                  className="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 group relative overflow-hidden"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400/20 to-emerald-400/10 border border-amber-400/25 text-amber-400 group-hover:scale-110 transition-transform">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-300">
-                      {cat.products_count ?? 0} models
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-white group-hover:text-amber-300 transition">
-                      {cat.name}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                      {cat.description}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-                    Explore Lineup <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+          <HomeCategorySpotlightGrid categories={data.categories} />
         </div>
       </section>
 
@@ -125,59 +79,8 @@ export default async function HomePage() {
         actionLabel="Browse Full Catalog"
       />
 
-      {/* 4. Engineering Value Pillars */}
-      <section className="w-full py-16 border-y border-white/[0.07] bg-[#060b19]/80">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-          <div className="max-w-2xl mb-10">
-            <div className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400 mb-2">
-              Why Alfa Energy Tech
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
-              Precision Power. <span className="energy-gradient-text">Zero Downtime.</span>
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-400">
-              Every system we supply is backed by verified technical datasheets, official Sri Lankan warranty support, and transparent retail pricing in LKR.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                icon: FileText,
-                title: "Live Technical Datasheets",
-                desc: "Inspect full electrical specs inline or download official Alfa Energy PDF spec sheets directly from every product page.",
-                accent: "text-amber-400 bg-amber-400/15 border-amber-400/30",
-              },
-              {
-                icon: GitCompareArrows,
-                title: "Side-by-Side Spec Matrix",
-                desc: "Compare up to 4 UPS units, batteries, or inverters with automatic specification difference highlighting.",
-                accent: "text-cyan-400 bg-cyan-400/15 border-cyan-400/30",
-              },
-              {
-                icon: Wrench,
-                title: "Instant Official Quotations",
-                desc: "Generate branded LKR PDF quotations with company details and Commercial Bank info in seconds for corporate procurement.",
-                accent: "text-emerald-400 bg-emerald-400/15 border-emerald-400/30",
-              },
-              {
-                icon: Clock,
-                title: "Islandwide Delivery & Support",
-                desc: "Rapid Colombo & islandwide dispatch, free delivery over LKR 150,000, or convenient showroom pickup at Dehiwala.",
-                accent: "text-amber-300 bg-amber-300/15 border-amber-300/30",
-              },
-            ].map((item) => (
-              <div key={item.title} className="glass-panel rounded-3xl p-6 space-y-4">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${item.accent}`}>
-                  <item.icon className="h-6 w-6" />
-                </div>
-                <h3 className="font-display text-lg font-bold text-white">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 4. Engineering Telemetry, Spring Solutions Tabs & Value Pillars */}
+      <HomeEngineeringTelemetry />
 
       {/* 5. Best Sellers Carousel */}
       <ProductCarousel
@@ -191,34 +94,34 @@ export default async function HomePage() {
       {/* 6. Full-Width Glass Quotation & Compare CTA Banner */}
       <section className="w-full py-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-[2rem] glass-strong border border-amber-400/25 p-8 sm:p-12">
+          <div className="relative overflow-hidden rounded-[2rem] glass-strong border border-amber-400/25 p-6 sm:p-10 lg:p-12">
             <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amber-400/20 blur-[90px]" />
             <div className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-[90px]" />
 
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3.5 py-1 text-[11px] font-mono uppercase tracking-widest text-emerald-300 mb-4">
-                  <FileText className="h-3.5 w-3.5" /> Corporate &amp; Retail Procurement
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3 sm:px-3.5 py-1 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-widest text-emerald-300 mb-4 whitespace-nowrap">
+                  <FileText className="h-3.5 w-3.5 shrink-0" /> Corporate &amp; Retail Procurement
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
                   Need a Formal LKR Quotation PDF for Your Office or Project?
                 </h2>
-                <p className="mt-3 text-sm sm:text-base text-slate-300">
-                  Select any combination of UPS units, VRLA batteries, inverters, or isolation transformers and download a stamped Alfa Energy Tech PDF quotation instantly.
+                <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  Select any combination of UPS units, VRLA batteries, inverters, or isolation transformers and download an official Alfa Energy Tech PDF quotation instantly.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
                 <Link
                   href="/quotation"
-                  className="btn-energy rounded-2xl px-6 py-4 text-sm inline-flex items-center gap-2"
+                  className="btn-energy rounded-2xl px-6 py-3.5 sm:py-4 text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto"
                 >
-                  Generate Quotation PDF <ArrowRight className="h-4 w-4" />
+                  Generate Quotation PDF <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
                 <Link
                   href="/compare"
-                  className="btn-glass rounded-2xl px-6 py-4 text-sm font-semibold inline-flex items-center gap-2"
+                  className="btn-glass rounded-2xl px-6 py-3.5 sm:py-4 text-sm font-semibold inline-flex items-center justify-center gap-2 w-full sm:w-auto"
                 >
-                  <GitCompareArrows className="h-4 w-4 text-cyan-400" />
+                  <GitCompareArrows className="h-4 w-4 text-cyan-400 shrink-0" />
                   Compare Products
                 </Link>
               </div>

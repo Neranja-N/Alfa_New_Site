@@ -22,21 +22,45 @@ class PdfGeneratorService
             return null;
         }
 
+        // DomPDF handles PNG/JPEG reliably; convert WebP to PNG when GD supports it
+        if ($mime === 'image/webp') {
+            if (function_exists('imagecreatefromwebp')) {
+                $im = @imagecreatefromwebp($path);
+                if ($im) {
+                    ob_start();
+                    imagepng($im);
+                    $png = ob_get_clean();
+                    imagedestroy($im);
+                    if ($png) {
+                        return 'data:image/png;base64,'.base64_encode($png);
+                    }
+                }
+            }
+
+            return null;
+        }
+
         return 'data:'.$mime.';base64,'.base64_encode(File::get($path));
     }
 
     private function logoBase64(): ?string
     {
+        $trimmed = public_path('brand/logo-letterhead.png');
+        if (File::exists($trimmed)) {
+            return $this->fileToBase64($trimmed);
+        }
+
         return $this->fileToBase64(public_path('brand/logo-color.png'));
     }
 
     public function generateSpecSheet(Product $product): array
     {
-        // If a custom PDF datasheet was uploaded in admin, serve it directly
+        // If a custom PDF datasheet was uploaded in admin, always serve the original uploaded PDF
         if ($product->spec_sheet_path && Storage::disk('local')->exists($product->spec_sheet_path)) {
             return [
                 'binary' => Storage::disk('local')->get($product->spec_sheet_path),
                 'filename' => ($product->sku ?: $product->slug).'-datasheet.pdf',
+                'source' => 'uploaded',
             ];
         }
 
@@ -55,6 +79,7 @@ class PdfGeneratorService
         return [
             'binary' => $pdf->output(),
             'filename' => ($product->sku ?: $product->slug).'-spec-sheet.pdf',
+            'source' => 'generated',
         ];
     }
 

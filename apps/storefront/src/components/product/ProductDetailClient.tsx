@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ShoppingBag,
@@ -17,6 +17,8 @@ import {
   X,
   ChevronRight,
   Landmark,
+  ExternalLink,
+  Loader2,
 } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
 import { apiFetch, formatLKR, mediaUrl, stockLabel } from "@/lib/api";
@@ -39,6 +41,51 @@ export function ProductDetailClient({
   const [qty, setQty] = useState(1);
   const [tab, setTab] = useState<"specs" | "overview" | "reviews">("specs");
   const [specModalOpen, setSpecModalOpen] = useState(false);
+  const [specBlobUrl, setSpecBlobUrl] = useState<string | null>(null);
+  const [specLoading, setSpecLoading] = useState(false);
+  const [specError, setSpecError] = useState(false);
+
+  useEffect(() => {
+    if (!specModalOpen) {
+      if (specBlobUrl) {
+        URL.revokeObjectURL(specBlobUrl);
+        setSpecBlobUrl(null);
+      }
+      setSpecError(false);
+      return;
+    }
+
+    let cancelled = false;
+    let createdUrl: string | null = null;
+    setSpecLoading(true);
+    setSpecError(false);
+
+    const freshUrl = `${specViewUrl}${specViewUrl.includes("?") ? "&" : "?"}_t=${Date.now()}`;
+
+    fetch(freshUrl, { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load datasheet");
+        return res.blob();
+      })
+      .then((blob) => {
+        if (cancelled) return;
+        const pdfBlob = blob.type === "application/pdf" ? blob : new Blob([blob], { type: "application/pdf" });
+        createdUrl = URL.createObjectURL(pdfBlob);
+        setSpecBlobUrl(createdUrl);
+      })
+      .catch(() => {
+        if (!cancelled) setSpecError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setSpecLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+      if (createdUrl) URL.revokeObjectURL(createdUrl);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [specModalOpen, specViewUrl]);
 
   // Review form state
   const [revName, setRevName] = useState("");
@@ -482,6 +529,14 @@ export function ProductDetailClient({
               </div>
               <div className="flex items-center gap-2">
                 <a
+                  href={specViewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-glass rounded-xl px-3 py-2 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> Open in Tab
+                </a>
+                <a
                   href={specDownloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -492,17 +547,54 @@ export function ProductDetailClient({
                 <button
                   type="button"
                   onClick={() => setSpecModalOpen(false)}
-                  className="rounded-xl bg-white/10 p-2 text-white hover:bg-white/20"
+                  className="rounded-xl bg-white/10 p-2 text-white hover:bg-white/20 cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
             </div>
-            <iframe
-              src={specViewUrl}
-              title={`Specification Sheet — ${product.name}`}
-              className="flex-1 w-full bg-white"
-            />
+            <div className="relative flex-1 w-full bg-[#0b1328]">
+              {specLoading && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-slate-300">
+                  <Loader2 className="h-8 w-8 animate-spin text-amber-400" />
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                    Generating Official Technical Datasheet PDF...
+                  </p>
+                </div>
+              )}
+              {!specLoading && specError && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+                  <p className="text-sm text-slate-300">
+                    Inline PDF preview is blocked by your browser settings. You can open or download it directly:
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <a
+                      href={specViewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-glass rounded-xl px-4 py-2.5 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5"
+                    >
+                      <ExternalLink className="h-4 w-4" /> Open PDF in New Tab
+                    </a>
+                    <a
+                      href={specDownloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-energy rounded-xl px-4 py-2.5 text-xs inline-flex items-center gap-1.5"
+                    >
+                      <FileDown className="h-4 w-4" /> Download PDF
+                    </a>
+                  </div>
+                </div>
+              )}
+              {!specLoading && !specError && (
+                <iframe
+                  src={specBlobUrl || specViewUrl}
+                  title={`Specification Sheet — ${product.name}`}
+                  className="h-full w-full bg-white border-0"
+                />
+              )}
+            </div>
           </div>
         </div>
       )}

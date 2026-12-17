@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\Admin\AdminBlogController;
+use App\Http\Controllers\Api\Admin\AdminInquiryController;
 use App\Http\Controllers\Api\Admin\AdminOrderController;
 use App\Http\Controllers\Api\Admin\AdminProductController;
+use App\Http\Controllers\Api\Admin\AdminProjectController;
 use App\Http\Controllers\Api\Admin\AdminQuotationController;
 use App\Http\Controllers\Api\Admin\AdminSettingsController;
 use App\Http\Controllers\Api\Admin\DashboardController;
@@ -12,6 +14,8 @@ use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\CheckoutController;
+use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\QuotationController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +34,13 @@ Route::prefix('v1')->group(function () {
     // Blog
     Route::get('/blog', [BlogController::class, 'index']);
     Route::get('/blog/{slug}', [BlogController::class, 'show']);
+
+    // Projects Portfolio
+    Route::get('/projects', [ProjectController::class, 'index']);
+    Route::get('/projects/{slug}', [ProjectController::class, 'show']);
+
+    // Contact Form (dispatches email to info@alfa.lk & logs inquiry)
+    Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1');
 
     // Cart (guest via X-Cart-Session header or authenticated user)
     Route::get('/cart', [CartController::class, 'show']);
@@ -89,6 +100,7 @@ Route::prefix('v1')->group(function () {
         Route::delete('/products/{id}', [AdminProductController::class, 'destroy'])->middleware('staff:products.manage');
         Route::post('/products/upload-image', [AdminProductController::class, 'uploadImage'])->middleware('staff:products.manage');
         Route::post('/products/{id}/spec-sheet', [AdminProductController::class, 'uploadSpecSheet'])->middleware('staff:products.manage');
+        Route::delete('/products/{id}/spec-sheet', [AdminProductController::class, 'deleteSpecSheet'])->middleware('staff:products.manage');
 
         // Orders, Manual Orders, Invoices & Slips
         Route::get('/orders', [AdminOrderController::class, 'index'])->middleware('staff:orders.view');
@@ -112,6 +124,20 @@ Route::prefix('v1')->group(function () {
         Route::post('/blog', [AdminBlogController::class, 'store'])->middleware('staff:blog.manage');
         Route::put('/blog/{id}', [AdminBlogController::class, 'update'])->middleware('staff:blog.manage');
         Route::delete('/blog/{id}', [AdminBlogController::class, 'destroy'])->middleware('staff:blog.manage');
+        Route::post('/blog/upload-image', [AdminBlogController::class, 'uploadImage'])->middleware('staff:blog.manage');
+
+        // Projects Portfolio CRUD
+        Route::get('/projects', [AdminProjectController::class, 'index']);
+        Route::get('/projects/{id}', [AdminProjectController::class, 'show']);
+        Route::post('/projects', [AdminProjectController::class, 'store'])->middleware('staff:projects.manage');
+        Route::put('/projects/{id}', [AdminProjectController::class, 'update'])->middleware('staff:projects.manage');
+        Route::delete('/projects/{id}', [AdminProjectController::class, 'destroy'])->middleware('staff:projects.manage');
+        Route::post('/projects/upload-image', [AdminProjectController::class, 'uploadImage'])->middleware('staff:projects.manage');
+
+        // Contact Inquiries (info@alfa.lk inbox)
+        Route::get('/inquiries', [AdminInquiryController::class, 'index']);
+        Route::patch('/inquiries/{id}', [AdminInquiryController::class, 'update']);
+        Route::delete('/inquiries/{id}', [AdminInquiryController::class, 'destroy']);
 
         // Settings, Hero Slides, Coupons, Categories, Staff, Audit Logs
         Route::get('/meta', [AdminSettingsController::class, 'meta']);

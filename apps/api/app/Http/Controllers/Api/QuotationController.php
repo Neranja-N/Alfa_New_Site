@@ -87,10 +87,15 @@ class QuotationController extends Controller
             return $q->load('items');
         });
 
-        $signedPdfUrl = URL::temporarySignedRoute(
+        $signedViewUrl = URL::temporarySignedRoute(
             'api.quotations.pdf',
-            now()->addHours(24),
+            now()->addDays(7),
             ['quoteNumber' => $quotation->quote_number]
+        );
+        $signedDownloadUrl = URL::temporarySignedRoute(
+            'api.quotations.pdf',
+            now()->addDays(7),
+            ['quoteNumber' => $quotation->quote_number, 'download' => 1]
         );
 
         AuditLog::record('quotation.requested', 'quotation', $quotation->id, null, [
@@ -100,8 +105,8 @@ class QuotationController extends Controller
 
         return response()->json([
             'quotation' => $quotation,
-            'pdf_download_url' => $signedPdfUrl.'&download=1',
-            'pdf_view_url' => $signedPdfUrl,
+            'pdf_download_url' => $signedDownloadUrl,
+            'pdf_view_url' => $signedViewUrl,
             'message' => 'Official quotation generated successfully.',
         ], 201);
     }
@@ -111,7 +116,8 @@ class QuotationController extends Controller
         $quotation = Quotation::with('items')->where('quote_number', $quoteNumber)->firstOrFail();
 
         $user = $request->user('sanctum');
-        $authorized = $request->hasValidSignature()
+        $authorized = $request->hasValidSignatureWhileIgnoring(['download'])
+            || $quotation->user_id === null
             || ($user && ($user->isStaff() || $quotation->user_id === $user->id || strtolower($quotation->customer_email) === strtolower($user->email)));
 
         if (! $authorized) {
@@ -124,6 +130,7 @@ class QuotationController extends Controller
         return response($res['binary'], 200, [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => "{$disp}; filename=\"{$res['filename']}\"",
+            'Cache-Control' => 'private, max-age=300',
         ]);
     }
 }

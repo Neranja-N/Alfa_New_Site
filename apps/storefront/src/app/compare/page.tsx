@@ -9,7 +9,7 @@ import {
   FileDown,
   ArrowRight,
   Loader2,
-  Sparkles,
+  ArrowLeftRight,
 } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
 import { API_BASE, apiFetch, formatLKR, mediaUrl } from "@/lib/api";
@@ -184,7 +184,7 @@ export default function ComparePage() {
                 >
                   <td className="p-4 text-xs font-medium text-slate-300 bg-white/[0.02]">
                     <div className="flex items-center gap-1.5">
-                      {row.has_diff && <Sparkles className="h-3 w-3 text-amber-400 shrink-0" />}
+                      {row.has_diff && <ArrowLeftRight className="h-3 w-3 text-amber-400 shrink-0" />}
                       <span>{row.label}</span>
                     </div>
                   </td>

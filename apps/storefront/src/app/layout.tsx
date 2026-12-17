@@ -77,12 +77,13 @@ export default function RootLayout({
     name: "Alfa Energy Tech (Pvt) Ltd",
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-color.png`,
-    telephone: "+94 11 273 8800",
-    email: "sales@alfa.lk",
+    telephone: "+94 11 244 9944",
+    email: "info@alfa.lk",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "18 Campbell Place",
+      streetAddress: "No: 18, Campbell Place",
       addressLocality: "Dehiwala",
+      postalCode: "10350",
       addressCountry: "LK",
     },
   };

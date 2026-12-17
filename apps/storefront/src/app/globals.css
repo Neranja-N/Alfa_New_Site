@@ -157,6 +157,83 @@ body {
 ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(242, 162, 29, 0.62); }
 
+/* Futuristic Client Logo Marquee & Kinetic Shimmer */
+@keyframes alfa-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes alfa-marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-alfa-marquee {
+  display: flex;
+  width: max-content;
+  animation: alfa-marquee 38s linear infinite;
+}
+
+.animate-alfa-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: alfa-marquee-reverse 42s linear infinite;
+}
+
+.animate-alfa-marquee:hover,
+.animate-alfa-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* True alpha-mask edge fade so scrolling cards dissolve smoothly into glass */
+.alfa-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+/* Subtle Obsidian Volumetric Aurora site-wide ambient drift (GPU-composited only) */
+@keyframes alfa-aurora-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(42px, -24px, 0) scale(1.07); }
+}
+
+@keyframes alfa-aurora-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-48px, 28px, 0) scale(1.09); }
+}
+
+@keyframes alfa-aurora-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, 24px, 0) scale(0.95); }
+}
+
+.alfa-aurora-orb-a {
+  animation: alfa-aurora-a 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.alfa-aurora-orb-b {
+  animation: alfa-aurora-b 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.alfa-aurora-orb-c {
+  animation: alfa-aurora-c 29s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

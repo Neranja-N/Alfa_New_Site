@@ -93,13 +93,13 @@ export function Header() {
             <span className="text-white/15">|</span>
             <span className="inline-flex items-center gap-1.5 text-slate-400">
               <MapPin className="h-3 w-3 text-amber-400/80" />
-              18 Campbell Place, Dehiwala, Sri Lanka
+              No: 18, Campbell Place, Dehiwala 10350
             </span>
           </div>
           <div className="flex items-center gap-5 whitespace-nowrap">
-            <a href="tel:+94112738800" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition">
+            <a href="tel:+94112449944" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition">
               <Phone className="h-3 w-3 text-amber-400" />
-              +94 11 273 8800
+              +94 11 244 9944
             </a>
             <Link href="/quotation" className="hover:text-emerald-400 transition">
               Instant PDF Quotation
@@ -161,32 +161,54 @@ export function Header() {
             </button>
 
             <Link
-              href="/shop?category=ups"
-              className="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-white hover:bg-white/[0.06] transition"
+              href="/projects"
+              className={`whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-[13px] font-medium transition ${
+                pathname.startsWith("/projects")
+                  ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
+                  : "text-slate-200 hover:text-white hover:bg-white/[0.06]"
+              }`}
             >
-              UPS
+              Projects
             </Link>
             <Link
-              href="/shop?category=battery"
-              className="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-white hover:bg-white/[0.06] transition"
+              href="/about"
+              className={`whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-[13px] font-medium transition ${
+                pathname.startsWith("/about")
+                  ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
+                  : "text-slate-200 hover:text-white hover:bg-white/[0.06]"
+              }`}
             >
-              Batteries
+              About Us
             </Link>
             <Link
-              href="/shop?category=inverters"
-              className="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-white hover:bg-white/[0.06] transition"
+              href="/faqs"
+              className={`whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-[13px] font-medium transition ${
+                pathname.startsWith("/faqs")
+                  ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
+                  : "text-slate-200 hover:text-white hover:bg-white/[0.06]"
+              }`}
             >
-              Inverters
+              FAQs
             </Link>
             <Link
               href="/blog"
-              className={`whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-[13px] font-medium transition ${
+              className={`whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-[13px] font-medium transition ${
                 pathname.startsWith("/blog")
                   ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
                   : "text-slate-200 hover:text-white hover:bg-white/[0.06]"
               }`}
             >
               Blog
+            </Link>
+            <Link
+              href="/contact"
+              className={`whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-[13px] font-medium transition ${
+                pathname.startsWith("/contact")
+                  ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
+                  : "text-slate-200 hover:text-white hover:bg-white/[0.06]"
+              }`}
+            >
+              Contact
             </Link>
           </nav>
 
@@ -373,28 +395,58 @@ export function Header() {
               exit={{ height: 0, opacity: 0 }}
               className="lg:hidden overflow-hidden border-t border-white/10 bg-[#070e20]/98 backdrop-blur-2xl"
             >
-              <div className="space-y-1 px-4 py-4">
-                {[
-                  { href: "/", label: "Home" },
-                  { href: "/shop", label: "All Products & Filter Finder" },
-                  { href: "/shop?category=ups", label: "UPS Systems" },
-                  { href: "/shop?category=battery", label: "UPS & Deep Cycle Batteries" },
-                  { href: "/shop?category=inverters", label: "Inverters & Solar" },
-                  { href: "/shop?category=isolation-transformer", label: "Isolation Transformers" },
-                  { href: "/compare", label: `Compare Products (${compareCount})` },
-                  { href: "/quotation", label: "Instant Official Quotation PDF" },
-                  { href: "/blog", label: "Knowledge Hub / Blog" },
-                  { href: "/account", label: "My Account & Orders" },
-                ].map((item) => (
+              <div className="px-4 py-4 space-y-3">
+                <div className="space-y-1">
+                  {[
+                    { href: "/", label: "Home", match: pathname === "/" },
+                    { href: "/shop", label: "Products", match: pathname.startsWith("/shop") || pathname.startsWith("/product") },
+                    { href: "/projects", label: "Projects", match: pathname.startsWith("/projects") },
+                    { href: "/about", label: "About Us", match: pathname.startsWith("/about") },
+                    { href: "/faqs", label: "FAQs", match: pathname.startsWith("/faqs") },
+                    { href: "/blog", label: "Blog", match: pathname.startsWith("/blog") },
+                    { href: "/contact", label: "Contact", match: pathname.startsWith("/contact") },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition ${
+                        item.match
+                          ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
+                          : "text-slate-200 hover:bg-white/10 hover:text-amber-400"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
                   <Link
-                    key={item.href}
-                    href={item.href}
+                    href="/quotation"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-amber-400 transition"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 py-2.5 text-xs font-semibold text-emerald-300"
                   >
-                    {item.label}
+                    <FileText className="h-3.5 w-3.5" />
+                    <span>Quote</span>
                   </Link>
-                ))}
+                  <Link
+                    href="/compare"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] py-2.5 text-xs font-medium text-slate-200"
+                  >
+                    <GitCompareArrows className="h-3.5 w-3.5 text-cyan-400" />
+                    <span>Compare{compareCount > 0 ? ` (${compareCount})` : ""}</span>
+                  </Link>
+                  <Link
+                    href="/account"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] py-2.5 text-xs font-medium text-slate-200"
+                  >
+                    <User className="h-3.5 w-3.5 text-amber-400" />
+                    <span>Account</span>
+                  </Link>
+                </div>
               </div>
             </motion.div>
           )}

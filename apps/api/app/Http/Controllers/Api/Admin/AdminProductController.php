@@ -138,22 +138,51 @@ class AdminProductController extends Controller
     public function uploadSpecSheet(int $id, Request $request): JsonResponse
     {
         $product = Product::findOrFail($id);
-        $request->validate(['spec_sheet' => ['required', 'file', 'max:10240', 'mimes:pdf']]);
+        $request->validate(['spec_sheet' => ['required', 'file', 'max:15360']]);
 
         $file = $request->file('spec_sheet');
-        if ($file->getMimeType() !== 'application/pdf') {
+        $bytes = file_get_contents($file->getRealPath());
+        $isPdfHeader = is_string($bytes) && str_starts_with(ltrim($bytes), '%PDF-');
+        if (! $isPdfHeader) {
             return response()->json(['message' => 'File must be a valid PDF document.'], 422);
         }
 
+        // Remove previous custom PDF file if present
+        if ($product->spec_sheet_path && Storage::disk('local')->exists($product->spec_sheet_path)) {
+            Storage::disk('local')->delete($product->spec_sheet_path);
+        }
+
         $path = 'spec-sheets/product-'.$product->id.'-'.Str::random(8).'.pdf';
-        Storage::disk('local')->put($path, file_get_contents($file->getRealPath()));
+        Storage::disk('local')->put($path, $bytes);
         $product->update(['spec_sheet_path' => $path]);
+        $product->touch();
 
         AuditLog::record('product.spec_sheet_uploaded', 'product', $product->id, null, ['path' => $path], $request->user(), $request);
 
         return response()->json([
-            'message' => 'Technical specification PDF uploaded.',
-            'spec_sheet_url' => url("/api/v1/products/{$product->slug}/spec-sheet"),
+            'message' => 'Original custom technical PDF datasheet uploaded and active on storefront.',
+            'spec_sheet_path' => $path,
+            'spec_sheet_url' => url("/api/v1/products/{$product->slug}/spec-sheet?v=".time()),
+            'product' => $product->fresh()->load(['category', 'brand']),
+        ]);
+    }
+
+    public function deleteSpecSheet(int $id, Request $request): JsonResponse
+    {
+        $product = Product::findOrFail($id);
+        $oldPath = $product->spec_sheet_path;
+        if ($oldPath && Storage::disk('local')->exists($oldPath)) {
+            Storage::disk('local')->delete($oldPath);
+        }
+
+        $product->update(['spec_sheet_path' => null]);
+        $product->touch();
+
+        AuditLog::record('product.spec_sheet_deleted', 'product', $product->id, ['path' => $oldPath], null, $request->user(), $request);
+
+        return response()->json([
+            'message' => 'Custom datasheet removed. Storefront will auto-generate specification PDF for this product.',
+            'product' => $product->fresh()->load(['category', 'brand']),
         ]);
     }
 

@@ -10,6 +10,7 @@ use App\Models\HeroSlide;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductReview;
+use App\Models\Project;
 use App\Models\SiteSetting;
 use App\Services\PdfGeneratorService;
 use Illuminate\Http\JsonResponse;
@@ -286,11 +287,14 @@ class CatalogController extends Controller
             ->limit(6)
             ->get();
 
+        $ver = $product->updated_at ? $product->updated_at->timestamp : time();
+
         return response()->json([
             'product' => $product,
             'related' => $related,
-            'spec_sheet_view_url' => url("/api/v1/products/{$product->slug}/spec-sheet"),
-            'spec_sheet_download_url' => url("/api/v1/products/{$product->slug}/spec-sheet?download=1"),
+            'has_custom_spec_sheet' => ! empty($product->spec_sheet_path),
+            'spec_sheet_view_url' => url("/api/v1/products/{$product->slug}/spec-sheet?v={$ver}"),
+            'spec_sheet_download_url' => url("/api/v1/products/{$product->slug}/spec-sheet?download=1&v={$ver}"),
         ]);
     }
 
@@ -304,7 +308,9 @@ class CatalogController extends Controller
         return response($result['binary'], 200, [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => "{$disposition}; filename=\"{$result['filename']}\"",
-            'Cache-Control' => 'public, max-age=3600',
+            'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+            'Pragma' => 'no-cache',
+            'X-Spec-Sheet-Source' => $result['source'] ?? 'generated',
         ]);
     }
 
@@ -343,6 +349,7 @@ class CatalogController extends Controller
             'products' => Product::where('is_active', true)->get(['slug', 'updated_at']),
             'categories' => Category::where('is_active', true)->get(['slug', 'updated_at']),
             'posts' => BlogPost::where('status', 'published')->get(['slug', 'updated_at']),
+            'projects' => Project::where('status', 'published')->get(['slug', 'updated_at']),
         ]);
     }
 }

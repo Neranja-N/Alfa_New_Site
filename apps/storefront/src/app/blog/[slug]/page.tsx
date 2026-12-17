@@ -90,6 +90,44 @@ export default async function BlogDetailPage({
             className="alfa-prose"
             dangerouslySetInnerHTML={{ __html: post.content || "" }}
           />
+
+          {post.gallery && post.gallery.length > 0 && (
+            <div className="pt-6 border-t border-white/10 space-y-4">
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
+                Reference Diagrams &amp; Visual Gallery
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {post.gallery.map((imgUrl, idx) => (
+                  <a
+                    key={`${imgUrl}-${idx}`}
+                    href={mediaUrl(imgUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group overflow-hidden rounded-2xl border border-white/12 bg-[#060b18] aspect-[16/10] block"
+                  >
+                    <img
+                      src={mediaUrl(imgUrl)}
+                      alt={`${post.title} reference ${idx + 1}`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {post.tags && post.tags.length > 0 && (
+            <div className="pt-4 border-t border-white/10 flex flex-wrap gap-2">
+              {post.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs text-slate-300"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

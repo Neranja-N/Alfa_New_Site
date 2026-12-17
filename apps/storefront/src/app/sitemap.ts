@@ -7,6 +7,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_URL}/shop`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/projects`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/faqs`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/compare`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/quotation`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.8 },
@@ -17,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       products: Array<{ slug: string; updated_at: string }>;
       categories: Array<{ slug: string; updated_at: string }>;
       posts: Array<{ slug: string; updated_at: string }>;
+      projects?: Array<{ slug: string; updated_at: string }>;
     }>("/sitemap-data", { revalidate: 300 });
 
     const productRoutes = (data.products || []).map((p) => ({
@@ -40,7 +45,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-    return [...baseRoutes, ...productRoutes, ...catRoutes, ...blogRoutes];
+    const projectRoutes = (data.projects || []).map((pr) => ({
+      url: `${SITE_URL}/projects/${pr.slug}`,
+      lastModified: new Date(pr.updated_at),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }));
+
+    return [...baseRoutes, ...productRoutes, ...catRoutes, ...blogRoutes, ...projectRoutes];
   } catch {
     return baseRoutes;
   }

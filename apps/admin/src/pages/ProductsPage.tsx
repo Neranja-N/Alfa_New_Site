@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Plus, Pencil, Trash2, Search, Upload, FileText, X } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, Upload, FileText, X, CheckCircle2, ExternalLink } from "lucide-react";
 import { API_BASE, adminFetch, formatLKR, mediaUrl } from "../lib/api";
 
 interface ProductRow {
@@ -16,6 +16,7 @@ interface ProductRow {
   weight_kg?: number | null;
   warranty?: string;
   primary_image?: string | null;
+  spec_sheet_path?: string | null;
   short_description?: string;
   description?: string;
   specifications?: Array<{ group: string; label: string; value: string }>;
@@ -38,6 +39,8 @@ export function ProductsPage() {
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState<Partial<ProductRow> | null>(null);
   const [saving, setSaving] = useState(false);
+  const [uploadingSpec, setUploadingSpec] = useState(false);
+  const [specFeedback, setSpecFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [message, setMessage] = useState("");
 
   const load = async () => {
@@ -85,10 +88,50 @@ export function ProductsPage() {
   };
 
   const handleUploadSpecPdf = async (productId: number, file: File) => {
-    const fd = new FormData();
-    fd.append("spec_sheet", file);
-    await adminFetch(`/admin/products/${productId}/spec-sheet`, { method: "POST", body: fd });
-    setMessage("Custom technical PDF spec sheet uploaded!");
+    setUploadingSpec(true);
+    setSpecFeedback(null);
+    try {
+      const fd = new FormData();
+      fd.append("spec_sheet", file);
+      const res = await adminFetch<{ message: string; spec_sheet_path: string; product?: ProductRow }>(
+        `/admin/products/${productId}/spec-sheet`,
+        { method: "POST", body: fd }
+      );
+      setEditing((prev) =>
+        prev ? { ...prev, spec_sheet_path: res.spec_sheet_path } : prev
+      );
+      setSpecFeedback({ type: "ok", text: res.message || "Original custom PDF datasheet uploaded!" });
+      setMessage("Custom technical PDF spec sheet uploaded and live on storefront!");
+      await load();
+    } catch (err) {
+      setSpecFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to upload PDF datasheet.",
+      });
+    } finally {
+      setUploadingSpec(false);
+    }
+  };
+
+  const handleDeleteSpecPdf = async (productId: number) => {
+    if (!confirm("Remove the uploaded custom PDF and revert to auto-generated datasheet?")) return;
+    setUploadingSpec(true);
+    setSpecFeedback(null);
+    try {
+      const res = await adminFetch<{ message: string }>(`/admin/products/${productId}/spec-sheet`, {
+        method: "DELETE",
+      });
+      setEditing((prev) => (prev ? { ...prev, spec_sheet_path: null } : prev));
+      setSpecFeedback({ type: "ok", text: res.message });
+      await load();
+    } catch (err) {
+      setSpecFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to remove PDF datasheet.",
+      });
+    } finally {
+      setUploadingSpec(false);
+    }
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -174,7 +217,14 @@ export function ProductsPage() {
                       <img src={mediaUrl(p.primary_image)} alt="" className="h-11 w-11 rounded-xl bg-white object-contain p-1 shrink-0" />
                       <div>
                         <div className="font-semibold text-white line-clamp-1 max-w-xs">{p.name}</div>
-                        <div className="font-mono text-[10px] text-slate-400">{p.sku || "—"} • {p.is_active ? "Active" : "Hidden"}</div>
+                        <div className="font-mono text-[10px] text-slate-400 flex items-center gap-1.5 flex-wrap">
+                          <span>{p.sku || "—"} • {p.is_active ? "Active" : "Hidden"}</span>
+                          {p.spec_sheet_path && (
+                            <span className="rounded bg-emerald-500/15 border border-emerald-400/30 px-1.5 py-0.2 text-[9px] text-emerald-300">
+                              Custom PDF
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </td>
@@ -192,15 +242,15 @@ export function ProductsPage() {
                   <td className="py-3 text-right">
                     <div className="inline-flex items-center gap-1.5">
                       <a
-                        href={`${API_BASE}/api/v1/products/${p.slug}/spec-sheet`}
+                        href={`${API_BASE}/api/v1/products/${p.slug}/spec-sheet?v=${Date.now()}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-glass rounded-lg p-2 text-emerald-300"
-                        title="Preview Spec Sheet PDF"
+                        title={p.spec_sheet_path ? "Preview Original Uploaded PDF Datasheet" : "Preview Auto-Generated Spec Sheet PDF"}
                       >
                         <FileText className="h-3.5 w-3.5" />
                       </a>
-                      <button type="button" onClick={() => setEditing(p)} className="btn-glass rounded-lg p-2 text-amber-300" title="Edit">
+                      <button type="button" onClick={() => { setSpecFeedback(null); setEditing(p); }} className="btn-glass rounded-lg p-2 text-amber-300" title="Edit">
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
                       <button type="button" onClick={() => handleDelete(p.id, p.name)} className="btn-glass rounded-lg p-2 text-rose-400" title="Delete">
@@ -277,13 +327,88 @@ export function ProductsPage() {
 
               {/* Custom Spec PDF Upload (for existing products) */}
               {editing.id && (
-                <div>
-                  <label className="text-slate-400 block mb-1">Custom Technical Spec Sheet (PDF)</label>
-                  <label className="btn-glass rounded-xl px-3 py-2.5 flex items-center gap-2 cursor-pointer text-emerald-300">
-                    <FileText className="h-4 w-4" />
-                    <span>Upload Datasheet PDF</span>
-                    <input type="file" accept=".pdf" className="hidden" onChange={(e) => e.target.files?.[0] && handleUploadSpecPdf(editing.id!, e.target.files[0])} />
-                  </label>
+                <div className="sm:col-span-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="font-semibold text-white flex items-center gap-2">
+                        <FileText className="h-4 w-4 text-emerald-400" />
+                        Custom Technical Spec Sheet (PDF)
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5">
+                        {editing.spec_sheet_path
+                          ? "Serving your original uploaded PDF datasheet on the storefront."
+                          : "No custom PDF uploaded yet — storefront auto-generates a datasheet from specifications."}
+                      </p>
+                    </div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono uppercase border ${
+                        editing.spec_sheet_path
+                          ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
+                          : "border-white/15 bg-white/5 text-slate-400"
+                      }`}
+                    >
+                      {editing.spec_sheet_path ? "Original PDF Active" : "Auto-Generated"}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="btn-glass rounded-xl px-3.5 py-2 inline-flex items-center gap-2 cursor-pointer text-emerald-300">
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>
+                        {uploadingSpec
+                          ? "Uploading PDF..."
+                          : editing.spec_sheet_path
+                            ? "Replace Datasheet PDF"
+                            : "Upload Original Datasheet PDF"}
+                      </span>
+                      <input
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        className="hidden"
+                        disabled={uploadingSpec}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (f) handleUploadSpecPdf(editing.id!, f);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+
+                    {editing.slug && (
+                      <a
+                        href={`${API_BASE}/api/v1/products/${editing.slug}/spec-sheet?v=${Date.now()}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-glass rounded-xl px-3 py-2 inline-flex items-center gap-1.5 text-cyan-300"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" /> Preview Live PDF
+                      </a>
+                    )}
+
+                    {editing.spec_sheet_path && (
+                      <button
+                        type="button"
+                        disabled={uploadingSpec}
+                        onClick={() => handleDeleteSpecPdf(editing.id!)}
+                        className="btn-glass rounded-xl px-3 py-2 inline-flex items-center gap-1.5 text-rose-400 cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" /> Remove Custom PDF
+                      </button>
+                    )}
+                  </div>
+
+                  {specFeedback && (
+                    <div
+                      className={`rounded-xl px-3 py-2 text-[11px] flex items-center gap-2 border ${
+                        specFeedback.type === "ok"
+                          ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                          : "border-rose-500/40 bg-rose-500/10 text-rose-300"
+                      }`}
+                    >
+                      {specFeedback.type === "ok" && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />}
+                      <span>{specFeedback.text}</span>
+                    </div>
+                  )}
                 </div>
               )}
 

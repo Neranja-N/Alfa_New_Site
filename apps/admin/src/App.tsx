@@ -6,6 +6,8 @@ import {
   ShoppingCart,
   FileText,
   BookOpen,
+  FolderKanban,
+  Mail,
   ShieldCheck,
   LogOut,
   ExternalLink,
@@ -19,6 +21,8 @@ import { ProductsPage } from "./pages/ProductsPage";
 import { OrdersPage } from "./pages/OrdersPage";
 import { QuotationsPage } from "./pages/QuotationsPage";
 import { BlogPage } from "./pages/BlogPage";
+import { ProjectsPage } from "./pages/ProjectsPage";
+import { InquiriesPage } from "./pages/InquiriesPage";
 import { SettingsSecurityPage } from "./pages/SettingsSecurityPage";
 
 interface StaffUser {
@@ -121,6 +125,8 @@ export default function App() {
     { to: "/orders", label: "Orders & Invoices", icon: ShoppingCart },
     { to: "/products", label: "Products Pro", icon: Package },
     { to: "/quotations", label: "Quotations", icon: FileText },
+    { to: "/projects", label: "Projects Portfolio", icon: FolderKanban },
+    { to: "/inquiries", label: "Contact Inquiries", icon: Mail },
     { to: "/blog", label: "Blog CMS", icon: BookOpen },
     { to: "/settings", label: "Security & Config", icon: ShieldCheck },
   ];
@@ -212,6 +218,8 @@ export default function App() {
               <Route path="/orders" element={<OrdersPage />} />
               <Route path="/products" element={<ProductsPage />} />
               <Route path="/quotations" element={<QuotationsPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/inquiries" element={<InquiriesPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/settings" element={<SettingsSecurityPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

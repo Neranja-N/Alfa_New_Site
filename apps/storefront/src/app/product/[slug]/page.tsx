@@ -45,7 +45,7 @@ export default async function ProductDetailPage({
   let data: ProductResponse;
 
   try {
-    data = await apiFetch<ProductResponse>(`/products/${slug}`, { revalidate: 60 });
+    data = await apiFetch<ProductResponse>(`/products/${slug}`, { revalidate: 15 });
   } catch {
     notFound();
   }

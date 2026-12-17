@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, MapPin, Phone, Mail, Landmark, Zap } from "lucide-react";
+import { MapPin, Phone, Mail, Landmark, Zap } from "lucide-react";
 
 export function Footer() {
   return (
@@ -14,10 +14,6 @@ export function Footer() {
               Sri Lanka’s trusted partner for Online Double-Conversion UPS, Deep Cycle VRLA Batteries,
               Solar Hybrid Inverters, and Galvanic Isolation Transformers.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2 text-xs text-emerald-300">
-              <ShieldCheck className="h-4 w-4 shrink-0" />
-              OWASP Security Hardened • SSL Encrypted Commerce
-            </div>
           </div>
 
           {/* Product Categories */}
@@ -32,15 +28,16 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Customer Tools */}
+          {/* Company & Engineering */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">Engineering &amp; Tools</h3>
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">Company &amp; Tools</h3>
             <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link href="/shop" className="hover:text-amber-400 transition">Technical Product Finder</Link></li>
-              <li><Link href="/compare" className="hover:text-amber-400 transition">Side-by-Side Spec Comparison</Link></li>
+              <li><Link href="/projects" className="hover:text-amber-400 transition">Projects Portfolio</Link></li>
+              <li><Link href="/about" className="hover:text-amber-400 transition">About Alfa Energy Tech</Link></li>
+              <li><Link href="/faqs" className="hover:text-amber-400 transition">Technical FAQs &amp; Load Estimator</Link></li>
+              <li><Link href="/contact" className="hover:text-amber-400 transition">Contact &amp; Engineering Desk</Link></li>
               <li><Link href="/quotation" className="hover:text-amber-400 transition">Instant Official Quotation PDF</Link></li>
               <li><Link href="/blog" className="hover:text-amber-400 transition">Power Knowledge Hub &amp; Blog</Link></li>
-              <li><Link href="/account" className="hover:text-amber-400 transition">My Orders, Invoices &amp; 2FA</Link></li>
             </ul>
           </div>
 
@@ -50,15 +47,18 @@ export function Footer() {
             <div className="space-y-2.5 text-sm text-slate-400">
               <div className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" />
-                <span>18 Campbell Place, Dehiwala, Sri Lanka</span>
+                <span>No: 18, Campbell Place, Dehiwala, 10350, Sri Lanka</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-amber-400 shrink-0" />
-                <span>+94 11 273 8800 / +94 77 773 8800</span>
+              <div className="flex items-start gap-2.5">
+                <Phone className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <div>+94 11 244 9944 | +94 11 271 7617</div>
+                  <div className="text-xs text-slate-500">Mobile: +94 70 744 9944 | +94 77 768 8628</div>
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-amber-400 shrink-0" />
-                <span>sales@alfa.lk</span>
+                <a href="mailto:info@alfa.lk" className="hover:text-amber-300 transition">info@alfa.lk</a>
               </div>
               <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs">
                 <div className="flex items-center gap-1.5 font-semibold text-white mb-1">

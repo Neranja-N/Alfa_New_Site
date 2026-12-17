@@ -10,6 +10,7 @@ import { CartDrawer } from "./CartDrawer";
 import { CompareDock } from "./CompareDock";
 import { SearchOverlay } from "./SearchOverlay";
 import { MobileBottomNav } from "./MobileBottomNav";
+import { ObsidianAuroraBackground } from "./ObsidianAuroraBackground";
 
 export function ClientShell({ children }: { children: React.ReactNode }) {
   const fetchCart = useShopStore((s) => s.fetchCart);
@@ -22,10 +23,13 @@ export function ClientShell({ children }: { children: React.ReactNode }) {
   }, [fetchCart, refreshUser]);
 
   return (
-    <div className="alfa-grid-bg min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 w-full">{children}</main>
-      <Footer />
+    <div className="alfa-grid-bg relative min-h-screen flex flex-col">
+      <ObsidianAuroraBackground />
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1 w-full">{children}</main>
+        <Footer />
+      </div>
       <CartDrawer />
       <SearchOverlay />
       <CompareDock />

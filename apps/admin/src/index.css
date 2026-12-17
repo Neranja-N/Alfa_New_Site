@@ -46,3 +46,58 @@ body {
   transition: background 0.2s, border-color 0.2s;
 }
 .btn-glass:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.25); }
+
+/* WYSIWYG Rich Text Editor Prose */
+.rich-editor-content {
+  color: #e2e8f0;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.rich-editor-content:empty::before {
+  content: attr(data-placeholder);
+  color: #64748b;
+  pointer-events: none;
+  display: block;
+}
+.rich-editor-content h2 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 1rem 0 0.5rem;
+}
+.rich-editor-content h3 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin: 0.85rem 0 0.4rem;
+}
+.rich-editor-content p { margin-bottom: 0.65rem; }
+.rich-editor-content ul { list-style-type: disc; padding-left: 1.4rem; margin: 0.5rem 0 0.75rem; }
+.rich-editor-content ol { list-style-type: decimal; padding-left: 1.4rem; margin: 0.5rem 0 0.75rem; }
+.rich-editor-content li { margin-bottom: 0.3rem; }
+.rich-editor-content blockquote {
+  border-left: 3px solid #f2a21d;
+  background: rgba(242, 162, 29, 0.08);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: #fde68a;
+  margin: 0.75rem 0;
+}
+.rich-editor-content a { color: #38bdf8; text-decoration: underline; }
+.rich-editor-content hr { border-color: rgba(255, 255, 255, 0.14); margin: 1rem 0; }
+.rich-editor-content figure { margin: 1rem 0; }
+.rich-editor-content img {
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  margin: 0.5rem 0;
+}
+.rich-editor-content figcaption {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+}

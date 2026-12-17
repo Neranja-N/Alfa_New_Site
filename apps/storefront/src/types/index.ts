@@ -85,6 +85,7 @@ export interface BlogPost {
   excerpt?: string | null;
   content?: string;
   featured_image?: string | null;
+  gallery?: string[];
   category: string;
   tags?: string[];
   published_at: string;
@@ -141,4 +142,32 @@ export interface AuthUser {
   two_factor_enabled: boolean;
   billing_address?: Record<string, string> | null;
   shipping_address?: Record<string, string> | null;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface Project {
+  id: number;
+  title: string;
+  slug: string;
+  category: string;
+  client_name?: string | null;
+  location?: string | null;
+  capacity?: string | null;
+  completed_date?: string | null;
+  summary?: string | null;
+  description?: string | null;
+  highlights?: string[];
+  equipment_used?: string[];
+  metrics?: ProjectMetric[];
+  featured_image?: string | null;
+  gallery?: string[];
+  is_featured: boolean;
+  status: "draft" | "published";
+  views_count?: number;
+  seo_title?: string | null;
+  seo_description?: string | null;
 }

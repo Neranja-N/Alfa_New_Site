@@ -96,15 +96,15 @@
   @if(!empty($product->short_description) || !empty($product->description))
     <div class="section-title">Product Overview &amp; Key Highlights</div>
     <div class="overview">
-      {!! \Illuminate\Support\Str::limit(strip_tags($product->short_description ?: $product->description, '<p><ul><li><br><strong>'), 1800) !!}
+      {!! nl2br(e(\Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($product->short_description ?: $product->description), ENT_QUOTES | ENT_HTML5, 'UTF-8'))), 1600))) !!}
     </div>
   @endif
 
   <div class="footer">
     <table style="width:100%;">
       <tr>
-        <td>{{ $company['name'] ?? 'Alfa Energy Tech (Pvt) Ltd' }} | {{ $company['address'] ?? '18 Campbell Place, Dehiwala, Sri Lanka' }}</td>
-        <td style="text-align:right;">{{ $company['phone'] ?? '' }} | {{ $company['email'] ?? 'sales@alfa.lk' }} | alfa.lk</td>
+        <td>{{ $company['name'] ?? 'Alfa Energy Tech (Pvt) Ltd' }} | {{ $company['address'] ?? 'No: 18, Campbell Place, Dehiwala, 10350, Sri Lanka' }}</td>
+        <td style="text-align:right;">{{ $company['phone'] ?? '+94 11 244 9944' }} | {{ $company['email'] ?? 'info@alfa.lk' }} | alfa.lk</td>
       </tr>
     </table>
   </div>

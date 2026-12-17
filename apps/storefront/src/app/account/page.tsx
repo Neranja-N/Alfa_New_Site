@@ -204,7 +204,7 @@ export default function AccountPage() {
               <>
                 <input required type="password" value={passwordConfirm} onChange={(e) => setPasswordConfirm(e.target.value)} placeholder="Confirm Password" className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white focus:border-amber-400/50 focus:outline-none" />
                 <p className="text-[11px] text-slate-400">
-                  OWASP Policy: Min 10 characters including uppercase, lowercase, number, and symbol.
+                  Use at least 10 characters including uppercase, lowercase, a number, and a symbol.
                 </p>
               </>
             )}
@@ -334,7 +334,7 @@ export default function AccountPage() {
 
           {tab === "security" && (
             <div className="space-y-6">
-              <h2 className="font-display text-xl font-bold text-white">OWASP Account Security &amp; 2FA</h2>
+              <h2 className="font-display text-xl font-bold text-white">Account Security &amp; 2FA</h2>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>

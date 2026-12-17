@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag, GitCompareArrows, FileDown, Check, Sparkles } from "lucide-react";
+import { ShoppingBag, GitCompareArrows, FileDown, Check, Star } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
 import { API_BASE, formatLKR, mediaUrl, stockLabel } from "@/lib/api";
 import type { Product } from "@/types";
@@ -156,7 +156,7 @@ export function ProductCard({
           )}
           {product.is_featured && (
             <span className="inline-flex items-center gap-1 rounded-lg bg-slate-950/85 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
-              <Sparkles className="h-2.5 w-2.5" /> Featured
+              <Star className="h-2.5 w-2.5 fill-current" /> Featured
             </span>
           )}
         </div>

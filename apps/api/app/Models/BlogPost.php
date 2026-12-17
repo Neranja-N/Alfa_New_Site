@@ -12,11 +12,12 @@ class BlogPost extends Model
 
     protected $fillable = [
         'legacy_wp_id', 'author_id', 'title', 'slug', 'excerpt', 'content',
-        'featured_image', 'category', 'tags', 'status', 'published_at',
+        'featured_image', 'gallery', 'category', 'tags', 'status', 'published_at',
         'reading_time_min', 'views_count', 'seo_title', 'seo_description',
     ];
 
     protected $casts = [
+        'gallery' => 'array',
         'tags' => 'array',
         'published_at' => 'datetime',
     ];

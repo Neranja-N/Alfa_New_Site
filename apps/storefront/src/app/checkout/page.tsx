@@ -6,7 +6,7 @@ import {
   Landmark,
   Store,
   CreditCard,
-  Sparkles,
+  CalendarClock,
   Truck,
   CheckCircle2,
   Upload,
@@ -369,7 +369,7 @@ export default function CheckoutPage() {
                     id: "koko_demo" as const,
                     title: "Koko: Buy Now Pay Later",
                     desc: `Split into 3 interest-free monthly installments of ${formatLKR((cart?.total_amount ?? 0) / 3)}.`,
-                    icon: Sparkles,
+                    icon: CalendarClock,
                     demo: true,
                   },
                 ].map((pm) => {

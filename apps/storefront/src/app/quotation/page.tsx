@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Loader2,
   Search,
+  ExternalLink,
 } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
 import { apiFetch, formatLKR, mediaUrl } from "@/lib/api";
@@ -46,6 +47,49 @@ function QuotationInner() {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [generated, setGenerated] = useState<GeneratedQuote | null>(null);
+  const [pdfBlobUrl, setPdfBlobUrl] = useState<string | null>(null);
+  const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfError, setPdfError] = useState(false);
+
+  useEffect(() => {
+    if (!generated?.pdf_view_url) {
+      if (pdfBlobUrl) {
+        URL.revokeObjectURL(pdfBlobUrl);
+        setPdfBlobUrl(null);
+      }
+      setPdfError(false);
+      return;
+    }
+
+    let cancelled = false;
+    let createdUrl: string | null = null;
+    setPdfLoading(true);
+    setPdfError(false);
+
+    fetch(generated.pdf_view_url)
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load quotation PDF");
+        return res.blob();
+      })
+      .then((blob) => {
+        if (cancelled) return;
+        const pdfBlob = blob.type === "application/pdf" ? blob : new Blob([blob], { type: "application/pdf" });
+        createdUrl = URL.createObjectURL(pdfBlob);
+        setPdfBlobUrl(createdUrl);
+      })
+      .catch(() => {
+        if (!cancelled) setPdfError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setPdfLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+      if (createdUrl) URL.revokeObjectURL(createdUrl);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [generated?.pdf_view_url]);
 
   useEffect(() => {
     apiFetch<{ data: Product[] }>("/products?per_page=48", { revalidate: false })
@@ -152,7 +196,7 @@ function QuotationInner() {
         </div>
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white flex items-center gap-3">
           <FileText className="h-8 w-8 text-emerald-400" />
-          Professional Quotation PDF Generator
+          Professional Quotation for Your Requirement
         </h1>
         <p className="mt-2 text-sm text-slate-400 max-w-2xl">
           Build an itemized Sri Lankan Rupee (LKR) quotation with Alfa Energy Tech letterhead, Commercial Bank PLC payment details, and 14-day validity. Download immediately as PDF.
@@ -176,6 +220,14 @@ function QuotationInner() {
 
             <div className="flex flex-wrap gap-2.5">
               <a
+                href={generated.pdf_view_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-glass rounded-xl px-4 py-3 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5"
+              >
+                <ExternalLink className="h-4 w-4" /> Open in Tab
+              </a>
+              <a
                 href={generated.pdf_download_url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -186,19 +238,54 @@ function QuotationInner() {
               <button
                 type="button"
                 onClick={() => setGenerated(null)}
-                className="btn-glass rounded-xl px-4 py-3 text-xs font-semibold"
+                className="btn-glass rounded-xl px-4 py-3 text-xs font-semibold cursor-pointer"
               >
                 Create Another Quote
               </button>
             </div>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-white/15 h-[75vh] bg-white">
-            <iframe
-              src={generated.pdf_view_url}
-              title={`Quotation ${generated.quotation.quote_number}`}
-              className="w-full h-full"
-            />
+          <div className="relative rounded-2xl overflow-hidden border border-white/15 h-[75vh] bg-[#0b1328]">
+            {pdfLoading && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-slate-300">
+                <Loader2 className="h-8 w-8 animate-spin text-amber-400" />
+                <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                  Rendering Official Quotation PDF...
+                </p>
+              </div>
+            )}
+            {!pdfLoading && pdfError && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+                <p className="text-sm text-slate-300">
+                  Inline preview is unavailable in this browser. Open or download your official quotation directly:
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <a
+                    href={generated.pdf_view_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-glass rounded-xl px-4 py-2.5 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5"
+                  >
+                    <ExternalLink className="h-4 w-4" /> Open PDF in New Tab
+                  </a>
+                  <a
+                    href={generated.pdf_download_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-energy rounded-xl px-5 py-2.5 text-xs inline-flex items-center gap-1.5"
+                  >
+                    <FileDown className="h-4 w-4" /> Download Official PDF
+                  </a>
+                </div>
+              </div>
+            )}
+            {!pdfLoading && !pdfError && (
+              <iframe
+                src={pdfBlobUrl || generated.pdf_view_url}
+                title={`Quotation ${generated.quotation.quote_number}`}
+                className="w-full h-full bg-white border-0"
+              />
+            )}
           </div>
         </div>
       ) : (
