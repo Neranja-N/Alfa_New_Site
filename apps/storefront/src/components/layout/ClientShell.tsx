@@ -11,6 +11,7 @@ import { CompareDock } from "./CompareDock";
 import { SearchOverlay } from "./SearchOverlay";
 import { MobileBottomNav } from "./MobileBottomNav";
 import { ObsidianAuroraBackground } from "./ObsidianAuroraBackground";
+import { WhatsAppChatWidget } from "./WhatsAppChatWidget";
 
 export function ClientShell({ children }: { children: React.ReactNode }) {
   const fetchCart = useShopStore((s) => s.fetchCart);
@@ -34,6 +35,7 @@ export function ClientShell({ children }: { children: React.ReactNode }) {
       <SearchOverlay />
       <CompareDock />
       <MobileBottomNav />
+      <WhatsAppChatWidget />
 
       {/* Global Toast */}
       <AnimatePresence>

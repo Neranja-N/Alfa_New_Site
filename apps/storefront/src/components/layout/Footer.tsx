@@ -53,7 +53,17 @@ export function Footer() {
                 <Phone className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" />
                 <div>
                   <div>+94 11 244 9944 | +94 11 271 7617</div>
-                  <div className="text-xs text-slate-500">Mobile: +94 70 744 9944 | +94 77 768 8628</div>
+                  <div className="text-xs text-slate-500">
+                    Mobile: +94 70 744 9944 |{" "}
+                    <a
+                      href="https://wa.me/94777688628"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-400 hover:text-emerald-300 transition"
+                    >
+                      WhatsApp: +94 77 768 8628
+                    </a>
+                  </div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">

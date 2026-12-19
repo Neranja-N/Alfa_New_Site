@@ -133,12 +133,12 @@ export function ContactPageClient() {
 
           <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
             <a
-              href="https://wa.me/94707449944"
+              href="https://wa.me/94777688628?text=Hi%20Alfa%20Energy%20Tech%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20power%20solutions."
               target="_blank"
               rel="noopener noreferrer"
               className="btn-energy rounded-xl px-5 py-3 text-xs sm:text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto"
             >
-              <MessageSquare className="h-4 w-4 shrink-0" /> WhatsApp +94 70 744 9944
+              <MessageSquare className="h-4 w-4 shrink-0" /> WhatsApp +94 77 768 8628
             </a>
             <Link
               href="/quotation"
@@ -205,8 +205,13 @@ export function ContactPageClient() {
               <a href="tel:+94707449944" className="block hover:text-emerald-300 transition">
                 +94 70 744 9944
               </a>
-              <a href="tel:+94777688628" className="block hover:text-emerald-300 transition">
-                +94 77 768 8628
+              <a
+                href="https://wa.me/94777688628"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-emerald-300 transition"
+              >
+                +94 77 768 8628 <span className="text-[10px] font-sans font-normal text-emerald-400">(WhatsApp)</span>
               </a>
             </div>
             <div className="text-xs text-slate-400">Rapid technical &amp; field dispatch</div>
