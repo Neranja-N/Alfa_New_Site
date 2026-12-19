@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\MetaCatalogFeedController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\QuotationController;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +42,10 @@ Route::prefix('v1')->group(function () {
 
     // Contact Form (dispatches email to info@alfa.lk & logs inquiry)
     Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1');
+
+    // Public Meta / Facebook Commerce Manager Scheduled Feeds (XML & CSV — rate-limited)
+    Route::get('/feeds/meta-catalog.xml', [MetaCatalogFeedController::class, 'xml'])->middleware('throttle:30,1')->name('api.feeds.meta.xml');
+    Route::get('/feeds/meta-catalog.csv', [MetaCatalogFeedController::class, 'csv'])->middleware('throttle:30,1')->name('api.feeds.meta.csv');
 
     // Cart (guest via X-Cart-Session header or authenticated user)
     Route::get('/cart', [CartController::class, 'show']);
@@ -140,6 +145,12 @@ Route::prefix('v1')->group(function () {
         Route::delete('/inquiries/{id}', [AdminInquiryController::class, 'destroy']);
 
         // Settings, Hero Slides, Coupons, Categories, Staff, Audit Logs
+        Route::get('/meta-feed', [MetaCatalogFeedController::class, 'adminOverview'])->middleware('staff:products.manage');
+        Route::put('/meta-feed/settings', [MetaCatalogFeedController::class, 'updateSettings'])->middleware('staff:settings.manage');
+        Route::post('/meta-feed/toggle-product/{productId}', [MetaCatalogFeedController::class, 'toggleProduct'])->middleware('staff:products.manage');
+        Route::post('/meta-feed/bulk-toggle', [MetaCatalogFeedController::class, 'bulkToggle'])->middleware('staff:products.manage');
+        Route::post('/meta-feed/regenerate-token', [MetaCatalogFeedController::class, 'regenerateToken'])->middleware('staff:settings.manage');
+
         Route::get('/meta', [AdminSettingsController::class, 'meta']);
         Route::put('/settings', [AdminSettingsController::class, 'updateSetting'])->middleware('staff:settings.manage');
         Route::post('/slides', [AdminSettingsController::class, 'saveSlide'])->middleware('staff:settings.manage');
