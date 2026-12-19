@@ -17,6 +17,7 @@ import { SpecularGlassDemo } from "./SpecularGlassDemo";
 import { SineWaveOutageDemo } from "./SineWaveOutageDemo";
 import { KineticTelemetryDemo } from "./KineticTelemetryDemo";
 import { WebGLMetaballsDemo } from "./WebGLMetaballsDemo";
+import { MonochromeHybridDemo } from "./MonochromeHybridDemo";
 
 interface BgOptionMeta {
   id: Exclude<BgEffectId, "none">;
@@ -166,6 +167,9 @@ export function TestUiPlaygroundClient() {
             </p>
           </div>
         </section>
+
+        {/* NEW: Black & White Mixed Advanced UI Showcase */}
+        <MonochromeHybridDemo shortlist={shortlist} onToggleShortlist={toggleShortlist} />
 
         {/* STICKY LIVE FULL-PAGE BACKGROUND SWITCHER BAR */}
         <div className="sticky top-[76px] z-40 glass-strong rounded-2xl p-2.5 sm:p-3 border border-amber-400/30 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.9)] flex flex-wrap items-center justify-between gap-2.5">

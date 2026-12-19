@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, AlertCircle, Info } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
@@ -14,14 +15,21 @@ import { ObsidianAuroraBackground } from "./ObsidianAuroraBackground";
 import { WhatsAppChatWidget } from "./WhatsAppChatWidget";
 
 export function ClientShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const fetchCart = useShopStore((s) => s.fetchCart);
   const refreshUser = useShopStore((s) => s.refreshUser);
   const toast = useShopStore((s) => s.toast);
+
+  const isStandalonePreview = pathname.startsWith("/testbw");
 
   useEffect(() => {
     fetchCart();
     refreshUser();
   }, [fetchCart, refreshUser]);
+
+  if (isStandalonePreview) {
+    return <>{children}</>;
+  }
 
   return (
     <div className="alfa-grid-bg relative min-h-screen flex flex-col">
