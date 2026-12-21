@@ -1,9 +1,16 @@
 import type { MetadataRoute } from "next";
 import { apiFetch, SITE_URL } from "@/lib/api";
+import { ENERGY_SOLUTIONS } from "@/data/solutions";
 
 export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const solutionRoutes: MetadataRoute.Sitemap = ENERGY_SOLUTIONS.map((s) => ({
+    url: `${SITE_URL}/solutions/${s.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
   const baseRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_URL}/shop`, changeFrequency: "daily", priority: 0.9 },
@@ -14,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/compare`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/quotation`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.8 },
+    ...solutionRoutes,
   ];
 
   try {

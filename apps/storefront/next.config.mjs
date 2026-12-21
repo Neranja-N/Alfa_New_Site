@@ -10,6 +10,16 @@ const nextConfig = {
       { protocol: "https", hostname: "alfa.lk", pathname: "/**" },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/uninterrupted-power-supply", destination: "/solutions/uninterrupted-power-supply", permanent: true },
+      { source: "/battery", destination: "/solutions/battery-backup-solutions", permanent: true },
+      { source: "/repair-maintenance", destination: "/solutions/repair-and-maintenance", permanent: true },
+      { source: "/isolation-transformer", destination: "/solutions/isolation-transformers", permanent: true },
+      { source: "/inverter-solutions", destination: "/solutions/inverter-solutions", permanent: true },
+      { source: "/air-conditioning-solutions", destination: "/solutions/air-conditioning-solutions", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

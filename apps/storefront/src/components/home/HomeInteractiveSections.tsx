@@ -20,53 +20,118 @@ import {
 } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { KineticCounter } from "@/components/ui/KineticCounter";
+import { mediaUrl } from "@/lib/api";
+import { ENERGY_SOLUTIONS } from "@/data/solutions";
 import type { Category } from "@/types";
 
-const catIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+const solutionIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   Zap,
   BatteryCharging,
   Sun,
   Cpu,
   Wind,
-  Plug,
-  ShieldCheck,
+  Wrench,
 };
 
-const glowCycle: Array<"amber" | "cyan" | "emerald"> = ["amber", "cyan", "emerald", "amber"];
+const accentBox: Record<"amber" | "cyan" | "emerald", string> = {
+  amber: "from-amber-400/20 to-emerald-400/10 border-amber-400/30 text-amber-300",
+  cyan: "from-cyan-400/20 to-sky-400/10 border-cyan-400/30 text-cyan-300",
+  emerald: "from-emerald-400/20 to-teal-400/10 border-emerald-400/30 text-emerald-300",
+};
+
+const accentText: Record<"amber" | "cyan" | "emerald", string> = {
+  amber: "text-amber-400",
+  cyan: "text-cyan-400",
+  emerald: "text-emerald-400",
+};
 
 export function HomeCategorySpotlightGrid({ categories }: { categories: Category[] }) {
+  const countBySlug = new Map(categories.map((c) => [c.slug, c.products_count ?? 0]));
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {categories.map((cat, idx) => {
-        const Icon = catIcons[cat.icon || "Zap"] || Zap;
-        const glow = glowCycle[idx % glowCycle.length];
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {ENERGY_SOLUTIONS.map((sol, idx) => {
+        const Icon = solutionIcons[sol.icon] || Zap;
+        const count = sol.categorySlug ? countBySlug.get(sol.categorySlug) ?? 0 : 0;
+        const metaBadge =
+          sol.slug === "repair-and-maintenance"
+            ? "Service & AMC"
+            : sol.slug === "air-conditioning-solutions"
+              ? "Design & Install"
+              : count > 0
+                ? `${count} models`
+                : sol.cardTag;
+
         return (
-          <Link key={cat.id} href={`/shop?category=${cat.slug}`} className="group block h-full">
-            <SpotlightCard glow={glow} tilt maxTilt={4.5} className="h-full" innerClassName="p-5">
-              <div className="flex h-full flex-col justify-between gap-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400/20 to-emerald-400/10 border border-amber-400/25 text-amber-400 group-hover:scale-110 transition-transform">
-                    <Icon className="h-6 w-6" />
+          <motion.div
+            key={sol.slug}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="h-full"
+          >
+            <Link href={`/solutions/${sol.slug}`} className="group block h-full">
+              <SpotlightCard
+                glow={sol.accent}
+                tilt
+                maxTilt={3.5}
+                className="h-full"
+                innerClassName="p-0 overflow-hidden"
+              >
+                <div className="flex h-full flex-col">
+                  {/* Full-Bleed Dark Editorial Photo Stage (No white boxes, no numbers) */}
+                  <div className="relative h-52 w-full overflow-hidden border-b border-white/10 bg-[#050914]">
+                    <img
+                      src={sol.heroImage}
+                      alt={sol.heroImageAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-[68%_center] transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081024] via-[#081024]/35 to-transparent" />
+
+                    {/* Top-right subtle model/service pill + bottom-left icon & tagline */}
+                    <div className="absolute top-3.5 right-3.5 z-20">
+                      <span className="rounded-full border border-white/15 bg-[#060b18]/75 backdrop-blur-md px-3 py-1 font-mono text-[10px] font-medium text-slate-100">
+                        {metaBadge}
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-3.5 left-4 right-4 z-20 flex items-center gap-2.5">
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border bg-gradient-to-br backdrop-blur-md transition-transform duration-300 group-hover:scale-110 ${accentBox[sol.accent]}`}
+                      >
+                        <Icon className="h-4.5 w-4.5" />
+                      </div>
+                      <span className={`font-mono text-[10px] uppercase tracking-[0.16em] drop-shadow ${accentText[sol.accent]}`}>
+                        {sol.cardTag}
+                      </span>
+                    </div>
                   </div>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-300">
-                    {cat.products_count ?? 0} models
-                  </span>
+
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
+                    <div className="space-y-2">
+                      <h3 className="font-display text-lg font-bold text-white leading-snug group-hover:text-amber-200 transition">
+                        {sol.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 leading-relaxed line-clamp-3">
+                        {sol.cardSummary}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-white/8 flex items-center justify-between text-xs font-semibold">
+                      <span className={`${accentText[sol.accent]} inline-flex items-center gap-1.5`}>
+                        Explore Solution{" "}
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-white transition" />
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-white group-hover:text-amber-300 transition">
-                    {cat.name}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                    {cat.description}
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-                  Explore Lineup{" "}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </div>
-              </div>
-            </SpotlightCard>
-          </Link>
+              </SpotlightCard>
+            </Link>
+          </motion.div>
         );
       })}
     </div>

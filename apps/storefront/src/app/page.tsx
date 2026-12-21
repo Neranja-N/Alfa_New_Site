@@ -46,23 +46,23 @@ export default async function HomePage() {
       {/* 1. Full-Width Multi-Layer Parallax Hero Slider */}
       <HeroSlider slides={data.slides} />
 
-      {/* 2. Structured Power Category Matrix */}
-      <section className="w-full py-16">
+      {/* 2. Comprehensive Energy Solutions (6 SEO Informative Hubs) */}
+      <section id="energy-solutions" className="w-full py-16 scroll-mt-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 mb-2">
-                Engineered Product Lines
+                Power • Storage • Protection • Climate • Support
               </div>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
-                Explore by Power Architecture
+                Comprehensive Energy Solutions
               </h2>
             </div>
             <Link
               href="/shop"
               className="btn-glass rounded-xl px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-2 self-start sm:self-auto"
             >
-              Open Technical Filter Finder <ArrowRight className="h-4 w-4 text-amber-400" />
+              Browse All Products <ArrowRight className="h-4 w-4 text-amber-400" />
             </Link>
           </div>
 
