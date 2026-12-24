@@ -61,8 +61,12 @@ export function Header() {
   useEffect(() => {
     apiFetch<{ categories: Category[] }>("/categories", { revalidate: 120 })
       .then((res) => {
-        setCategories(res.categories || []);
-        if (res.categories?.length) setActiveCat(res.categories[0]);
+        const sorted = [...(res.categories || [])].sort((a, b) => {
+          const diff = (b.products_count ?? 0) - (a.products_count ?? 0);
+          return diff !== 0 ? diff : a.name.localeCompare(b.name);
+        });
+        setCategories(sorted);
+        if (sorted.length) setActiveCat(sorted[0]);
       })
       .catch(() => {});
   }, []);
