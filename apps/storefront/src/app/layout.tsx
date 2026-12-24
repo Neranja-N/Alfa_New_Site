@@ -86,6 +86,14 @@ export default function RootLayout({
     email: "info@alfa.lk",
     priceRange: "LKR",
     openingHours: "Mo-Sa 09:00-18:00",
+    sameAs: [
+      "https://www.facebook.com/share/16gac4n2qm/?mibextid=wwXIfr",
+      "https://www.instagram.com/alfa_energy_tech?igsh=bDIweHF2aGxzajA5",
+      "https://www.linkedin.com/company/alfa-energy-tech/",
+      "https://youtube.com/@alfaenergytech?si=DuGOJ6mEBQaOfH79",
+      "https://www.tiktok.com/@alfa_energy_tech?is_from_webapp=1",
+      "https://x.com/AlfaEnergyTech",
+    ],
     areaServed: {
       "@type": "Country",
       name: "Sri Lanka",
