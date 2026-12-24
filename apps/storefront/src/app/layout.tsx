@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ClientShell } from "@/components/layout/ClientShell";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 import { SITE_URL } from "@/lib/api";
 
 const inter = Inter({
@@ -64,6 +65,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({
@@ -73,12 +77,19 @@ export default function RootLayout({
 }>) {
   const orgJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     name: "Alfa Energy Tech (Pvt) Ltd",
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-color.png`,
+    image: `${SITE_URL}/brand/logo-color.png`,
     telephone: "+94 11 244 9944",
     email: "info@alfa.lk",
+    priceRange: "LKR",
+    openingHours: "Mo-Sa 09:00-18:00",
+    areaServed: {
+      "@type": "Country",
+      name: "Sri Lanka",
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "No: 18, Campbell Place",
@@ -86,6 +97,21 @@ export default function RootLayout({
       postalCode: "10350",
       addressCountry: "LK",
     },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: "+94 11 244 9944",
+        contactType: "sales",
+        areaServed: "LK",
+        availableLanguage: ["English", "Sinhala", "Tamil"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: "+94 77 768 8628",
+        contactType: "customer support",
+        areaServed: "LK",
+      },
+    ],
   };
 
   return (
@@ -98,6 +124,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
+        <GoogleTagManager />
         <ClientShell>{children}</ClientShell>
       </body>
     </html>

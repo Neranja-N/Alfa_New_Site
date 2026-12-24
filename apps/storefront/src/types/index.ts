@@ -34,6 +34,7 @@ export interface ProductReview {
 
 export interface Product {
   id: number;
+  legacy_wp_id?: number | null;
   name: string;
   slug: string;
   sku?: string | null;

@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { apiFetch } from "@/lib/api";
+import { trackAddToCart } from "@/lib/analytics";
 import type { AuthUser, CartSummary, Product } from "@/types";
 
 interface CompareEntry {
@@ -102,6 +103,18 @@ export const useShopStore = create<ShopState>()(
             body: JSON.stringify({ product_id: productId, quantity }),
           });
           set({ cart: data, cartSession: data.session_token, cartOpen: openDrawer });
+          const addedItem = data.items.find((i) => i.product_id === productId);
+          if (addedItem) {
+            trackAddToCart(
+              {
+                id: addedItem.product_id,
+                sku: addedItem.sku,
+                name: addedItem.name,
+                price: addedItem.effective_price,
+              },
+              quantity
+            );
+          }
           showToast("Added to your cart");
         } catch (err) {
           showToast(err instanceof Error ? err.message : "Could not add item", "error");

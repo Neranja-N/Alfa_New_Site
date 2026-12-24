@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Landmark,
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
 import { apiFetch, formatLKR, mediaUrl } from "@/lib/api";
+import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 
 interface BankAccount {
   bank_name: string;
@@ -84,6 +85,14 @@ export default function CheckoutPage() {
   }, [user, name, email, phone, company]);
 
   const items = cart?.items ?? [];
+  const checkoutTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (cart && cart.items.length > 0 && !checkoutTrackedRef.current) {
+      checkoutTrackedRef.current = true;
+      trackBeginCheckout(cart);
+    }
+  }, [cart]);
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -109,6 +118,18 @@ export default function CheckoutPage() {
         }),
       });
       setPlacedOrder(res.order);
+      trackPurchase(
+        res.order.order_number,
+        res.order.total_amount,
+        items.map((i) => ({
+          id: i.product_id,
+          sku: i.sku,
+          name: i.name,
+          price: i.effective_price,
+          quantity: i.quantity,
+        })),
+        cart?.coupon?.code
+      );
       if (res.bank_accounts?.length) setBankAccounts(res.bank_accounts);
       await fetchCart();
       showToast(`Order ${res.order.order_number} confirmed!`);

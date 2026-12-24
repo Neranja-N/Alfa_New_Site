@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
 import { apiFetch, formatLKR, mediaUrl } from "@/lib/api";
+import { trackGenerateLead } from "@/lib/analytics";
 import type { Product } from "@/types";
 
 interface QuoteLine {
@@ -172,6 +173,7 @@ function QuotationInner() {
         }),
       });
       setGenerated(res);
+      trackGenerateLead("quotation_pdf", res.quotation.total_amount, res.quotation.quote_number);
       showToast(`Official Quotation ${res.quotation.quote_number} generated!`);
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Could not generate quotation", "error");

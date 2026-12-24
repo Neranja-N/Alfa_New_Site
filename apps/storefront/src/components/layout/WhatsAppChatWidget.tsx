@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, Send, Check, Package, ShoppingBag } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
 import { formatLKR } from "@/lib/api";
+import { trackGenerateLead } from "@/lib/analytics";
 
 const WHATSAPP_NUMBER = "94777688628";
 const WHATSAPP_DISPLAY = "+94 77 768 8628";
@@ -148,6 +149,7 @@ export function WhatsAppChatWidget() {
   };
 
   const handleSend = () => {
+    trackGenerateLead("whatsapp_chat", 0, selectedTopic || (isProductPage ? "product_page" : isProjectPage ? "project_page" : "general"));
     window.open(waHref, "_blank", "noopener,noreferrer");
     setOpen(false);
   };
@@ -198,7 +200,10 @@ export function WhatsAppChatWidget() {
               </div>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  trackGenerateLead("whatsapp_chat", 0, selectedTopic || (isProductPage ? "product_page" : isProjectPage ? "project_page" : "general"));
+                  setOpen(false);
+                }}
                 aria-label="Close WhatsApp chat"
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition"
               >
@@ -335,7 +340,10 @@ export function WhatsAppChatWidget() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  trackGenerateLead("whatsapp_chat", 0, selectedTopic || (isProductPage ? "product_page" : isProjectPage ? "project_page" : "general"));
+                  setOpen(false);
+                }}
                 className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#25D366] via-[#20c45e] to-[#1aa851] px-4 py-3 text-xs font-extrabold text-[#031b0e] shadow-[0_10px_28px_-6px_rgba(37,211,102,0.58)] hover:brightness-110 active:scale-[0.98] transition"
               >
                 <Send className="h-3.5 w-3.5" />

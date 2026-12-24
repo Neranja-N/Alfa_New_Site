@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useShopStore } from "@/store/useShopStore";
 import { apiFetch, formatLKR, mediaUrl, stockLabel } from "@/lib/api";
+import { trackViewItem } from "@/lib/analytics";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import type { Product } from "@/types";
 
@@ -44,6 +45,11 @@ export function ProductDetailClient({
   const [specBlobUrl, setSpecBlobUrl] = useState<string | null>(null);
   const [specLoading, setSpecLoading] = useState(false);
   const [specError, setSpecError] = useState(false);
+
+  // Fire GA4 / GTM / Meta CAPI view_item event once per product viewed
+  useEffect(() => {
+    trackViewItem(product);
+  }, [product.id]);
 
   useEffect(() => {
     if (!specModalOpen) {

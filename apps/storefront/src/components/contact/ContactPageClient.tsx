@@ -22,6 +22,7 @@ import {
   Headphones,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { trackGenerateLead } from "@/lib/analytics";
 
 const SERVICE_OPTIONS = [
   "UPS Systems",
@@ -89,6 +90,7 @@ export function ContactPageClient() {
         }),
       });
       setResult(res);
+      trackGenerateLead("contact_form", 0, serviceType);
       setName("");
       setEmail("");
       setPhone("");
