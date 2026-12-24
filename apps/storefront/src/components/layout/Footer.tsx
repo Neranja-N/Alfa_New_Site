@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Landmark, Zap } from "lucide-react";
+import { MapPin, Phone, Smartphone, Mail, Zap } from "lucide-react";
 
 const SOCIAL_LINKS = [
   {
@@ -134,34 +134,29 @@ export function Footer() {
               </div>
               <div className="flex items-start gap-2.5">
                 <Phone className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <div>+94 11 244 9944 | +94 11 271 7617</div>
-                  <div className="text-xs text-slate-500">
-                    Mobile: +94 70 744 9944 |{" "}
-                    <a
-                      href="https://wa.me/94777688628"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-emerald-400 hover:text-emerald-300 transition"
-                    >
-                      WhatsApp: +94 77 768 8628
-                    </a>
-                  </div>
+                <div className="space-y-0.5">
+                  <a href="tel:+94112449944" className="hover:text-amber-300 transition whitespace-nowrap">+94 11 244 9944</a>
+                  <span className="mx-1.5 text-slate-600">|</span>
+                  <a href="tel:+94112717617" className="hover:text-amber-300 transition whitespace-nowrap">+94 11 271 7617</a>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Smartphone className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <a href="tel:+94707449944" className="block hover:text-emerald-300 transition whitespace-nowrap">+94 70 744 9944</a>
+                  <a
+                    href="https://wa.me/94777688628"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-emerald-400 hover:text-emerald-300 transition whitespace-nowrap"
+                  >
+                    +94 77 768 8628 <span className="text-xs text-emerald-400/80">(WhatsApp)</span>
+                  </a>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-amber-400 shrink-0" />
                 <a href="mailto:info@alfa.lk" className="hover:text-amber-300 transition">info@alfa.lk</a>
-              </div>
-              <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs">
-                <div className="flex items-center gap-1.5 font-semibold text-white mb-1">
-                  <Landmark className="h-3.5 w-3.5 text-emerald-400" />
-                  Direct Bank Transfer
-                </div>
-                <div className="text-slate-400">
-                  Commercial Bank PLC — Dehiwala (058)<br />
-                  A/C: <span className="font-mono text-amber-300">1000870686</span>
-                </div>
               </div>
             </div>
           </div>
