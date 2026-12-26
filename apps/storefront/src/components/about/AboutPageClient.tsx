@@ -8,10 +8,14 @@ import {
   Award,
   BatteryCharging,
   Building2,
-  Compass,
   Cpu,
+  Eye,
+  Factory,
   HeartPulse,
+  Home,
+  Network,
   Quote,
+  Server,
   ShieldCheck,
   Star,
   Sun,
@@ -49,10 +53,10 @@ const MILESTONES = [
   },
   {
     year: "2024–2026",
-    title: "Mission-Critical Healthcare & Utility Power",
+    title: "Powering Mission Critical Infrastructure at Every Scale",
     tag: "Next-Gen Era",
     summary:
-      "Commissioned medical-grade Isolation Transformer + 10 kVA UPS suites for Lanka Hospitals, utility deployments for LECO branches, and N+1 Parallel STS BPO systems.",
+      "Working with best-in-class suppliers is essential for our success. Alfa Energy values quality, customer focus and integrity. This means we strive to produce the highest possible quality of goods and services, deliver them to our customers.",
     highlight: "Evolved into Alfa Energy Tech (Pvt) Ltd — Powering The Future, Today.",
   },
 ];
@@ -77,21 +81,21 @@ const PILLARS = [
     title: "Industrial Battery Storage",
     desc: "Deep-cycle AGM VRLA and lithium energy storage banks engineered for long float life, rapid recharge, and generator bridging.",
     href: "/shop?category=battery",
-    accent: "from-cyan-400/20 to-cyan-500/5 border-cyan-400/30 text-cyan-300",
+    accent: "from-amber-400/20 to-amber-500/5 border-amber-400/30 text-amber-300",
   },
   {
     icon: Cpu,
     title: "Galvanic Isolation Transformers",
     desc: "Precision electrical isolation and harmonic noise elimination safeguarding MRI, SNIBE clinical diagnostic labs, and CNC machinery.",
     href: "/shop?category=isolation-transformer",
-    accent: "from-violet-400/20 to-violet-500/5 border-violet-400/30 text-violet-300",
+    accent: "from-emerald-400/20 to-emerald-500/5 border-emerald-400/30 text-emerald-300",
   },
   {
     icon: Wind,
     title: "Precision HVAC & AMC Care",
     desc: "Commercial air-conditioning supply, acoustic/thermal duct insulation, and scheduled preventive maintenance contracts islandwide.",
     href: "/projects",
-    accent: "from-sky-400/20 to-sky-500/5 border-sky-400/30 text-sky-300",
+    accent: "from-amber-400/20 to-amber-500/5 border-amber-400/30 text-amber-300",
   },
 ];
 
@@ -137,11 +141,79 @@ const TESTIMONIALS = [
   },
 ];
 
-const SECTORS = [
-  { icon: HeartPulse, label: "Hospitals & Clinical Labs" },
-  { icon: Zap, label: "National Power Utilities" },
-  { icon: Building2, label: "24/7 BPO & Enterprise IT" },
-  { icon: Award, label: "Aviation & Logistics" },
+const MARKET_VERTICALS = [
+  {
+    id: "manufacturing",
+    title: "Manufacturing",
+    tag: "Industrial Power",
+    image: "/about/verticals/manufacturing.jpg",
+    alt: "Automated industrial manufacturing plant and precision robotic assembly line",
+    icon: Factory,
+    glow: "amber" as const,
+    description:
+      "Reliable True Online UPS, galvanic isolation, and heavy-duty battery backup protecting CNC lines, industrial automation, and mission-critical production floors.",
+    systems: ["3-Phase Online UPS", "Isolation Transformers", "Battery Banks"],
+  },
+  {
+    id: "residential-soho",
+    title: "Residential & SOHO",
+    tag: "Home & Office",
+    image: "/about/verticals/residential-soho.jpg",
+    alt: "Modern residential apartment architecture at twilight",
+    icon: Home,
+    glow: "emerald" as const,
+    description:
+      "Silent pure sine-wave inverters, solar hybrid backup, and dependable line-interactive UPS systems keeping modern homes and home offices running seamlessly.",
+    systems: ["Hybrid Solar", "Pure Sine Inverters", "Long-Backup UPS"],
+  },
+  {
+    id: "infrastructure",
+    title: "Infrastructure",
+    tag: "Utilities & Transit",
+    image: "/about/verticals/infrastructure.jpg",
+    alt: "Illuminated highway interchange and urban power infrastructure at night",
+    icon: Network,
+    glow: "amber" as const,
+    description:
+      "Powering national electricity utilities, transport corridors, aviation hubs, and public infrastructure with engineered high-availability continuity.",
+    systems: ["Enterprise UPS", "Surge & Isolation", "Preventive AMC"],
+  },
+  {
+    id: "healthcare",
+    title: "Healthcare",
+    tag: "Zero-Transfer Medical",
+    image: "/about/verticals/healthcare.jpg",
+    alt: "Modern hospital diagnostic and clinical operating suite equipment",
+    icon: HeartPulse,
+    glow: "emerald" as const,
+    description:
+      "Zero-millisecond True Online double-conversion power and medical-grade isolation transformers safeguarding hospital ICUs, imaging suites, and clinical labs.",
+    systems: ["0 ms Online UPS", "Medical Isolation", "24/7 Rapid SLA"],
+  },
+  {
+    id: "it-datacenter",
+    title: "IT & Datacenter",
+    tag: "24/7 Mission Critical",
+    image: "/about/verticals/it-datacenter.jpg",
+    alt: "Enterprise data center corridor with black server racks",
+    icon: Server,
+    glow: "amber" as const,
+    description:
+      "N+1 parallel redundant UPS arrays, Static Transfer Switches (STS), high-rate VRLA racks, and precision cooling keeping enterprise servers online 24/7.",
+    systems: ["Parallel N+1 UPS", "Static Transfer Switch", "Precision Cooling"],
+  },
+  {
+    id: "commercial",
+    title: "Commercial",
+    tag: "Corporate & Retail",
+    image: "/about/verticals/commercial.jpg",
+    alt: "Modern glass commercial high-rise office towers illuminated at twilight",
+    icon: Building2,
+    glow: "emerald" as const,
+    description:
+      "Energy-efficient backup power, commercial rooftop solar PV, and VRF / concealed ducted air conditioning tailored for corporate towers, banks, and retail spaces.",
+    systems: ["Commercial Solar", "VRF & Ducted HVAC", "Annual AMC Care"],
+  },
 ];
 
 export function AboutPageClient() {
@@ -152,7 +224,7 @@ export function AboutPageClient() {
     <div className="relative overflow-hidden">
       {/* Ambient Futuristic Glows */}
       <div className="pointer-events-none absolute -top-24 left-1/3 h-[420px] w-[420px] rounded-full bg-amber-500/14 blur-[140px]" />
-      <div className="pointer-events-none absolute top-[520px] -right-24 h-96 w-96 rounded-full bg-cyan-500/14 blur-[140px]" />
+      <div className="pointer-events-none absolute top-[520px] -right-24 h-96 w-96 rounded-full bg-emerald-500/12 blur-[140px]" />
       <div className="pointer-events-none absolute bottom-40 -left-24 h-96 w-96 rounded-full bg-emerald-500/12 blur-[140px]" />
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 pt-10 pb-20 space-y-16">
@@ -181,19 +253,6 @@ export function AboutPageClient() {
                 Energy Tech architects resilient electricity, clean solar generation, and precision climate systems
                 for Sri Lanka’s most demanding enterprises, hospitals, utilities, and modern homes.
               </p>
-
-              {/* Sector Chips */}
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                {SECTORS.map((s) => (
-                  <span
-                    key={s.label}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 text-xs text-slate-200"
-                  >
-                    <s.icon className="h-3.5 w-3.5 text-cyan-400" />
-                    {s.label}
-                  </span>
-                ))}
-              </div>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <Link href="/projects" className="btn-energy rounded-xl px-6 py-3 text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto">
@@ -232,7 +291,7 @@ export function AboutPageClient() {
               <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {[
                   { target: 25, suffix: "+", decimals: 0, label: "Yrs Experience", tone: "text-amber-300" },
-                  { target: 50, suffix: "+", decimals: 0, label: "Partners", tone: "text-cyan-300" },
+                  { target: 50, suffix: "+", decimals: 0, label: "Partners", tone: "text-white" },
                   { target: 99.99, suffix: "%", decimals: 2, label: "Uptime SLA", tone: "text-emerald-300" },
                 ].map((kpi) => (
                   <div key={kpi.label} className="glass-card rounded-2xl p-2.5 sm:p-3.5 text-center">
@@ -253,42 +312,164 @@ export function AboutPageClient() {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <SpotlightCard glow="amber" tilt={false} roundedClass="rounded-[2rem]" innerRoundedClass="rounded-[30.5px]" innerClassName="p-7 sm:p-9">
             <div className="space-y-4">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-400/15 text-amber-300">
-                <Compass className="h-6 w-6" />
+              <div className="flex items-center gap-4">
+                <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-400/15 text-amber-300">
+                  <Eye className="h-6 w-6" />
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-amber-300">
+                  Our Vision
+                </h2>
               </div>
-              <div className="font-mono text-xs uppercase tracking-[0.22em] text-amber-400">01 • Our Vision</div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
                 Sri Lanka’s Most Trusted Energy Partner
-              </h2>
+              </h3>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                To stand as the most trusted engineering partner delivering resilient power, clean energy, and
-                intelligent infrastructure that propels Sri Lankan businesses and homes confidently into the future.
+                To be the most trusted partner in delivering reliable power, energy, and technology solutions
+                that empower businesses and homes towards the future.
               </p>
             </div>
           </SpotlightCard>
 
           <SpotlightCard glow="emerald" tilt={false} roundedClass="rounded-[2rem]" innerRoundedClass="rounded-[30.5px]" innerClassName="p-7 sm:p-9">
             <div className="space-y-4">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-400/15 text-emerald-300">
-                <Target className="h-6 w-6" />
+              <div className="flex items-center gap-4">
+                <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-400/15 text-emerald-300">
+                  <Target className="h-6 w-6" />
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-emerald-300">
+                  Our Mission
+                </h2>
               </div>
-              <div className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400">02 • Our Mission</div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
                 Zero Downtime, Sustainable Excellence
-              </h2>
+              </h3>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                To engineer high-efficiency power and energy ecosystems through modern technology, disciplined field
-                execution, and sustainable practices — guaranteeing uninterrupted operations and lasting client trust.
+                Our mission is to deliver high-quality power and energy solutions through advanced technology,
+                professional service, and sustainable practices. We strive to ensure uninterrupted power for
+                businesses and homes while building long-term trust with our customers and partners.
               </p>
             </div>
           </SpotlightCard>
+        </section>
+
+        {/* Deep Footprints Across Market Verticals — Creative Atmospheric Glass Showcase */}
+        <section id="market-verticals" className="space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div className="space-y-2.5 max-w-3xl">
+              <div className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400">
+                Industries &amp; Service Areas
+              </div>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
+                Deep Footprints Across{" "}
+                <span className="energy-gradient-text">Market Verticals</span>
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                From heavy industrial plants and clinical operating rooms to tier-3 data centers and residential
+                living, we engineer resilient energy solutions that keep Sri Lanka’s core sectors running without
+                interruption.
+              </p>
+            </div>
+            <Link
+              href="/projects"
+              className="btn-glass rounded-xl px-5 py-2.5 text-xs font-semibold text-emerald-300 inline-flex items-center gap-1.5 self-start lg:self-auto shrink-0"
+            >
+              View Live Deployments <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {MARKET_VERTICALS.map((vertical, idx) => {
+              const Icon = vertical.icon;
+              const isAmber = vertical.glow === "amber";
+              return (
+                <motion.div
+                  key={vertical.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full"
+                >
+                  <div className="group h-full">
+                    <SpotlightCard
+                      glow={vertical.glow}
+                      tilt
+                      maxTilt={3}
+                      className="h-full"
+                      innerClassName="p-0 overflow-hidden"
+                    >
+                      <div className="flex h-full flex-col">
+                        {/* Full-bleed atmospheric photo stage with obsidian depth scrim */}
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#060b18]">
+                          <img
+                            src={vertical.image}
+                            alt={vertical.alt}
+                            loading="lazy"
+                            className="h-full w-full object-cover object-center brightness-[0.82] contrast-[1.06] transition-transform duration-700 group-hover:scale-105 group-hover:brightness-[0.92]"
+                          />
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070e20] via-[#070e20]/35 to-[#060b18]/20" />
+
+                          {/* Top Floating Glass Chips */}
+                          <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                            <div
+                              className={`flex h-9 w-9 items-center justify-center rounded-xl border backdrop-blur-xl transition-transform duration-300 group-hover:scale-110 ${
+                                isAmber
+                                  ? "border-amber-400/40 bg-[#060b18]/75 text-amber-300"
+                                  : "border-emerald-400/40 bg-[#060b18]/75 text-emerald-300"
+                              }`}
+                            >
+                              <Icon className="h-4.5 w-4.5" />
+                            </div>
+                            <span
+                              className={`rounded-full border bg-[#060b18]/75 backdrop-blur-xl px-3 py-1 font-mono text-[10px] uppercase tracking-wider ${
+                                isAmber
+                                  ? "border-amber-400/30 text-amber-300"
+                                  : "border-emerald-400/30 text-emerald-300"
+                              }`}
+                            >
+                              {vertical.tag}
+                            </span>
+                          </div>
+
+                          {/* Overlapping Title Bar Anchored on Bottom of Photo */}
+                          <div className="absolute bottom-3 left-4 right-4">
+                            <h3 className="font-display text-xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+                              {vertical.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        {/* Frosted Glass Detail Body */}
+                        <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
+                          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            {vertical.description}
+                          </p>
+
+                          <div className="pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
+                            {vertical.systems.map((sys) => (
+                              <span
+                                key={sys}
+                                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-mono text-slate-200"
+                              >
+                                {sys}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </section>
 
         {/* Interactive Engineering Timeline */}
         <section className="glass-panel rounded-[2.25rem] p-7 sm:p-10 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">Our Evolution</div>
+              <div className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400">Our Evolution</div>
               <h2 className="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
                 A Decade of Power Engineering Mastery
               </h2>
@@ -338,7 +519,7 @@ export function AboutPageClient() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25 }}
-              className="rounded-3xl border border-white/12 bg-gradient-to-r from-white/[0.05] via-cyan-500/[0.04] to-amber-500/[0.05] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+              className="rounded-3xl border border-white/12 bg-gradient-to-r from-white/[0.05] via-emerald-500/[0.04] to-amber-500/[0.05] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
             >
               <div className="space-y-2 max-w-3xl">
                 <div className="font-mono text-xs uppercase tracking-widest text-amber-300">
@@ -372,7 +553,7 @@ export function AboutPageClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             {PILLARS.map((pillar, idx) => {
-              const glow = (["amber", "emerald", "cyan", "cyan", "amber"] as const)[idx % 5];
+              const glow = (["amber", "emerald", "amber", "emerald", "amber"] as const)[idx % 5];
               return (
                 <Link key={pillar.title} href={pillar.href} className="group block h-full">
                   <SpotlightCard glow={glow} tilt maxTilt={4.5} className="h-full" innerClassName="p-5">
@@ -388,7 +569,7 @@ export function AboutPageClient() {
                         </h3>
                         <p className="text-xs text-slate-400 leading-relaxed">{pillar.desc}</p>
                       </div>
-                      <div className="mt-auto pt-3 border-t border-white/10 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      <div className="mt-auto pt-3 border-t border-white/10 text-xs font-semibold text-amber-300 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                         Explore <ArrowUpRight className="h-3.5 w-3.5" />
                       </div>
                     </div>
@@ -498,7 +679,7 @@ export function AboutPageClient() {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[10px] font-mono uppercase text-cyan-300">
+                      <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[10px] font-mono uppercase text-emerald-300">
                         {t.sector}
                       </span>
                       <div className="flex gap-0.5 text-amber-400">

@@ -108,7 +108,7 @@ export function ContactPageClient() {
     <div className="relative overflow-hidden">
       {/* Ambient Futuristic Orbs */}
       <div className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-amber-500/15 blur-[140px]" />
-      <div className="pointer-events-none absolute top-80 -left-24 h-96 w-96 rounded-full bg-cyan-500/14 blur-[140px]" />
+      <div className="pointer-events-none absolute top-80 -left-24 h-96 w-96 rounded-full bg-emerald-500/12 blur-[140px]" />
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 pt-10 pb-20 space-y-12">
         {/* Hero */}
@@ -177,10 +177,10 @@ export function ContactPageClient() {
             transition={{ delay: 0.1 }}
             className="glass-card rounded-3xl p-6 space-y-3"
           >
-            <div className="h-11 w-11 rounded-2xl border border-cyan-400/30 bg-cyan-400/15 text-cyan-300 flex items-center justify-center">
+            <div className="h-11 w-11 rounded-2xl border border-emerald-400/30 bg-emerald-400/15 text-emerald-300 flex items-center justify-center">
               <Phone className="h-5 w-5" />
             </div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-400">Telephone Hotlines</div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">Telephone Hotlines</div>
             <div className="space-y-1.5 text-sm font-mono font-semibold text-white">
               <a href="tel:+94112449944" className="block hover:text-amber-300 transition">
                 +94 11 244 9944
@@ -226,10 +226,10 @@ export function ContactPageClient() {
             transition={{ delay: 0.2 }}
             className="glass-card rounded-3xl p-6 space-y-3"
           >
-            <div className="h-11 w-11 rounded-2xl border border-violet-400/30 bg-violet-400/15 text-violet-300 flex items-center justify-center">
+            <div className="h-11 w-11 rounded-2xl border border-amber-400/30 bg-amber-400/15 text-amber-300 flex items-center justify-center">
               <Mail className="h-5 w-5" />
             </div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-violet-300">Official Email</div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-amber-400">Official Email</div>
             <a href="mailto:info@alfa.lk" className="block text-base font-mono font-bold text-white hover:text-amber-300 transition">
               info@alfa.lk
             </a>
@@ -276,7 +276,7 @@ export function ContactPageClient() {
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  className="rounded-3xl border border-emerald-400/35 bg-gradient-to-br from-emerald-500/15 via-[#0a162e] to-cyan-500/10 p-7 space-y-5 text-center"
+                  className="rounded-3xl border border-emerald-400/35 bg-gradient-to-br from-emerald-500/15 via-[#0a162e] to-amber-500/10 p-7 space-y-5 text-center"
                 >
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-500/20 text-emerald-300">
                     <CheckCircle2 className="h-8 w-8" />
@@ -292,7 +292,7 @@ export function ContactPageClient() {
                     <span className="text-slate-400">Reference ID:</span>
                     <span className="font-mono font-bold text-amber-300 text-sm">{result.reference_code}</span>
                     <span className="hidden sm:inline text-white/20">|</span>
-                    <span className="text-cyan-300 font-mono">Routed to {result.emailed_to}</span>
+                    <span className="text-emerald-300 font-mono">Routed to {result.emailed_to}</span>
                   </div>
                   <div className="flex flex-wrap justify-center gap-3 pt-2">
                     <button
@@ -426,7 +426,7 @@ export function ContactPageClient() {
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                     <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+                      <Clock className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                       Typical engineering response: under 2 business hours
                     </div>
                     <button
@@ -448,7 +448,7 @@ export function ContactPageClient() {
             <div className="glass-panel rounded-[2rem] overflow-hidden border border-white/12">
               <div className="p-5 flex items-center justify-between border-b border-white/10">
                 <div>
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-400">Live Location</div>
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400">Live Location</div>
                   <div className="font-display text-base font-bold text-white">Dehiwala Showroom &amp; Service Center</div>
                 </div>
                 <a
@@ -489,7 +489,7 @@ export function ContactPageClient() {
                 </Link>
                 <Link
                   href="/faqs"
-                  className="btn-glass rounded-xl py-2.5 px-3 text-xs font-semibold text-center text-cyan-300"
+                  className="btn-glass rounded-xl py-2.5 px-3 text-xs font-semibold text-center text-amber-300"
                 >
                   UPS Sizing &amp; FAQs
                 </Link>

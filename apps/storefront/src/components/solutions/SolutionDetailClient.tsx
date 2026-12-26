@@ -69,20 +69,12 @@ const ACCENT_STYLES: Record<
     pillActive: "from-amber-400 via-amber-300 to-emerald-400 shadow-[0_0_24px_rgba(242,162,29,0.38)]",
     dot: "bg-amber-400",
   },
-  cyan: {
-    badge: "border-cyan-400/35 bg-cyan-400/10 text-cyan-300",
-    text: "text-cyan-400",
-    iconBox: "border-cyan-400/30 bg-cyan-400/15 text-cyan-300",
-    glowBg: "bg-cyan-400/18",
-    pillActive: "from-cyan-400 via-sky-300 to-emerald-400 shadow-[0_0_24px_rgba(56,189,248,0.38)]",
-    dot: "bg-cyan-400",
-  },
   emerald: {
     badge: "border-emerald-400/35 bg-emerald-400/10 text-emerald-300",
     text: "text-emerald-400",
     iconBox: "border-emerald-400/30 bg-emerald-400/15 text-emerald-300",
     glowBg: "bg-emerald-400/18",
-    pillActive: "from-emerald-400 via-teal-300 to-amber-300 shadow-[0_0_24px_rgba(52,211,153,0.38)]",
+    pillActive: "from-emerald-400 via-emerald-300 to-amber-300 shadow-[0_0_24px_rgba(52,211,153,0.38)]",
     dot: "bg-emerald-400",
   },
 };
@@ -117,6 +109,17 @@ export function SolutionDetailClient({
         <Link href="/#energy-solutions" className="hover:text-white transition">
           Comprehensive Energy Solutions
         </Link>
+        {solution.parentSolution && (
+          <>
+            <ChevronRight className="h-3.5 w-3.5 opacity-50" />
+            <Link
+              href={`/solutions/${solution.parentSolution.slug}`}
+              className="hover:text-white transition"
+            >
+              {solution.parentSolution.title}
+            </Link>
+          </>
+        )}
         <ChevronRight className="h-3.5 w-3.5 opacity-50" />
         <span className="text-slate-200 font-medium">{solution.shortTitle}</span>
       </nav>
@@ -165,6 +168,17 @@ export function SolutionDetailClient({
               {solution.heroDescription}
             </p>
 
+            {solution.heroBullets && solution.heroBullets.length > 0 && (
+              <ul className="space-y-2 text-xs sm:text-sm text-slate-200/90 max-w-xl">
+                {solution.heroBullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5">
+                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${a.dot}`} />
+                    <span className="leading-relaxed">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
             {/* Primary CTAs — NO Quotation PDF button here */}
             <div className="flex flex-wrap gap-3 pt-2">
               <a
@@ -183,6 +197,23 @@ export function SolutionDetailClient({
                 <MessageCircle className="h-4 w-4" /> WhatsApp Engineer
               </a>
             </div>
+
+            {solution.subSolutions && solution.subSolutions.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400 mr-1">
+                  Dedicated Guides:
+                </span>
+                {solution.subSolutions.map((sub) => (
+                  <Link
+                    key={sub.slug}
+                    href={`/solutions/${sub.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#060b18]/75 backdrop-blur-xl px-3.5 py-1.5 text-xs font-semibold text-amber-300 hover:border-amber-400/50 hover:text-white transition"
+                  >
+                    {sub.label} <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Bottom Frosted Telemetry Spec Strip (Prolink flagship style) */}
@@ -435,7 +466,7 @@ export function SolutionDetailClient({
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <div className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400 mb-1.5">
+              <div className="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 mb-1.5">
                 Proven in Sri Lanka
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
@@ -478,7 +509,7 @@ export function SolutionDetailClient({
                       )}
                       {project.location && (
                         <span className="inline-flex items-center gap-1">
-                          <MapPin className="h-3 w-3 text-cyan-400" /> {project.location}
+                          <MapPin className="h-3 w-3 text-emerald-400" /> {project.location}
                         </span>
                       )}
                     </div>
@@ -514,7 +545,7 @@ export function SolutionDetailClient({
               Frequently Asked Questions
             </h2>
           </div>
-          <Link href="/faqs" className="text-xs font-semibold text-cyan-300 hover:underline inline-flex items-center gap-1">
+          <Link href="/faqs" className="text-xs font-semibold text-amber-300 hover:underline inline-flex items-center gap-1">
             All Technical FAQs &amp; Sizing Tool <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

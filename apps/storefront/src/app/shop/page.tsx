@@ -369,7 +369,7 @@ function ShopCatalogInner() {
       {/* Page Banner */}
       <div className="glass-panel rounded-3xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400 mb-2">
+          <div className="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 mb-2">
             Technical Product Finder
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">

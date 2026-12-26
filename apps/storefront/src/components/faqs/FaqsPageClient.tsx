@@ -72,7 +72,7 @@ export function FaqsPageClient() {
 
   return (
     <div className="relative overflow-hidden">
-      <div className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-cyan-500/15 blur-[130px]" />
+      <div className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-emerald-500/12 blur-[130px]" />
       <div className="pointer-events-none absolute top-96 right-0 h-96 w-96 rounded-full bg-amber-500/12 blur-[140px]" />
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 pt-10 pb-20 space-y-10">
@@ -83,7 +83,7 @@ export function FaqsPageClient() {
           className="glass-panel relative overflow-hidden rounded-[2rem] p-7 sm:p-11"
         >
           <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] text-cyan-300 whitespace-nowrap">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] text-emerald-300 whitespace-nowrap">
               <HelpCircle className="h-3.5 w-3.5 shrink-0" />
               Power Engineering Knowledge Center
             </div>
@@ -173,7 +173,7 @@ export function FaqsPageClient() {
                     className="w-full text-left px-5 sm:px-6 py-5 flex items-start justify-between gap-4 cursor-pointer"
                   >
                     <div className="space-y-1.5">
-                      <span className="inline-block rounded-full border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-cyan-300">
+                      <span className="inline-block rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-emerald-300">
                         {faq.category}
                       </span>
                       <h2 className="font-display text-base sm:text-lg font-bold text-white leading-snug">
@@ -249,9 +249,9 @@ export function FaqsPageClient() {
 
           {/* Right: Interactive Futuristic UPS Load & kVA Estimator */}
           <aside className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 space-y-5">
-            <div className="glass-strong rounded-[2rem] p-6 space-y-5 border border-cyan-400/25">
+            <div className="glass-strong rounded-[2rem] p-6 space-y-5 border border-emerald-400/25">
               <div className="flex items-center justify-between">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-300">
+                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300">
                   <Calculator className="h-4 w-4" /> Interactive Tool
                 </div>
                 <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[10px] font-mono text-emerald-300">
@@ -286,7 +286,7 @@ export function FaqsPageClient() {
                 <div>
                   <div className="flex justify-between mb-1.5">
                     <span className="text-slate-300">Servers / Medical Units (~600W ea)</span>
-                    <span className="font-mono font-bold text-cyan-300">{servers} units</span>
+                    <span className="font-mono font-bold text-white">{servers} units</span>
                   </div>
                   <input
                     type="range"
@@ -294,7 +294,7 @@ export function FaqsPageClient() {
                     max={15}
                     value={servers}
                     onChange={(e) => setServers(Number(e.target.value))}
-                    className="w-full accent-cyan-400 cursor-pointer"
+                    className="w-full accent-amber-400 cursor-pointer"
                   />
                 </div>
 
@@ -341,7 +341,7 @@ export function FaqsPageClient() {
                       onClick={() => setIsCritical((v) => !v)}
                       className={`w-full rounded-lg py-1.5 px-2.5 text-[11px] font-semibold border transition cursor-pointer ${
                         isCritical
-                          ? "border-cyan-400/50 bg-cyan-400/15 text-cyan-200"
+                          ? "border-emerald-400/50 bg-emerald-400/15 text-emerald-200"
                           : "border-white/15 bg-white/5 text-slate-300"
                       }`}
                     >
@@ -352,7 +352,7 @@ export function FaqsPageClient() {
               </div>
 
               {/* HUD Result */}
-              <div className="rounded-2xl border border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-[#0a142d] to-cyan-500/10 p-4 space-y-3">
+              <div className="rounded-2xl border border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-[#0a142d] to-emerald-500/10 p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono uppercase text-slate-300">Recommended Rating</span>
                   <Cpu className="h-4 w-4 text-amber-400" />
@@ -386,7 +386,7 @@ export function FaqsPageClient() {
                 </Link>
                 <Link
                   href={`/contact?service=UPS%20Systems&subject=${encodeURIComponent(`Site Load Assessment (~${recommendedTier} kVA UPS)`)}`}
-                  className="w-full btn-glass rounded-xl py-2.5 px-4 text-xs font-semibold inline-flex items-center justify-center gap-1.5 text-cyan-300"
+                  className="w-full btn-glass rounded-xl py-2.5 px-4 text-xs font-semibold inline-flex items-center justify-center gap-1.5 text-emerald-300"
                 >
                   Book Precise On-Site Load Audit
                 </Link>

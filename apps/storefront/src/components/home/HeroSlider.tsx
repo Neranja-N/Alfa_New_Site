@@ -68,7 +68,75 @@ const SLIDE_DESIGNS: SlideDesign[] = [
 
 const SLIDE_DURATION_MS = 8000;
 
+const FALLBACK_SLIDES: HeroSlide[] = [
+  {
+    id: 1,
+    badge: "NEXT-GEN POWER PROTECTION",
+    title: "Powering The Future, Today.",
+    subtitle: "True Online Double-Conversion UPS & Industrial Energy Systems",
+    description:
+      "Zero-transfer-time power architectures engineered for Sri Lanka’s mission-critical data centers, healthcare facilities, and modern enterprises.",
+    cta_label: "Explore Catalog",
+    cta_url: "/shop",
+    secondary_cta_label: "Request Quotation",
+    secondary_cta_url: "/quotation",
+    media_type: "video",
+    media_url: "/media/hero/alfa-hero.mp4",
+    accent_color: "#f2a21d",
+  },
+  {
+    id: 2,
+    badge: "ALFA NEO PLUS SERIES • 1KVA – 10KVA",
+    title: "Pure Sine Wave Precision.",
+    subtitle: "Up to 98.5% ECO Efficiency • 0ms Transfer Time",
+    description:
+      "Active Power Factor Correction (0.99) with wide 110–300V input tolerance, smart digital diagnostics, and downloadable technical datasheets.",
+    cta_label: "Shop Online UPS",
+    cta_url: "/shop?category=ups",
+    secondary_cta_label: "Compare Models",
+    secondary_cta_url: "/compare",
+    media_type: "image",
+    media_url: "/media/2024/10/14.png",
+    accent_color: "#32a064",
+  },
+  {
+    id: 3,
+    badge: "VRLA & DEEP CYCLE BATTERIES",
+    title: "Unbreakable Energy Reserve.",
+    subtitle: "Alfa Energy & Power Kingdom — 5Ah to 100Ah",
+    description:
+      "Maintenance-free AGM and deep-cycle batteries built for high discharge resilience, long float service life, and continuous islandwide backup.",
+    cta_label: "Shop Batteries",
+    cta_url: "/shop?category=battery",
+    secondary_cta_label: "Battery Buy-Back",
+    secondary_cta_url: "/blog/recycling-and-take-back-programs-for-batteries",
+    media_type: "image",
+    media_url: "/media/2026/03/65AHD-.jpeg",
+    accent_color: "#38bdf8",
+  },
+  {
+    id: 4,
+    badge: "SOLAR HYBRID & ISOLATION",
+    title: "Clean Energy Meets Galvanic Safety.",
+    subtitle: "Huawei Smart Inverters & 1–10 kVA Isolation Transformers",
+    description:
+      "Engineered clean power conversion and medical-grade electrical isolation backed by Alfa Energy Tech’s certified Colombo engineering team.",
+    cta_label: "Shop Inverters",
+    cta_url: "/shop?category=inverters",
+    secondary_cta_label: "Isolation Transformers",
+    secondary_cta_url: "/shop?category=isolation-transformer",
+    media_type: "image",
+    media_url: "/media/2024/10/10-2-1.jpg",
+    accent_color: "#f2a21d",
+  },
+];
+
 export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
+  const activeSlides = slides && slides.length > 0 ? slides : FALLBACK_SLIDES;
+  return <HeroSliderStage slides={activeSlides} />;
+}
+
+function HeroSliderStage({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(true);
@@ -137,9 +205,9 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
     }
   };
 
-  if (!slides.length) return null;
-  const current = slides[index];
-  const design = SLIDE_DESIGNS[index] || SLIDE_DESIGNS[1];
+  const safeIndex = index < slides.length ? index : 0;
+  const current = slides[safeIndex];
+  const design = SLIDE_DESIGNS[safeIndex] || SLIDE_DESIGNS[1];
   const isCinema = design.mode === "cinema";
 
   return (

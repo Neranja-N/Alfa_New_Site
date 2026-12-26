@@ -108,7 +108,7 @@ export function Header() {
             <Link href="/quotation" className="hover:text-emerald-400 transition">
               Instant PDF Quotation
             </Link>
-            <Link href="/compare" className="hover:text-cyan-400 transition">
+            <Link href="/compare" className="hover:text-amber-400 transition">
               Compare ({compareCount})
             </Link>
           </div>
@@ -235,12 +235,12 @@ export function Header() {
             {/* Compare */}
             <Link
               href="/compare"
-              className="relative hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition"
+              className="relative hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-slate-300 hover:border-amber-400/50 hover:text-amber-300 transition"
               title="Compare Products"
             >
               <GitCompareArrows className="h-4 w-4" />
               {compareCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-400 px-1 text-[10px] font-bold text-slate-950">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold text-slate-950">
                   {compareCount}
                 </span>
               )}
@@ -439,7 +439,7 @@ export function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] py-2.5 text-xs font-medium text-slate-200"
                   >
-                    <GitCompareArrows className="h-3.5 w-3.5 text-cyan-400" />
+                    <GitCompareArrows className="h-3.5 w-3.5 text-emerald-400" />
                     <span>Compare{compareCount > 0 ? ` (${compareCount})` : ""}</span>
                   </Link>
                   <Link

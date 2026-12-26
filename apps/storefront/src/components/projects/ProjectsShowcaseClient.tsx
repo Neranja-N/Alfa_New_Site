@@ -77,7 +77,7 @@ export function ProjectsShowcaseClient({ initialProjects, categories }: Props) {
   return (
     <div className="relative overflow-hidden">
       {/* Ambient Glowing Orbs */}
-      <div className="pointer-events-none absolute -top-28 left-1/4 h-96 w-96 rounded-full bg-cyan-500/15 blur-[130px]" />
+      <div className="pointer-events-none absolute -top-28 left-1/4 h-96 w-96 rounded-full bg-emerald-500/12 blur-[130px]" />
       <div className="pointer-events-none absolute top-40 right-10 h-80 w-80 rounded-full bg-amber-500/15 blur-[120px]" />
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 pt-10 pb-20 space-y-12">
@@ -93,7 +93,7 @@ export function ProjectsShowcaseClient({ initialProjects, categories }: Props) {
 
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] text-cyan-300 whitespace-nowrap">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] text-emerald-300 whitespace-nowrap">
                 <Zap className="h-3.5 w-3.5 shrink-0" />
                 Engineered Across Sri Lanka
               </div>
@@ -119,7 +119,7 @@ export function ProjectsShowcaseClient({ initialProjects, categories }: Props) {
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-3.5">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">Critical Sectors</div>
-                <div className="mt-1 font-display text-base sm:text-lg font-bold text-cyan-300">Healthcare &amp; Utility</div>
+                <div className="mt-1 font-display text-base sm:text-lg font-bold text-white">Healthcare &amp; Utility</div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-3.5">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">Uptime Standard</div>
@@ -212,7 +212,7 @@ export function ProjectsShowcaseClient({ initialProjects, categories }: Props) {
                     </span>
                   </div>
                   {(spotlight.gallery?.length || 0) > 1 && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-mono text-cyan-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-mono text-emerald-300">
                       <Images className="h-3 w-3" />
                       {spotlight.gallery?.length} Site Photos
                     </span>
@@ -244,7 +244,7 @@ export function ProjectsShowcaseClient({ initialProjects, categories }: Props) {
                     )}
                     {spotlight.location && (
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-cyan-400" /> {spotlight.location}
+                        <MapPin className="h-3.5 w-3.5 text-emerald-400" /> {spotlight.location}
                       </span>
                     )}
                   </div>
@@ -321,14 +321,14 @@ export function ProjectsShowcaseClient({ initialProjects, categories }: Props) {
                               <Icon className="h-3 w-3" /> {project.category}
                             </span>
                             {(project.gallery?.length || 0) > 1 && (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/55 backdrop-blur-xl px-2.5 py-1 text-[10px] font-mono text-cyan-300">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/55 backdrop-blur-xl px-2.5 py-1 text-[10px] font-mono text-slate-200">
                                 <Images className="h-3 w-3" /> {project.gallery?.length}
                               </span>
                             )}
                           </div>
 
                           {project.capacity && (
-                            <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-[#060b18]/80 backdrop-blur-xl px-3 py-1 text-[11px] font-mono text-cyan-300">
+                            <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-[#060b18]/80 backdrop-blur-xl px-3 py-1 text-[11px] font-mono text-emerald-300">
                               <Zap className="h-3 w-3 text-amber-400" /> {project.capacity}
                             </div>
                           )}
@@ -343,7 +343,7 @@ export function ProjectsShowcaseClient({ initialProjects, categories }: Props) {
                             )}
                             {project.location && (
                               <span className="inline-flex items-center gap-1">
-                                <MapPin className="h-3 w-3 text-cyan-400" /> {project.location}
+                                <MapPin className="h-3 w-3 text-emerald-400" /> {project.location}
                               </span>
                             )}
                           </div>

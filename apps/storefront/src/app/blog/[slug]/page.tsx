@@ -77,7 +77,7 @@ export default async function BlogDetailPage({
               {new Date(post.published_at).toLocaleDateString("en-LK", { year: "numeric", month: "long", day: "numeric" })}
             </span>
             <span className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-cyan-400" />
+              <Clock className="h-3.5 w-3.5 text-emerald-400" />
               {post.reading_time_min} min read
             </span>
           </div>
@@ -93,7 +93,7 @@ export default async function BlogDetailPage({
 
           {post.gallery && post.gallery.length > 0 && (
             <div className="pt-6 border-t border-white/10 space-y-4">
-              <div className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
                 Reference Diagrams &amp; Visual Gallery
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

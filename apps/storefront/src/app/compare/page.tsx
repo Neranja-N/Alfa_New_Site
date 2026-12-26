@@ -55,11 +55,11 @@ export default function ComparePage() {
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-10">
       <div className="glass-panel rounded-3xl p-6 sm:p-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400 mb-2">
+          <div className="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 mb-2">
             Side-by-Side Technical Matrix
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-white flex items-center gap-3">
-            <GitCompareArrows className="h-8 w-8 text-cyan-400" />
+            <GitCompareArrows className="h-8 w-8 text-amber-400" />
             Compare Power Systems
           </h1>
           <p className="mt-2 text-sm text-slate-400">
@@ -74,7 +74,7 @@ export default function ComparePage() {
                 type="checkbox"
                 checked={onlyDiffs}
                 onChange={(e) => setOnlyDiffs(e.target.checked)}
-                className="accent-cyan-400"
+                className="accent-amber-400"
               />
               Highlight Differences Only
             </label>

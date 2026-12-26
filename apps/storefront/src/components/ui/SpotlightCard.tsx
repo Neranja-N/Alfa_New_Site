@@ -2,16 +2,12 @@
 
 import { useState } from "react";
 
-type GlowTone = "amber" | "cyan" | "emerald";
+type GlowTone = "amber" | "emerald";
 
 const GLOW_MAP: Record<GlowTone, { rim: string; sheen: string }> = {
   amber: {
     rim: "rgba(242, 162, 29, 0.42)",
     sheen: "rgba(242, 162, 29, 0.11)",
-  },
-  cyan: {
-    rim: "rgba(56, 189, 248, 0.42)",
-    sheen: "rgba(56, 189, 248, 0.11)",
   },
   emerald: {
     rim: "rgba(52, 211, 153, 0.40)",

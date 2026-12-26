@@ -57,7 +57,7 @@ export function ProjectDetailClient({ project, related }: Props) {
   return (
     <div className="relative overflow-hidden">
       <div className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-amber-500/12 blur-[140px]" />
-      <div className="pointer-events-none absolute top-96 -left-20 h-80 w-80 rounded-full bg-cyan-500/12 blur-[130px]" />
+      <div className="pointer-events-none absolute top-96 -left-20 h-80 w-80 rounded-full bg-emerald-500/10 blur-[130px]" />
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 pt-8 pb-20 space-y-10">
         {/* Back Breadcrumb */}
@@ -84,7 +84,7 @@ export function ProjectDetailClient({ project, related }: Props) {
               <Zap className="h-3.5 w-3.5" /> {project.category}
             </span>
             {project.capacity && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-1 text-xs font-mono text-cyan-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3.5 py-1 text-xs font-mono text-emerald-300">
                 {project.capacity}
               </span>
             )}
@@ -108,7 +108,7 @@ export function ProjectDetailClient({ project, related }: Props) {
             )}
             {project.location && (
               <span className="inline-flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-cyan-400" />
+                <MapPin className="h-4 w-4 text-emerald-400" />
                 {project.location}
               </span>
             )}
@@ -264,14 +264,14 @@ export function ProjectDetailClient({ project, related }: Props) {
             {/* Equipment Used */}
             {project.equipment_used && project.equipment_used.length > 0 && (
               <div className="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
                   <Cpu className="h-4 w-4" /> Systems &amp; Hardware Deployed
                 </div>
                 <div className="flex flex-wrap gap-2.5">
                   {project.equipment_used.map((eq) => (
                     <span
                       key={eq}
-                      className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-xs sm:text-sm font-medium text-cyan-100"
+                      className="rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2 text-xs sm:text-sm font-medium text-slate-100"
                     >
                       {eq}
                     </span>
@@ -319,14 +319,14 @@ export function ProjectDetailClient({ project, related }: Props) {
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Direct Email</span>
-                  <a href="mailto:info@alfa.lk" className="font-mono text-cyan-300 hover:underline">
+                  <a href="mailto:info@alfa.lk" className="font-mono text-amber-300 hover:underline">
                     info@alfa.lk
                   </a>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Photo Archive</span>
                   <span className="font-mono text-slate-300 inline-flex items-center gap-1">
-                    <Images className="h-3 w-3 text-cyan-400" /> {photos.length} High-Res Photos
+                    <Images className="h-3 w-3 text-amber-400" /> {photos.length} High-Res Photos
                   </span>
                 </div>
               </div>
@@ -361,7 +361,7 @@ export function ProjectDetailClient({ project, related }: Props) {
                       {r.title}
                     </h3>
                     <p className="text-xs text-slate-400 line-clamp-2">{r.summary}</p>
-                    <div className="mt-auto pt-2 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1">
+                    <div className="mt-auto pt-2 text-xs font-semibold text-amber-300 inline-flex items-center gap-1">
                       Inspect Project <ArrowUpRight className="h-3.5 w-3.5" />
                     </div>
                   </div>

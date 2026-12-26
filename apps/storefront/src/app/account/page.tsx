@@ -209,7 +209,7 @@ export default function AccountPage() {
               </>
             )}
             {needs2fa && (
-              <input required value={otpCode} onChange={(e) => setOtpCode(e.target.value)} placeholder="6-digit Authenticator Code" className="w-full rounded-xl border border-cyan-400/50 bg-cyan-950/30 px-3.5 py-2.5 text-center font-mono text-base tracking-widest text-white focus:outline-none" />
+              <input required value={otpCode} onChange={(e) => setOtpCode(e.target.value)} placeholder="6-digit Authenticator Code" className="w-full rounded-xl border border-amber-400/50 bg-amber-950/25 px-3.5 py-2.5 text-center font-mono text-base tracking-widest text-white focus:outline-none" />
             )}
 
             <button type="submit" disabled={busy} className="w-full btn-energy rounded-xl py-3 text-sm inline-flex items-center justify-center gap-2">
@@ -339,7 +339,7 @@ export default function AccountPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="font-semibold text-white text-sm flex items-center gap-2">
-                      <QrCode className="h-4 w-4 text-cyan-400" />
+                      <QrCode className="h-4 w-4 text-emerald-400" />
                       Authenticator App (TOTP 2FA)
                     </div>
                     <p className="text-xs text-slate-400 mt-1">

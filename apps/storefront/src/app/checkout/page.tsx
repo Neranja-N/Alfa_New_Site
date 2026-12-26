@@ -208,9 +208,9 @@ export default function CheckoutPage() {
           )}
 
           {placedOrder.payment_method === "bank_transfer" && bank && (
-            <div className="rounded-2xl border border-cyan-400/30 bg-cyan-950/25 p-5 space-y-4">
+            <div className="rounded-2xl border border-emerald-400/30 bg-emerald-950/25 p-5 space-y-4">
               <div className="flex items-center gap-2 font-display text-base font-bold text-white">
-                <Landmark className="h-5 w-5 text-cyan-400" />
+                <Landmark className="h-5 w-5 text-emerald-400" />
                 Direct Bank Transfer Instructions
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
@@ -416,7 +416,7 @@ export default function CheckoutPage() {
                           <pm.icon className={`h-4 w-4 ${active ? "text-amber-400" : "text-slate-400"}`} />
                           <span className="text-sm font-bold text-white">{pm.title}</span>
                           {pm.demo && (
-                            <span className="rounded-md border border-cyan-400/40 bg-cyan-400/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-cyan-300">
+                            <span className="rounded-md border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-amber-300">
                               Demo Preview
                             </span>
                           )}

@@ -1,4 +1,4 @@
-export type SolutionAccent = "amber" | "cyan" | "emerald";
+export type SolutionAccent = "amber" | "emerald";
 
 export interface SolutionStat {
   label: string;
@@ -46,11 +46,15 @@ export interface EnergySolution {
   headline: string;
   headlineAccent: string;
   heroDescription: string;
+  heroBullets?: string[];
   accent: SolutionAccent;
   icon: "Zap" | "BatteryCharging" | "Wrench" | "Cpu" | "Sun" | "Wind";
   heroImage: string;
   heroImageAlt: string;
   categorySlug: string | null;
+  topologyFilter?: "True Online UPS" | "Line-Interactive UPS";
+  parentSolution?: { title: string; slug: string };
+  subSolutions?: Array<{ label: string; slug: string }>;
   productRangeTitle: string;
   productRangeSubtitle: string;
   ctaLabel: string;
@@ -82,15 +86,24 @@ export const ENERGY_SOLUTIONS: EnergySolution[] = [
       "True Online Double-Conversion & Line-Interactive UPS systems (650VA – 200+ kVA) with 0 ms transfer protection for IT, medical, and industrial loads.",
     cardTag: "0 ms Online Protection",
     eyebrow: "True Online & Line-Interactive Backup",
-    headline: "Uninterrupted Power Supply",
-    headlineAccent: "Built for Zero Downtime",
+    headline: "UPS Systems in Sri Lanka",
+    headlineAccent: "for Critical Applications",
     heroDescription:
-      "Engineered for Sri Lankan grid fluctuations, outages, and voltage spikes. Alfa Energy Tech supplies, installs, and maintains True Online Double-Conversion and Line-Interactive UPS systems protecting data centers, hospitals, banks, offices, and mission-critical equipment.",
+      "Alfa Energy Tech supplies and services UPS (uninterruptible power supply) systems that provide backup power for data centres, server rooms, industrial facilities, telecom networks and healthcare environments.",
+    heroBullets: [
+      "High-power UPS systems support large-scale, mission-critical operations.",
+      "Low- and medium-power UPS systems protect distributed infrastructure and smaller sites.",
+      "Modular UPS systems offer built-in redundancy and scalable capacity.",
+    ],
     accent: "amber",
     icon: "Zap",
     heroImage: "/solutions/ups-hero.jpg",
     heroImageAlt: "Enterprise data center corridor with True Online UPS power protection systems",
     categorySlug: "ups",
+    subSolutions: [
+      { label: "Online UPS", slug: "online-ups-systems" },
+      { label: "Line-Interactive", slug: "line-interactive-ups" },
+    ],
     productRangeTitle: "Explore Our UPS Product Range",
     productRangeSubtitle:
       "Compare True Online Double-Conversion and Line-Interactive UPS models with official Sri Lankan warranty, live LKR pricing, and downloadable technical datasheets.",
@@ -132,7 +145,7 @@ export const ENERGY_SOLUTIONS: EnergySolution[] = [
         ],
         idealFor: "Hospital labs, servers, BPOs, telecom racks, banking IT, CNC & precision electronics",
         specLabel: "Typical Ratings",
-        specValue: "1 kVA – 200+ kVA (1Φ & 3Φ)",
+        specValue: "1KVA - 25MW (Single Phase & Three Phase)",
       },
       {
         id: "line-interactive",
@@ -157,7 +170,7 @@ export const ENERGY_SOLUTIONS: EnergySolution[] = [
         badge: "Enterprise High Availability",
         headline: "Redundant Multi-Unit Power Bus Architecture",
         description:
-          "For 24/7 facilities where zero single points of failure are mandatory, Alfa Energy Tech engineers parallel redundant UPS arrays coupled with external maintenance bypass panels and high-speed Static Transfer Switches (STS).",
+          "For facilities where downtime is not an option, Alfa Energy Tech engineers parallel redundant UPS systems with external maintenance bypass panels and high-speed Static Transfer Switches (STS). The design helps keep critical loads powered during a UPS fault or planned maintenance.",
         highlights: [
           "N+1 active load-sharing redundancy keeps critical racks alive",
           "Hot-maintainable bypass allows servicing with zero downtime",
@@ -431,7 +444,7 @@ export const ENERGY_SOLUTIONS: EnergySolution[] = [
     headlineAccent: "For Critical Equipment",
     heroDescription:
       "Extend hardware lifespan and stop unexpected downtime before it happens. Alfa Energy Tech delivers multi-brand diagnostics, board-level repairs, battery testing, gas charging, preventive servicing, and tailored Annual Maintenance Contracts (AMC) covering UPS systems, Air Conditioners, Solar Inverters, and Office Printers.",
-    accent: "cyan",
+    accent: "amber",
     icon: "Wrench",
     heroImage: "/solutions/maintenance-hero.jpg",
     heroImageAlt: "Electrical engineer inspecting and testing industrial UPS power systems",
@@ -622,7 +635,7 @@ export const ENERGY_SOLUTIONS: EnergySolution[] = [
     headlineAccent: "Single & Three Phase",
     heroDescription:
       "Eliminate neutral-to-earth voltage noise, ground loops, spikes, and harmonic distortion before they reach sensitive equipment. Alfa Energy Tech engineers and supplies dry-type, air-cooled galvanic isolation transformers tailored for hospitals, diagnostic labs, data centers, and industrial automation.",
-    accent: "cyan",
+    accent: "emerald",
     icon: "Cpu",
     heroImage: "/solutions/transformer-hero.jpg",
     heroImageAlt: "Three-phase dry-type galvanic isolation transformer in clean industrial room",
@@ -1137,6 +1150,382 @@ export const ENERGY_SOLUTIONS: EnergySolution[] = [
   },
 ];
 
+export const UPS_SUB_SOLUTIONS: EnergySolution[] = [
+  {
+    slug: "online-ups-systems",
+    title: "Online UPS Systems – True Online Double Conversion",
+    shortTitle: "Online UPS Systems",
+    cardSummary:
+      "True Online Double-Conversion UPS architectures (1 kVA – 100+ kVA & Modular up to 25 MW) delivering 0 ms transfer time and pure sine wave power.",
+    cardTag: "True Online • 0 ms",
+    eyebrow: "True Online Double-Conversion UPS",
+    headline: "Online UPS Systems",
+    headlineAccent: "Reliable Protection for Critical Applications",
+    heroDescription:
+      "In today’s always-connected world, uninterrupted power is essential for business continuity. Built with true online double-conversion technology, Alfa Energy Online UPS systems deliver continuous, clean pure sine-wave electricity with zero transfer time — safeguarding IT infrastructure, data centers, server rooms, telecom networks, healthcare diagnostics, and industrial automation.",
+    heroBullets: [
+      "Single-Phase Alfa Energy Neo Plus (1 kVA – 10 kVA) Tower & Rackmount RT models.",
+      "Three-Phase Enterprise & Modular Online UPS (10 kVA – 100 kVA+ up to 25 MW, 3In/1Out & 3In/3Out).",
+      "Active Power Factor Correction (up to 0.99) with up to 95.5% Online / 98.5% ECO efficiency.",
+    ],
+    accent: "amber",
+    icon: "Zap",
+    heroImage: "/solutions/online-ups-hero.jpg?v=2",
+    heroImageAlt: "Alfa Energy Neo Plus, ABB & Rackmount True Online Double-Conversion UPS Family in Enterprise Data Center",
+    categorySlug: "ups",
+    topologyFilter: "True Online UPS",
+    parentSolution: {
+      title: "Uninterrupted Power Supply (UPS)",
+      slug: "uninterrupted-power-supply",
+    },
+    subSolutions: [
+      { label: "Also Explore: Line-Interactive UPS (650VA – 3KVA)", slug: "line-interactive-ups" },
+    ],
+    productRangeTitle: "Explore Our Online UPS Product Range",
+    productRangeSubtitle:
+      "Compare genuine Alfa Energy Neo Plus and Kstar True Online Double-Conversion UPS models in Sri Lanka with live LKR pricing, official warranty, and downloadable PDF datasheets.",
+    ctaLabel: "Request Online UPS Sizing & Quote",
+    legacyPath: "/online-ups-systems-true-online-ups-system/",
+    seoTitle: "Reliable Online UPS Systems in Sri Lanka – True Online Double Conversion",
+    seoDescription:
+      "Ensure zero downtime with the best True Online Double Conversion UPS Systems (1kVA–100kVA+) from Alfa Energy Tech in Sri Lanka. 0 ms transfer time, Pure Sine Wave, APFC 0.99 & official warranty.",
+    keywords: [
+      "Online UPS Sri Lanka",
+      "True Online Double Conversion UPS Sri Lanka",
+      "Alfa Energy Neo Plus Online UPS",
+      "1kVA 2kVA 3kVA 6kVA 10kVA Online UPS Price Sri Lanka",
+      "Three Phase Online UPS Sri Lanka",
+      "Server Room Online UPS Colombo",
+      "Rackmount Online UPS Sri Lanka",
+      "Static Transfer Switch STS Sri Lanka",
+    ],
+    stats: [
+      { label: "Transfer Time", value: "0 ms", detail: "Zero-interruption double conversion" },
+      { label: "Capacity Scale", value: "1kVA – 25MW", detail: "1Φ Neo Plus to 3Φ Modular" },
+      { label: "Input APFC", value: "Up to 0.99", detail: "Up to 95.5%–98.5% efficiency" },
+      { label: "Output Wave", value: "Pure Sine", detail: "Clean <2% THD regulated AC" },
+    ],
+    systemTypesTitle: "True Online UPS Series & Architectures",
+    systemTypes: [
+      {
+        id: "neo-plus-1p",
+        label: "Single Phase (1KVA – 10KVA)",
+        badge: "Alfa Energy Neo Plus • Tower & RT",
+        headline: "Alfa Energy NEO Plus – 1KVA to 10KVA Single-Phase Online UPS",
+        description:
+          "The Alfa Energy Neo Plus Series delivers advanced Pure Sine Wave High-Frequency True Online UPS protection from 1 kVA to 10 kVA. Engineered with Active Power Factor Correction (APFC up to 0.99) and soft-switch inverter stages, it handles wide 110–300V Sri Lankan grid swings effortlessly without touching battery reserves.",
+        highlights: [
+          "True AC→DC→AC double conversion with 0 ms transfer time",
+          "Unity / High Output Power Factor (1 kVA = 1 kW on Neo Plus series)",
+          "Available in compact Tower and 19-inch Rackmount (Neo Plus RT) chassis",
+          "Compatible with internal packs or extended external VRLA battery banks",
+        ],
+        idealFor: "Server rooms, clinical analyzers, banking branches, telecom edge & workstations",
+        specLabel: "Standard Ratings",
+        specValue: "1 kVA · 2 kVA · 3 kVA · 6 kVA · 10 kVA",
+      },
+      {
+        id: "three-phase-online",
+        label: "Three Phase (10KVA – 25MW)",
+        badge: "3In/1Out & 3In/3Out • Enterprise",
+        headline: "High-Capacity Three-Phase & Modular Online UPS Systems",
+        description:
+          "Scalable industrial and data-center three-phase Online UPS architectures (Alfa Energy 3P, Kstar, and modular enterprise systems) engineered for heavy balanced/unbalanced loads, generator compatibility, and mission-critical facility backbones.",
+        highlights: [
+          "Available in 3-Phase In / 1-Phase Out and 3-Phase In / 3-Phase Out topologies",
+          "Hot-swappable modular power building blocks for pay-as-you-grow redundancy",
+          "Smart DSP digital control with SNMP, Modbus, and dry-contact telemetry",
+          "Pairs seamlessly with dry-type galvanic isolation transformers",
+        ],
+        idealFor: "Tier-3 data centers, hospitals, industrial automation, CNC & commercial towers",
+        specLabel: "Enterprise Range",
+        specValue: "10 kVA – 100 kVA+ up to 25 MW",
+      },
+      {
+        id: "sts-parallel",
+        label: "Parallel N+1 & STS",
+        badge: "16A – 32A+ Redundancy",
+        headline: "Zero Single-Point-of-Failure Power Bus & Static Transfer",
+        description:
+          "For facilities where downtime is not an option, Alfa Energy Tech engineers parallel redundant Online UPS systems paired with external maintenance bypass panels and Alfa Energy 16A–32A high-speed Static Transfer Switches (STS).",
+        highlights: [
+          "Active N+1 load sharing across parallel Online UPS cabinets",
+          "Sub-millisecond automatic dual-source failover for single-corded IT loads",
+          "Wrap-around maintenance bypass allows zero-downtime technician servicing",
+          "Custom-engineered DC battery racks for seamless generator bridging",
+        ],
+        idealFor: "24/7 BPO operations, core network hubs, ICU suites & financial institutions",
+        specLabel: "Availability",
+        specValue: "99.99% Uptime Redundancy",
+      },
+    ],
+    benefitsTitle: "Key Features of Alfa Energy Online UPS Systems",
+    benefits: [
+      {
+        icon: "Zap",
+        title: "Zero Transfer Time (0 ms)",
+        description: "Continuous double-conversion ensures sensitive servers and medical diagnostics never experience even a millisecond dip.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Complete Grid Isolation",
+        description: "Regenerates a fresh, clean pure sine wave while blocking surges, lightning spikes, brownouts, and frequency drift.",
+      },
+      {
+        icon: "Gauge",
+        title: "APFC 0.99 & High Efficiency",
+        description: "Soft-switch IGBT design achieves up to 95.5% online efficiency (up to 98.5% ECO mode), lowering heat and electricity bills.",
+      },
+      {
+        icon: "BatteryCharging",
+        title: "Extended Battery Autonomy",
+        description: "Configurable high-rate chargers support external deep-cycle VRLA cabinets from 15 minutes to 8+ hours of runtime.",
+      },
+      {
+        icon: "Cpu",
+        title: "Smart LCD & Remote SNMP",
+        description: "Real-time load %, battery health, fault logs, and optional network SNMP cards for unattended server shutdown.",
+      },
+      {
+        icon: "Award",
+        title: "Official Warranty & AMC Support",
+        description: "Backed by Alfa Energy Tech Dehiwala showroom, genuine spare boards, load-bank testing, and islandwide engineering SLA.",
+      },
+    ],
+    specTableTitle: "Alfa Energy Online UPS Technical Overview",
+    specTableHeaders: ["Parameter", "Single-Phase (Neo Plus)", "Three-Phase / Modular"],
+    specRows: [
+      { parameter: "Capacity Range", primary: "1 kVA – 10 kVA (Tower / RT)", secondary: "10 kVA – 100 kVA+ (Up to 25 MW)" },
+      { parameter: "Topology", primary: "True Online Double-Conversion", secondary: "True Online Double-Conversion" },
+      { parameter: "Transfer Time", primary: "0 ms (Utility ↔ Battery)", secondary: "0 ms (Utility ↔ Battery)" },
+      { parameter: "Input Voltage Window", primary: "110 – 300 VAC Wide Window", secondary: "304 – 478 VAC (3Φ + N + PE)" },
+      { parameter: "Input / Output PF", primary: "APFC ≥ 0.99 / Output PF up to 1.0", secondary: "APFC ≥ 0.99 / Output PF 0.9 – 1.0" },
+      { parameter: "Output Waveform", primary: "Pure Sine Wave (<2% Linear THD)", secondary: "Pure Sine Wave (<2% Linear THD)" },
+    ],
+    applications: [
+      "Enterprise Data Centers & Server Rooms",
+      "Hospital ICUs & Lab Analyzers",
+      "24/7 BPO & Telecom Core Racks",
+      "Banking & Financial Infrastructure",
+      "Industrial PLC, CNC & Printing Presses",
+      "National Power & Utility Branches",
+      "Broadcast, Studio & Security Command",
+      "Generator-Backed Commercial Facilities",
+    ],
+    relatedProjectSlugs: [
+      "lanka-hospitals-10kva-online-ups-isolation-transformer",
+      "park-land-building-bpo-parallel-10kva-ups-sts",
+      "leco-werahera-branch-10kva-ups-system",
+    ],
+    faqs: [
+      {
+        question: "Why choose a True Online Double-Conversion UPS instead of a standard UPS?",
+        answer:
+          "Unlike standby or line-interactive units that pass grid power through until an outage occurs, a True Online UPS continuously converts incoming AC to DC and regenerates clean, regulated Pure Sine Wave AC with 0 ms transfer time — eliminating sags, surges, harmonic noise, and generator frequency instability.",
+      },
+      {
+        question: "Can Alfa Energy Neo Plus Online UPS units run securely with a standby generator?",
+        answer:
+          "Yes. Their wide input voltage and frequency window plus Active Power Factor Correction (0.99) absorb generator voltage/frequency fluctuations cleanly without nuisance battery switching.",
+      },
+      {
+        question: "Do you supply external battery banks and installation for 6 kVA, 10 kVA, and 3-Phase Online UPS?",
+        answer:
+          "Yes. Our Colombo engineering team sizes custom VRLA battery cabinets for your exact backup-hour target and delivers full on-site cabling, bypass switchgear, testing, and preventive AMC.",
+      },
+    ],
+    whatsappPrompt:
+      "Hi Alfa Energy Tech team, I would like sizing advice and LKR pricing for a True Online Double-Conversion UPS system.",
+  },
+
+  {
+    slug: "line-interactive-ups",
+    title: "Line-Interactive UPS Systems – Smart AVR Backup",
+    shortTitle: "Line-Interactive UPS",
+    cardSummary:
+      "Cost-effective 650VA – 3000VA Line-Interactive UPS systems with built-in Automatic Voltage Regulation (AVR) for offices, PCs, CCTV, POS, and home networks.",
+    cardTag: "Smart AVR • 650VA – 3KVA",
+    eyebrow: "Smart AVR Voltage Stabilization",
+    headline: "Line-Interactive UPS",
+    headlineAccent: "Smart Protection for Everyday Operations",
+    heroDescription:
+      "Alfa Energy Line-Interactive UPS systems provide dependable, energy-efficient power backup where voltage fluctuations and short outages are common. Equipped with Automatic Voltage Regulation (AVR), they correct high and low utility voltages without draining battery power — protecting offices, workstations, networking equipment, CCTV security systems, retail POS counters, and home offices across Sri Lanka.",
+    heroBullets: [
+      "Alfa Energy SLine Series (650VA, 1.2KVA, 2KVA & 3KVA) plus Kstar Micro series.",
+      "Built-in Boost & Buck AVR stabilizes brownouts and surges without switching to battery.",
+      "Fast 4–8 ms transfer time, quiet compact footprint, and intelligent battery charging.",
+    ],
+    accent: "emerald",
+    icon: "Zap",
+    heroImage: "/solutions/line-interactive-hero.jpg",
+    heroImageAlt: "Alfa Energy SLine 650VA to 3KVA Line-Interactive UPS Family in Sri Lanka",
+    categorySlug: "ups",
+    topologyFilter: "Line-Interactive UPS",
+    parentSolution: {
+      title: "Uninterrupted Power Supply (UPS)",
+      slug: "uninterrupted-power-supply",
+    },
+    subSolutions: [
+      { label: "Need 0 ms Server/Medical Power? Explore Online UPS", slug: "online-ups-systems" },
+    ],
+    productRangeTitle: "Explore Our Line-Interactive UPS Product Range",
+    productRangeSubtitle:
+      "Shop genuine Alfa Energy SLine and Kstar Line-Interactive UPS models (650VA – 3KVA) in Sri Lanka with live LKR pricing, official warranty, and instant delivery.",
+    ctaLabel: "Request Line-Interactive UPS Quote",
+    legacyPath: "/line-interactive-ups/",
+    seoTitle: "Reliable Line Interactive UPS System (650VA – 3KVA AVR)",
+    seoDescription:
+      "Protect your home & office electronics from power cuts and voltage fluctuations. Shop top quality Alfa Energy SLine Line-Interactive UPS Systems (650VA–3KVA) with AVR in Sri Lanka.",
+    keywords: [
+      "Line Interactive UPS Sri Lanka",
+      "650VA UPS Price Sri Lanka",
+      "1.2KVA UPS Sri Lanka",
+      "2KVA 3KVA Line Interactive UPS",
+      "Alfa Energy SLine UPS",
+      "Computer UPS Colombo",
+      "CCTV and Router Backup UPS Sri Lanka",
+      "AVR UPS System Sri Lanka",
+    ],
+    stats: [
+      { label: "Capacity Range", value: "650VA – 3KVA", detail: "Alfa Energy SLine & Kstar series" },
+      { label: "Voltage Control", value: "Boost & Buck AVR", detail: "Stabilizes without battery drain" },
+      { label: "Transfer Time", value: "4 – 8 ms", detail: "Rapid seamless PC & router hold-up" },
+      { label: "Operation", value: "Compact & Quiet", detail: "Ideal for desks, POS & SOHO" },
+    ],
+    systemTypesTitle: "Alfa Energy SLine & Line-Interactive Configurations",
+    systemTypes: [
+      {
+        id: "sline-compact",
+        label: "650VA – 1.2KVA (Desktop & SOHO)",
+        badge: "SLine 650VA / 1200VA",
+        headline: "Everyday Desktop, Wi-Fi Router & Home-Office Backup",
+        description:
+          "Compact, silent, and plug-and-play protection engineered for single desktop workstations, laptops, fiber routers, ONTs, biometric terminals, and retail billing counters.",
+        highlights: [
+          "Alfa SLine 650VA/390W & 1.2KVA/720W plus Kstar Micro 1200VA options",
+          "Automatic Voltage Regulation (AVR) guards against daily CEB/LECO brownouts",
+          "Cold-start capability and automatic self-restart when grid power returns",
+          "Off-mode smart charging keeps internal sealed VRLA battery topped up",
+        ],
+        idealFor: "Desktop PCs, Work-From-Home setups, Wi-Fi routers, POS terminals & alarms",
+        specLabel: "Popular Models",
+        specValue: "650 VA (390W) · 1.2 kVA (720W)",
+      },
+      {
+        id: "sline-pro",
+        label: "2KVA – 3KVA (Office & CCTV)",
+        badge: "SLine 2000VA / 3000VA",
+        headline: "Higher-Wattage Protection for Multi-PC Pods, NVR & Small Racks",
+        description:
+          "Higher-capacity Alfa Energy SLine 2KVA (1.2KW) and 3KVA (1.8KW) Line-Interactive towers built to hold up multi-workstation clusters, 16/32-channel CCTV NVR security setups, network switches, and small office servers.",
+        highlights: [
+          "Dual internal high-rate 12V VRLA battery architecture for longer hold-up",
+          "Clear status indicators for AC Normal, Battery Backup & Overload",
+          "Built-in surge, spike, short-circuit, and deep-discharge protection",
+          "Universal outlet compatibility for quick office deployment",
+        ],
+        idealFor: "Multi-PC office clusters, CCTV & access control rooms, clinics & retail branches",
+        specLabel: "Popular Models",
+        specValue: "2 kVA (1.2 kW) · 3 kVA (1.8 kW)",
+      },
+      {
+        id: "avr-advantage",
+        label: "How Smart AVR Saves Batteries",
+        badge: "Voltage Stabilization",
+        headline: "Corrects High & Low Grid Voltage Without Draining Battery Cycles",
+        description:
+          "Standard standby UPS units switch to battery every time voltage dips, wearing out batteries rapidly. Alfa Energy Line-Interactive UPS units use an autotransformer Boost & Buck AVR stage to step low voltage up and high voltage down while keeping your battery at 100% reserve for real blackouts.",
+        highlights: [
+          "Significantly extends internal VRLA battery service life in Sri Lanka",
+          "High energy efficiency with minimal heat and low standby power draw",
+          "Microprocessor-controlled voltage sensing for reliable failover",
+          "Easy plug-and-play maintenance with local replacement batteries in stock",
+        ],
+        idealFor: "Areas with frequent evening voltage drops or industrial line fluctuations",
+        specLabel: "Key Benefit",
+        specValue: "Longer Battery Life & Lower Cost",
+      },
+    ],
+    benefitsTitle: "Key Features of Alfa Energy Line-Interactive UPS",
+    benefits: [
+      {
+        icon: "Gauge",
+        title: "Automatic Voltage Regulation (AVR)",
+        description: "Stabilizes brownouts and over-voltages continuously without unnecessary battery discharge.",
+      },
+      {
+        icon: "Zap",
+        title: "Fast 4–8 ms Transfer Time",
+        description: "Switches to battery power instantaneously during blackouts so PCs, routers, and POS systems stay running.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Surge & Spike Defense",
+        description: "Protects delicate motherboards, power supplies, and CCTV cameras against sudden grid transients.",
+      },
+      {
+        icon: "BatteryCharging",
+        title: "Smart Battery Charging",
+        description: "Charges even while the unit is switched off and guards against overcharge or deep discharge.",
+      },
+      {
+        icon: "Clock",
+        title: "Compact & Quiet Operation",
+        description: "Space-saving tower footprint engineered for quiet placement beside desks, reception counters, and studios.",
+      },
+      {
+        icon: "Award",
+        title: "Genuine Alfa Warranty & Spares",
+        description: "Backed by Alfa Energy Tech Colombo showroom warranty, fresh replacement batteries, and local technical care.",
+      },
+    ],
+    specTableTitle: "Alfa Energy SLine Line-Interactive Series Specifications",
+    specTableHeaders: ["Specification", "SLine 650VA / 1.2KVA", "SLine 2KVA / 3KVA"],
+    specRows: [
+      { parameter: "Rated Capacity", primary: "650VA (390W) / 1200VA (720W)", secondary: "2000VA (1200W) / 3000VA (1800W)" },
+      { parameter: "UPS Topology", primary: "Line-Interactive with Boost & Buck AVR", secondary: "Line-Interactive with Boost & Buck AVR" },
+      { parameter: "Transfer Time", primary: "4 – 8 ms Typical", secondary: "4 – 8 ms Typical" },
+      { parameter: "Output Waveform (Battery)", primary: "Simulated Sine Wave", secondary: "Simulated Sine Wave" },
+      { parameter: "Protection Suite", primary: "Overload, Short-Circuit, Surge & Discharge", secondary: "Overload, Short-Circuit, Surge & Discharge" },
+    ],
+    applications: [
+      "Office Desktops & Workstations",
+      "Home Offices & Wi-Fi / Fiber Routers",
+      "CCTV DVR / NVR Security Systems",
+      "Supermarket & Retail POS Counters",
+      "Small Business Networking Switches",
+      "Pharmacy & Clinic Reception Desks",
+      "Biometric Access & Attendance Panels",
+      "Gaming PCs & Creator Desks",
+    ],
+    relatedProjectSlugs: [
+      "leco-maharagama-branch-10kva-ups-system",
+      "excell-grafi-neo-plus-10kva-ups-installation",
+    ],
+    faqs: [
+      {
+        question: "What equipment is a Line-Interactive UPS best suited for?",
+        answer:
+          "Line-Interactive UPS systems (650VA – 3KVA) are ideal for desktop computers, monitors, Wi-Fi routers, CCTV NVR systems, network switches, and retail POS terminals — offering smart AVR voltage stabilization at an affordable cost.",
+      },
+      {
+        question: "When should I choose a Line-Interactive UPS vs. a True Online UPS?",
+        answer:
+          "Choose Line-Interactive for everyday PCs, routers, CCTV, and POS terminals. If you are protecting mission-critical servers, medical laboratory analyzers, 3-phase industrial machines, or sensitive equipment on an unstable generator, choose our 0 ms True Online Double-Conversion UPS series.",
+      },
+      {
+        question: "How long will a Line-Interactive UPS power my PC or Wi-Fi router during a blackout?",
+        answer:
+          "A typical desktop PC + monitor receives 15 to 35 minutes of backup (ample time to work through short cuts or save files safely), while a lightweight Wi-Fi router + fiber ONT can run for several hours depending on the VA rating.",
+      },
+    ],
+    whatsappPrompt:
+      "Hi Alfa Energy Tech team, I would like pricing and advice on an Alfa Energy Line-Interactive UPS (650VA – 3KVA).",
+  },
+];
+
+export const ALL_SOLUTIONS: EnergySolution[] = [...ENERGY_SOLUTIONS, ...UPS_SUB_SOLUTIONS];
+
 export function getSolutionBySlug(slug: string): EnergySolution | undefined {
-  return ENERGY_SOLUTIONS.find((s) => s.slug === slug);
+  return ALL_SOLUTIONS.find((s) => s.slug === slug);
 }

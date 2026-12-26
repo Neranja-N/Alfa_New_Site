@@ -57,14 +57,14 @@ export function ClientShell({ children }: { children: React.ReactNode }) {
               toast.type === "error"
                 ? "bg-rose-950/90 border-rose-500/40 text-rose-100"
                 : toast.type === "info"
-                  ? "bg-cyan-950/90 border-cyan-500/40 text-cyan-100"
+                  ? "bg-amber-950/90 border-amber-500/40 text-amber-100"
                   : "bg-emerald-950/90 border-emerald-500/40 text-emerald-100"
             }`}
           >
             {toast.type === "error" ? (
               <AlertCircle className="h-4 w-4 text-rose-400" />
             ) : toast.type === "info" ? (
-              <Info className="h-4 w-4 text-cyan-400" />
+              <Info className="h-4 w-4 text-amber-400" />
             ) : (
               <CheckCircle2 className="h-4 w-4 text-emerald-400" />
             )}

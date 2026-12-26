@@ -218,7 +218,7 @@ export function ProductDetailClient({
               <button
                 type="button"
                 onClick={() => setSpecModalOpen(true)}
-                className="btn-glass rounded-xl px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 text-cyan-300"
+                className="btn-glass rounded-xl px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 text-emerald-300"
               >
                 <Eye className="h-3.5 w-3.5" /> View Inline
               </button>
@@ -280,7 +280,7 @@ export function ProductDetailClient({
             <div className="mt-2.5 text-xs text-slate-400 flex flex-wrap items-center gap-3">
               <span>
                 or 3 interest-free installments of{" "}
-                <strong className="text-cyan-300 font-mono">
+                <strong className="text-amber-300 font-mono">
                   {formatLKR(product.effective_price / 3)}
                 </strong>{" "}
                 with Koko (Demo)
@@ -343,11 +343,11 @@ export function ProductDetailClient({
                 onClick={() => toggleCompare(product)}
                 className={`rounded-2xl py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 border transition ${
                   isCompared
-                    ? "border-cyan-400 bg-cyan-400/20 text-cyan-200"
+                    ? "border-amber-400 bg-amber-400/20 text-amber-200"
                     : "btn-glass text-slate-200"
                 }`}
               >
-                {isCompared ? <Check className="h-4 w-4" /> : <GitCompareArrows className="h-4 w-4 text-cyan-400" />}
+                {isCompared ? <Check className="h-4 w-4" /> : <GitCompareArrows className="h-4 w-4 text-amber-400" />}
                 {isCompared ? "In Compare Matrix" : "Add to Compare"}
               </button>
             </div>
@@ -364,7 +364,7 @@ export function ProductDetailClient({
               <span>Islandwide Delivery / Pickup</span>
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
-              <Landmark className="h-5 w-5 text-cyan-400 shrink-0" />
+              <Landmark className="h-5 w-5 text-emerald-400 shrink-0" />
               <span>Bank Transfer &amp; Pay in Person</span>
             </div>
           </div>
@@ -538,7 +538,7 @@ export function ProductDetailClient({
                   href={specViewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glass rounded-xl px-3 py-2 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5"
+                  className="btn-glass rounded-xl px-3 py-2 text-xs font-semibold text-emerald-300 inline-flex items-center gap-1.5"
                 >
                   <ExternalLink className="h-3.5 w-3.5" /> Open in Tab
                 </a>
@@ -578,7 +578,7 @@ export function ProductDetailClient({
                       href={specViewUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-glass rounded-xl px-4 py-2.5 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5"
+                      className="btn-glass rounded-xl px-4 py-2.5 text-xs font-semibold text-emerald-300 inline-flex items-center gap-1.5"
                     >
                       <ExternalLink className="h-4 w-4" /> Open PDF in New Tab
                     </a>

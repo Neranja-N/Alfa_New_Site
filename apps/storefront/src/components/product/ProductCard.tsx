@@ -52,7 +52,7 @@ export function ProductCard({
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
               {product.category && (
-                <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
                   {product.category.name}
                 </span>
               )}
@@ -111,8 +111,8 @@ export function ProductCard({
                 onClick={() => toggleCompare(product)}
                 className={`rounded-xl px-3 py-2 text-xs font-medium inline-flex items-center gap-1.5 border transition ${
                   isCompared
-                    ? "border-cyan-400/60 bg-cyan-400/20 text-cyan-200"
-                    : "border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/40"
+                    ? "border-amber-400/60 bg-amber-400/20 text-amber-200"
+                    : "border-white/10 bg-white/5 text-slate-300 hover:border-amber-400/40"
                 }`}
               >
                 {isCompared ? <Check className="h-3.5 w-3.5" /> : <GitCompareArrows className="h-3.5 w-3.5" />}
@@ -169,8 +169,8 @@ export function ProductCard({
             title={isCompared ? "Remove from Compare" : "Compare Product"}
             className={`flex h-8 w-8 items-center justify-center rounded-xl border backdrop-blur-md transition ${
               isCompared
-                ? "border-cyan-400 bg-cyan-500 text-slate-950"
-                : "border-slate-900/15 bg-slate-950/75 text-white hover:bg-cyan-400 hover:text-slate-950"
+                ? "border-amber-400 bg-amber-400 text-slate-950"
+                : "border-slate-900/15 bg-slate-950/75 text-white hover:bg-amber-400 hover:text-slate-950"
             }`}
           >
             {isCompared ? <Check className="h-4 w-4" /> : <GitCompareArrows className="h-4 w-4" />}
@@ -190,7 +190,7 @@ export function ProductCard({
       {/* Info Body */}
       <div className="mt-4 flex-1 flex flex-col">
         <div className="flex items-center justify-between gap-2 text-[11px]">
-          <span className="font-mono uppercase tracking-wider text-cyan-400 truncate">
+          <span className="font-mono uppercase tracking-wider text-emerald-400 truncate">
             {product.category?.name || "Power System"}
           </span>
           <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${stockColor}`}>

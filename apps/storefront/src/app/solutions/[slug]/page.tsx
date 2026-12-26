@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { apiFetch, SITE_URL } from "@/lib/api";
-import { ENERGY_SOLUTIONS, getSolutionBySlug } from "@/data/solutions";
+import { ALL_SOLUTIONS, getSolutionBySlug } from "@/data/solutions";
 import { SolutionDetailClient } from "@/components/solutions/SolutionDetailClient";
 import type { Product, Project } from "@/types";
 
 export const revalidate = 60;
 
 export function generateStaticParams() {
-  return ENERGY_SOLUTIONS.map((s) => ({ slug: s.slug }));
+  return ALL_SOLUTIONS.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
@@ -62,7 +62,7 @@ export default async function SolutionDetailPage({
     const [prodRes, projRes] = await Promise.all([
       solution.categorySlug
         ? apiFetch<{ data: Product[] }>(
-            `/products?category=${encodeURIComponent(solution.categorySlug)}&per_page=16`,
+            `/products?category=${encodeURIComponent(solution.categorySlug)}&per_page=40`,
             { revalidate: 60 }
           ).catch(() => ({ data: [] }))
         : Promise.resolve({ data: [] }),
@@ -71,7 +71,19 @@ export default async function SolutionDetailPage({
       ),
     ]);
 
-    products = prodRes.data ?? [];
+    const rawProducts = prodRes.data ?? [];
+    if (solution.topologyFilter) {
+      products = rawProducts.filter((p) => {
+        const topo = p.filter_attributes?.topology;
+        if (topo) return topo === solution.topologyFilter;
+        const hay = `${p.name} ${(p.tags || []).join(" ")}`.toLowerCase();
+        return solution.topologyFilter === "Line-Interactive UPS"
+          ? /line[- ]?interactive|sline/.test(hay)
+          : /online/.test(hay) && !/line[- ]?interactive/.test(hay);
+      });
+    } else {
+      products = rawProducts;
+    }
     const allProjects: Project[] = projRes.projects ?? projRes.data ?? [];
     if (solution.relatedProjectSlugs.length > 0) {
       relatedProjects = solution.relatedProjectSlugs
@@ -101,15 +113,31 @@ export default async function SolutionDetailPage({
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: solution.title,
-          item: `${SITE_URL}/solutions/${solution.slug}`,
-        },
-      ],
+      itemListElement: solution.parentSolution
+        ? [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: solution.parentSolution.title,
+              item: `${SITE_URL}/solutions/${solution.parentSolution.slug}`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: solution.title,
+              item: `${SITE_URL}/solutions/${solution.slug}`,
+            },
+          ]
+        : [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: solution.title,
+              item: `${SITE_URL}/solutions/${solution.slug}`,
+            },
+          ],
     },
     {
       "@context": "https://schema.org",

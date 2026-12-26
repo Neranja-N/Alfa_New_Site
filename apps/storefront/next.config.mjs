@@ -13,6 +13,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/uninterrupted-power-supply", destination: "/solutions/uninterrupted-power-supply", permanent: true },
+      { source: "/online-ups-systems-true-online-ups-system", destination: "/solutions/online-ups-systems", permanent: true },
+      { source: "/line-interactive-ups", destination: "/solutions/line-interactive-ups", permanent: true },
       { source: "/battery", destination: "/solutions/battery-backup-solutions", permanent: true },
       { source: "/repair-maintenance", destination: "/solutions/repair-and-maintenance", permanent: true },
       { source: "/isolation-transformer", destination: "/solutions/isolation-transformers", permanent: true },

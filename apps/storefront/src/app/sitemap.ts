@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { apiFetch, SITE_URL } from "@/lib/api";
-import { ENERGY_SOLUTIONS } from "@/data/solutions";
+import { ALL_SOLUTIONS } from "@/data/solutions";
 
 export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const solutionRoutes: MetadataRoute.Sitemap = ENERGY_SOLUTIONS.map((s) => ({
+  const solutionRoutes: MetadataRoute.Sitemap = ALL_SOLUTIONS.map((s) => ({
     url: `${SITE_URL}/solutions/${s.slug}`,
     changeFrequency: "weekly",
     priority: 0.9,

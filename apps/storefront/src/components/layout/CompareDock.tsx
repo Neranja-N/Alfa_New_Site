@@ -18,11 +18,11 @@ export function CompareDock() {
           initial={{ y: 90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 90, opacity: 0 }}
-          className="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl glass-strong rounded-2xl px-4 py-3 border border-cyan-400/30 shadow-2xl"
+          className="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl glass-strong rounded-2xl px-4 py-3 border border-amber-400/30 shadow-2xl"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="flex items-center gap-1.5 text-xs font-bold text-cyan-300">
+              <span className="flex items-center gap-1.5 text-xs font-bold text-amber-300">
                 <GitCompareArrows className="h-4 w-4" />
                 Compare ({compareList.length}/4)
               </span>

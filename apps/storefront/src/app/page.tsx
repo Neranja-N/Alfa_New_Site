@@ -121,7 +121,7 @@ export default async function HomePage() {
                   href="/compare"
                   className="btn-glass rounded-2xl px-6 py-3.5 sm:py-4 text-sm font-semibold inline-flex items-center justify-center gap-2 w-full sm:w-auto"
                 >
-                  <GitCompareArrows className="h-4 w-4 text-cyan-400 shrink-0" />
+                  <GitCompareArrows className="h-4 w-4 text-emerald-400 shrink-0" />
                   Compare Products
                 </Link>
               </div>

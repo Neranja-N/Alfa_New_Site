@@ -6,7 +6,6 @@
   --bg-surface: #0f1a34;
   --brand-amber: #f2a21d;
   --brand-emerald: #32a064;
-  --brand-cyan: #38bdf8;
   --brand-navy: #1f305a;
   --glass-bg: rgba(15, 25, 50, 0.62);
   --glass-bg-strong: rgba(10, 18, 38, 0.86);
@@ -37,9 +36,9 @@ body {
 /* Luminous futuristic architectural grid backdrop */
 .alfa-grid-bg {
   background-image:
-    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(56, 189, 248, 0.18), transparent 65%),
-    radial-gradient(ellipse 55% 40% at 88% 8%, rgba(242, 162, 29, 0.14), transparent 60%),
-    radial-gradient(ellipse 50% 38% at 12% 72%, rgba(50, 160, 100, 0.11), transparent 60%),
+    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(242, 162, 29, 0.13), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 8%, rgba(50, 160, 100, 0.11), transparent 60%),
+    radial-gradient(ellipse 50% 38% at 12% 72%, rgba(50, 160, 100, 0.09), transparent 60%),
     linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 60px 60px, 60px 60px;
@@ -149,7 +148,7 @@ body {
 .alfa-prose li { margin-bottom: 0.45rem; }
 .alfa-prose strong { color: #ffffff; font-weight: 600; }
 .alfa-prose img { border-radius: 1rem; margin: 1.25rem 0; border: 1px solid rgba(255,255,255,0.12); }
-.alfa-prose a { color: #38bdf8; text-decoration: underline; }
+.alfa-prose a { color: #fbbf24; text-decoration: underline; }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }

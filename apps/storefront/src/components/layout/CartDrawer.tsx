@@ -191,7 +191,7 @@ export function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => saveForLater(item.product_id)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:bg-white/10 hover:text-cyan-400 transition"
+                            className="p-1.5 rounded-lg text-slate-400 hover:bg-white/10 hover:text-amber-400 transition"
                             title="Save for later"
                           >
                             <Bookmark className="h-3.5 w-3.5" />
