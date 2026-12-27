@@ -124,7 +124,7 @@ export const ENERGY_SOLUTIONS: EnergySolution[] = [
     ],
     stats: [
       { label: "Transfer Time", value: "0 ms", detail: "True Online continuous protection" },
-      { label: "Power Range", value: "650VA – 200kVA+", detail: "Desktop to parallel enterprise" },
+      { label: "Power Range", value: "650VA – 25MW", detail: "Desktop to parallel enterprise" },
       { label: "Power Factor", value: "Up to 1.0", detail: "Unity kVA = kW active output" },
       { label: "Output Wave", value: "Pure Sine", detail: "Safe for servers & diagnostics" },
     ],

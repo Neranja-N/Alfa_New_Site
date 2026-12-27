@@ -45,10 +45,10 @@
     margin-bottom: 18px;
   }
   .logo-img {
-    height: 46px;
+    height: 60px;
     width: auto;
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .tagline {
     font-size: 9px;
@@ -359,8 +359,8 @@
             <img src="{{ $logoBase64 }}" class="logo-img" alt="Alfa Energy Tech">
           @else
             <div style="font-size:22px; font-weight:bold; color:#1f305a; margin-bottom:4px;">ALFA ENERGY TECH</div>
+            <div class="tagline">{{ $companyTagline }}</div>
           @endif
-          <div class="tagline">{{ $companyTagline }}</div>
           <div class="company-meta">
             <strong>{{ $companyName }}</strong> &nbsp;&bull;&nbsp; Reg. No: {{ $companyReg }}<br>
             {{ $companyAddress }}<br>

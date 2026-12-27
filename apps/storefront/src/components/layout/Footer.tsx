@@ -71,7 +71,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand */}
           <div className="lg:col-span-4 space-y-4">
-            <img src="/brand/logo-white.png" alt="Alfa Energy Tech" className="h-11 w-auto" />
+            <img src="/brand/logo-white.png?v=3" alt="Alfa Energy Tech" className="h-14 sm:h-16 w-auto object-contain" />
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               <strong className="text-white">Alfa Energy Tech (Pvt) Ltd</strong> — Powering The Future, Today!
               Sri Lanka’s trusted partner for Online Double-Conversion UPS, Deep Cycle VRLA Batteries,

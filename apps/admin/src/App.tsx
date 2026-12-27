@@ -70,7 +70,7 @@ function LoginScreen({ onSuccess }: { onSuccess: (user: StaffUser) => void }) {
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="glass-strong w-full max-w-md rounded-3xl p-8 space-y-6">
         <div className="text-center">
-          <img src="/brand/logo-white.png" alt="Alfa Energy Tech" className="h-10 mx-auto mb-4" />
+          <img src="/brand/logo-white.png?v=3" alt="Alfa Energy Tech" className="h-14 w-auto mx-auto mb-4 object-contain" />
           <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-amber-300 mb-3">
             <Lock className="h-3 w-3" /> admin.alfa.lk • OWASP Protected
           </div>
@@ -138,7 +138,7 @@ export default function App() {
     <div className="flex h-full flex-col justify-between p-4">
       <div className="space-y-6">
         <div className="px-2 pt-2">
-          <img src="/brand/logo-white.png" alt="Alfa Energy Tech" className="h-8 w-auto" />
+          <img src="/brand/logo-white.png?v=3" alt="Alfa Energy Tech" className="h-12 w-auto object-contain" />
           <div className="mt-2 font-mono text-[10px] uppercase tracking-widest text-amber-400">
             Admin Pro • {user.role_type}
           </div>
@@ -202,7 +202,7 @@ export default function App() {
         {/* Main Content */}
         <div className="flex-1 flex flex-col min-w-0">
           <header className="lg:hidden sticky top-0 z-30 glass-strong border-b border-white/10 px-4 py-3 flex items-center justify-between">
-            <img src="/brand/logo-white.png" alt="Alfa" className="h-7" />
+            <img src="/brand/logo-white.png?v=3" alt="Alfa" className="h-10 w-auto object-contain" />
             <button type="button" onClick={() => setMobileNav((v) => !v)} className="rounded-xl bg-white/10 p-2 text-white">
               {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

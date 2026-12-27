@@ -351,9 +351,9 @@ export function BlackWhiteSitePreview({ categories, products, projects, posts }:
         <div className="mx-auto max-w-[1360px] px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src={navIsLight ? "/brand/logo-color.png" : "/brand/logo-white.png"}
+              src={navIsLight ? "/brand/logo-color.png?v=3" : "/brand/logo-white.png?v=3"}
               alt="Alfa Energy Tech"
-              className="h-8 w-auto transition-opacity duration-300"
+              className="h-10 w-auto object-contain transition-opacity duration-300"
             />
             <span
               className="hidden lg:inline-block pl-3 font-mono text-[10px] uppercase tracking-[0.2em] border-l"
@@ -1169,7 +1169,7 @@ export function BlackWhiteSitePreview({ categories, products, projects, posts }:
           <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b" style={{ borderColor: p.darkBorder }}>
               <div className="md:col-span-5 space-y-4">
-                <img src="/brand/logo-white.png" alt="Alfa Energy Tech" className="h-9 w-auto opacity-95" />
+                <img src="/brand/logo-white.png?v=3" alt="Alfa Energy Tech" className="h-14 w-auto object-contain opacity-95" />
                 <p className="text-xs sm:text-sm max-w-sm leading-relaxed" style={{ color: p.darkMuted }}>
                   Powering The Future, Today! Industrial-grade UPS, Deep-Cycle Batteries, Solar Inverters, and
                   Isolation Transformers across Sri Lanka.

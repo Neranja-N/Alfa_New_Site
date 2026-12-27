@@ -161,7 +161,7 @@ export default function AccountPage() {
       <div className="mx-auto max-w-md px-4 py-14">
         <div className="glass-strong rounded-3xl p-7 sm:p-8 space-y-6">
           <div className="text-center">
-            <img src="/brand/logo-white.png" alt="Alfa Energy Tech" className="h-9 mx-auto mb-4" />
+            <img src="/brand/logo-white.png?v=3" alt="Alfa Energy Tech" className="h-14 w-auto mx-auto mb-4 object-contain" />
             <h1 className="font-display text-2xl font-bold text-white">
               {authMode === "login" ? "Sign In to Alfa Energy" : "Create Customer Account"}
             </h1>

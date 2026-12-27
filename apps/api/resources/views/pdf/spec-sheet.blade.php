@@ -34,7 +34,7 @@
       <tr>
         <td style="width:55%;">
           @if(!empty($logoBase64))
-            <img src="{{ $logoBase64 }}" style="height:40px;" alt="Alfa Energy Tech">
+            <img src="{{ $logoBase64 }}" style="height:54px;" alt="Alfa Energy Tech">
           @else
             <strong style="font-size:18px; color:#1f305a;">ALFA ENERGY TECH</strong>
           @endif

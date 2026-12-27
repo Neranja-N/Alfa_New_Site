@@ -92,7 +92,7 @@ export function Header() {
           <div className="flex items-center gap-5 whitespace-nowrap">
             <span className="inline-flex items-center gap-2 text-emerald-400 font-medium">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Islandwide Delivery • Free Over LKR 150,000
+              Powering the Future, Today!
             </span>
             <span className="text-white/15">|</span>
             <span className="inline-flex items-center gap-1.5 text-slate-400">
@@ -128,9 +128,9 @@ export function Header() {
           {/* Left: Brand Logo */}
           <Link href="/" className="flex items-center shrink-0 group">
             <img
-              src="/brand/logo-white.png"
+              src="/brand/logo-white.png?v=3"
               alt="Alfa Energy Tech"
-              className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
 

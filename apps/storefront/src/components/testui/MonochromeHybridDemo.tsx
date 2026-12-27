@@ -235,7 +235,7 @@ export function MonochromeHybridDemo({
               {/* Mock Minimal Navbar */}
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-4">
                 <div className="flex items-center gap-2.5">
-                  <img src="/brand/logo-white.png" alt="Alfa Energy Tech" className="h-7 w-auto" />
+                  <img src="/brand/logo-white.png?v=3" alt="Alfa Energy Tech" className="h-10 w-auto object-contain" />
                   <span className="hidden sm:inline font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase border-l border-white/20 pl-2.5">
                     Colombo • Est. 2016
                   </span>
@@ -433,7 +433,7 @@ export function MonochromeHybridDemo({
             {/* Giant Black Hero Bento */}
             <div className="md:col-span-7 rounded-2xl bg-[#070708] border border-white/10 text-white p-6 sm:p-8 flex flex-col justify-between gap-8">
               <div className="flex items-center justify-between">
-                <img src="/brand/logo-white.png" alt="Alfa Energy Tech" className="h-7 w-auto" />
+                <img src="/brand/logo-white.png?v=3" alt="Alfa Energy Tech" className="h-10 w-auto object-contain" />
                 <span className={`font-mono text-[10px] uppercase tracking-widest ${accentText || "text-zinc-400"}`}>
                   ● Online Grid
                 </span>

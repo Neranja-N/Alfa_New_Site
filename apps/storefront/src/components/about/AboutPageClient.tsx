@@ -20,7 +20,7 @@ import {
   Star,
   Sun,
   Target,
-  Wind,
+  Wrench,
   Zap,
 } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -64,9 +64,9 @@ const MILESTONES = [
 const PILLARS = [
   {
     icon: Zap,
-    title: "True Online UPS Systems",
-    desc: "Zero-transfer-time double-conversion UPS architectures from 1 kVA to 100+ kVA, including N+1 parallel redundancy and 32A Static Transfer Switches.",
-    href: "/shop?category=ups",
+    title: "UPS Systems",
+    desc: "Offering comprehensive uninterruptible power supply (UPS), Line Interactive from 650VA to 24MW True Online Double conversion UPS’s of Three Phase system. High efficiency, compact space-saving design, scalable architecture with parallel capacity. Modular UPS solutions offer scalable capacity and built-in redundancy.",
+    href: "/solutions/uninterrupted-power-supply",
     accent: "from-amber-400/20 to-amber-500/5 border-amber-400/30 text-amber-300",
   },
   {
@@ -78,23 +78,23 @@ const PILLARS = [
   },
   {
     icon: BatteryCharging,
-    title: "Industrial Battery Storage",
-    desc: "Deep-cycle AGM VRLA and lithium energy storage banks engineered for long float life, rapid recharge, and generator bridging.",
-    href: "/shop?category=battery",
+    title: "Battery Storage System",
+    desc: "The battery is what keeps your equipment running when mains power fails. VRLA / Deep Cycle batteries are a proven, cost-effective choice, while lithium-ion batteries offer longer life, faster charging and a smaller footprint. Regular testing and timely replacement help ensure dependable backup when you need it most.",
+    href: "/solutions/battery-backup-solutions",
     accent: "from-amber-400/20 to-amber-500/5 border-amber-400/30 text-amber-300",
   },
   {
     icon: Cpu,
-    title: "Galvanic Isolation Transformers",
-    desc: "Precision electrical isolation and harmonic noise elimination safeguarding MRI, SNIBE clinical diagnostic labs, and CNC machinery.",
-    href: "/shop?category=isolation-transformer",
+    title: "Galvanic Isolation Transformer",
+    desc: "An isolation transformer separates connected equipment from the incoming mains, with no direct electrical connection between input and output. It helps reduce electrical noise and, when the output neutral is properly earthed, limits neutral-to-earth voltage. This makes it well suited to UPS systems, medical equipment, data centers and industrial controls.",
+    href: "/solutions/isolation-transformers",
     accent: "from-emerald-400/20 to-emerald-500/5 border-emerald-400/30 text-emerald-300",
   },
   {
-    icon: Wind,
-    title: "Precision HVAC & AMC Care",
-    desc: "Commercial air-conditioning supply, acoustic/thermal duct insulation, and scheduled preventive maintenance contracts islandwide.",
-    href: "/projects",
+    icon: Wrench,
+    title: "Maintenance Care",
+    desc: "Regular maintenance keeps your power protection ready when you need it. Alfa Energy Tech services UPS systems, batteries and isolation transformers, with checks on battery health, electrical connections, cooling fans, ventilation and load levels. Preventive visits help spot faults early, reduce unplanned downtime and extend equipment life. An Annual Maintenance Contract (AMC) gives you scheduled servicing and a clear support plan for your critical systems.",
+    href: "/solutions/repair-and-maintenance",
     accent: "from-amber-400/20 to-amber-500/5 border-amber-400/30 text-amber-300",
   },
 ];
