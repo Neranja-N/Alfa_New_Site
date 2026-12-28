@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\GoogleReviewController;
 use App\Http\Controllers\Api\MetaCatalogFeedController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\QuotationController;
@@ -39,6 +40,10 @@ Route::prefix('v1')->group(function () {
     // Projects Portfolio
     Route::get('/projects', [ProjectController::class, 'index']);
     Route::get('/projects/{slug}', [ProjectController::class, 'show']);
+
+    // Verified Google Business Reviews & Public Google OAuth 2.0 Redirect Callback
+    Route::get('/google-reviews', [GoogleReviewController::class, 'publicIndex']);
+    Route::get('/admin/google-reviews/oauth/callback', [GoogleReviewController::class, 'oauthCallback'])->middleware('throttle:20,1');
 
     // Contact Form (dispatches email to info@alfa.lk & logs inquiry)
     Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1');
@@ -143,6 +148,14 @@ Route::prefix('v1')->group(function () {
         Route::get('/inquiries', [AdminInquiryController::class, 'index']);
         Route::patch('/inquiries/{id}', [AdminInquiryController::class, 'update']);
         Route::delete('/inquiries/{id}', [AdminInquiryController::class, 'destroy']);
+
+        // Google Business Reviews (Automated Sync)
+        Route::get('/google-reviews', [GoogleReviewController::class, 'adminIndex']);
+        Route::put('/google-reviews/settings', [GoogleReviewController::class, 'updateSettings'])->middleware('staff:settings.manage');
+        Route::get('/google-reviews/oauth/url', [GoogleReviewController::class, 'oauthUrl'])->middleware('staff:settings.manage');
+        Route::post('/google-reviews/sync-oauth', [GoogleReviewController::class, 'syncOAuth'])->middleware('staff:settings.manage');
+        Route::post('/google-reviews/oauth/disconnect', [GoogleReviewController::class, 'disconnectOAuth'])->middleware('staff:settings.manage');
+        Route::patch('/google-reviews/{id}/visibility', [GoogleReviewController::class, 'toggleVisibility'])->middleware('staff:settings.manage');
 
         // Settings, Hero Slides, Coupons, Categories, Staff, Audit Logs
         Route::get('/meta-feed', [MetaCatalogFeedController::class, 'adminOverview'])->middleware('staff:products.manage');

@@ -14,10 +14,8 @@ import {
   HeartPulse,
   Home,
   Network,
-  Quote,
   Server,
   ShieldCheck,
-  Star,
   Sun,
   Target,
   Wrench,
@@ -25,6 +23,10 @@ import {
 } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { KineticCounter } from "@/components/ui/KineticCounter";
+import {
+  GoogleReviewsCarousel,
+  type GoogleReviewsPayload,
+} from "@/components/about/GoogleReviewsCarousel";
 
 const MILESTONES = [
   {
@@ -114,33 +116,6 @@ const CLIENT_LOGOS = [
   { name: "GPS Partner", src: "/clients/gps.jpg" },
 ];
 
-const TESTIMONIALS = [
-  {
-    author: "Mr. Muhammedh Rishan",
-    role: "Operations Leadership",
-    company: "Redlines Shipping & Logistics (Pvt) Ltd",
-    sector: "HVAC & Office Relocation",
-    quote:
-      "Over three years of working with Alfa Energy Tech, their consistency has been outstanding. During our office relocation, their skilled technicians delivered the entire air-conditioning scope on a tight deadline without compromising workmanship. We strongly recommend Director Mr. Anas and his engineering team.",
-  },
-  {
-    author: "Mr. Himaz Ramiz",
-    role: "Managing Director",
-    company: "Global Consumer Products (Pvt) Ltd",
-    sector: "UPS, Batteries & HVAC",
-    quote:
-      "We rely on UPS systems, industrial batteries, and air conditioners supplied and maintained by Alfa Energy Tech. Their product reliability, competitive pricing, and responsive after-sales technical support make them our preferred long-term energy partner.",
-  },
-  {
-    author: "Board of Directors",
-    role: "Production Management",
-    company: "Excell Grafix (Pvt) Ltd",
-    sector: "10 kVA Online UPS Deployment",
-    quote:
-      "Since Alfa Energy Tech commissioned our 10 kVA Online UPS system, our large-format printing presses and servers have experienced rock-solid power stability even through grid outages. Seamless execution from audit to handover.",
-  },
-];
-
 const MARKET_VERTICALS = [
   {
     id: "manufacturing",
@@ -216,9 +191,12 @@ const MARKET_VERTICALS = [
   },
 ];
 
-export function AboutPageClient() {
+export function AboutPageClient({
+  googleReviews,
+}: {
+  googleReviews?: GoogleReviewsPayload | null;
+}) {
   const [activeMilestone, setActiveMilestone] = useState(3);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   return (
     <div className="relative overflow-hidden">
@@ -638,70 +616,8 @@ export function AboutPageClient() {
           </div>
         </section>
 
-        {/* Verified Client Testimonials Deck */}
-        <section className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div className="font-mono text-xs uppercase tracking-[0.22em] text-amber-400">Client Voices</div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                Verified Partner Endorsements
-              </h2>
-            </div>
-            <div className="flex gap-2">
-              {TESTIMONIALS.map((t, idx) => (
-                <button
-                  key={t.company}
-                  type="button"
-                  onClick={() => setActiveTestimonial(idx)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                    activeTestimonial === idx
-                      ? "bg-amber-400 text-slate-950"
-                      : "btn-glass text-slate-300"
-                  }`}
-                >
-                  0{idx + 1}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {TESTIMONIALS.map((t, idx) => {
-              const highlighted = idx === activeTestimonial;
-              return (
-                <motion.div
-                  key={t.company}
-                  onClick={() => setActiveTestimonial(idx)}
-                  whileHover={{ y: -4 }}
-                  className={`glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 cursor-pointer ${
-                    highlighted ? "border-amber-400/50 shadow-[0_0_40px_-10px_rgba(242,162,29,0.3)]" : ""
-                  }`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[10px] font-mono uppercase text-emerald-300">
-                        {t.sector}
-                      </span>
-                      <div className="flex gap-0.5 text-amber-400">
-                        {[...Array(5)].map((_, s) => (
-                          <Star key={s} className="h-3.5 w-3.5 fill-current" />
-                        ))}
-                      </div>
-                    </div>
-                    <Quote className="h-7 w-7 text-amber-400/40" />
-                    <p className="text-sm text-slate-200 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                  </div>
-
-                  <div className="pt-4 border-t border-white/10">
-                    <div className="font-display text-sm font-bold text-white">{t.author}</div>
-                    <div className="text-xs text-amber-300">{t.role}</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{t.company}</div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </section>
+        {/* Animated Frosted-Glass Google Business Reviews Carousel */}
+        <GoogleReviewsCarousel payload={googleReviews} />
 
         {/* Bottom CTA */}
         <section className="glass-panel rounded-[2rem] p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">

@@ -170,14 +170,16 @@ class AdminSettingsController extends Controller
         $hasProjects = Schema::hasTable('projects');
         $hasInquiries = Schema::hasTable('contact_inquiries');
         $hasBlogGallery = Schema::hasTable('blog_posts') && Schema::hasColumn('blog_posts', 'gallery');
+        $hasGoogleReviews = Schema::hasTable('google_reviews');
         $projectsCount = $hasProjects ? Project::count() : 0;
 
         return response()->json([
             'projects_table' => $hasProjects,
             'inquiries_table' => $hasInquiries,
             'blog_gallery_column' => $hasBlogGallery,
+            'google_reviews_table' => $hasGoogleReviews,
             'projects_count' => $projectsCount,
-            'needs_sync' => ! ($hasProjects && $hasInquiries && $hasBlogGallery) || $projectsCount === 0,
+            'needs_sync' => ! ($hasProjects && $hasInquiries && $hasBlogGallery && $hasGoogleReviews) || $projectsCount === 0,
         ]);
     }
 
@@ -200,6 +202,7 @@ class AdminSettingsController extends Controller
         $hasProjects = Schema::hasTable('projects');
         $hasInquiries = Schema::hasTable('contact_inquiries');
         $hasBlogGallery = Schema::hasTable('blog_posts') && Schema::hasColumn('blog_posts', 'gallery');
+        $hasGoogleReviews = Schema::hasTable('google_reviews');
         $projectsCount = $hasProjects ? Project::count() : 0;
 
         AuditLog::record(
@@ -207,7 +210,7 @@ class AdminSettingsController extends Controller
             'system',
             null,
             null,
-            ['projects_count' => $projectsCount],
+            ['projects_count' => $projectsCount, 'google_reviews_table' => $hasGoogleReviews],
             $request->user(),
             $request
         );
@@ -221,8 +224,9 @@ class AdminSettingsController extends Controller
                 'projects_table' => $hasProjects,
                 'inquiries_table' => $hasInquiries,
                 'blog_gallery_column' => $hasBlogGallery,
+                'google_reviews_table' => $hasGoogleReviews,
                 'projects_count' => $projectsCount,
-                'needs_sync' => ! ($hasProjects && $hasInquiries && $hasBlogGallery) || $projectsCount === 0,
+                'needs_sync' => ! ($hasProjects && $hasInquiries && $hasBlogGallery && $hasGoogleReviews) || $projectsCount === 0,
             ],
         ]);
     }

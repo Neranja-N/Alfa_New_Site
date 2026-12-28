@@ -86,6 +86,13 @@ export default function RootLayout({
     email: "info@alfa.lk",
     priceRange: "LKR",
     openingHours: "Mo-Sa 09:00-18:00",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "103",
+      bestRating: "5",
+      worstRating: "1",
+    },
     sameAs: [
       "https://www.facebook.com/share/16gac4n2qm/?mibextid=wwXIfr",
       "https://www.instagram.com/alfa_energy_tech?igsh=bDIweHF2aGxzajA5",
