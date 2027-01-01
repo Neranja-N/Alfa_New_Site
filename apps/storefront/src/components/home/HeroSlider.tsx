@@ -66,6 +66,18 @@ const SLIDE_DESIGNS: SlideDesign[] = [
       "radial-gradient(ellipse 46% 60% at 72% 52%, rgba(242,162,29,0.14) 0%, rgba(52,211,153,0.14) 44%, transparent 76%)",
     accentHex: "#34d399",
   },
+  {
+    mode: "showcase",
+    tabLabel: "Isolation Transformers",
+    image: "/hero/alfa-isolation-transformers-showcase.jpg",
+    alt: "Alfa Energy Galvanic Isolation Transformers — Single Phase & Three Phase 1 kVA to 1000+ kVA",
+    pills: ["Single & Three Phase", "1 kVA – 1000+ kVA"],
+    studioWall:
+      "linear-gradient(115deg, #050a16 0%, #08151d 42%, #0e2220 76%, #142a24 100%)",
+    keyLight:
+      "radial-gradient(ellipse 46% 60% at 72% 52%, rgba(242,162,29,0.16) 0%, rgba(52,211,153,0.14) 44%, transparent 76%)",
+    accentHex: "#f2a21d",
+  },
 ];
 
 const SLIDE_DURATION_MS = 8000;
@@ -130,6 +142,21 @@ const FALLBACK_SLIDES: HeroSlide[] = [
     secondary_cta_url: "/shop?category=isolation-transformer",
     media_type: "image",
     media_url: "/media/2024/10/10-2-1.jpg",
+    accent_color: "#f2a21d",
+  },
+  {
+    id: 5,
+    badge: "ULTRA-ISOLATION & NOISE-SUPPRESSION",
+    title: "GALVANIC ISOLATION TRANSFORMERS",
+    subtitle: "Single Phase & Three Phase Systems • 1 kVA to 1000+ kVA",
+    description:
+      "Medical-grade and industrial galvanic isolation transformers engineered to eliminate earth-to-neutral noise, voltage spikes, and harmonic distortion.",
+    cta_label: "Explore Transformers",
+    cta_url: "/solutions/isolation-transformers",
+    secondary_cta_label: "Shop Models",
+    secondary_cta_url: "/shop?category=isolation-transformer",
+    media_type: "image",
+    media_url: "/hero/alfa-isolation-transformers-showcase.jpg",
     accent_color: "#f2a21d",
   },
 ];
@@ -502,9 +529,13 @@ function HeroSliderStage({ slides }: { slides: HeroSlide[] }) {
           </button>
         )}
 
-        {/* Signature ABB / Vertiv Bottom 4-Tab Progress Bar */}
+        {/* Signature ABB / Vertiv Bottom Tab Progress Bar */}
         <div className="relative z-20 border-t border-white/12 bg-[#050a16]/86 backdrop-blur-xl">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-2 sm:grid-cols-4 px-4 sm:px-10 lg:px-14">
+          <div
+            className={`mx-auto grid max-w-[1440px] grid-cols-2 px-4 sm:px-10 lg:px-14 ${
+              slides.length >= 5 ? "sm:grid-cols-5" : "sm:grid-cols-4"
+            }`}
+          >
             {slides.map((s, i) => {
               const active = i === index;
               const tabTitle = SLIDE_DESIGNS[i]?.tabLabel || s.title;

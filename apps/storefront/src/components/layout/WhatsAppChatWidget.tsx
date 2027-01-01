@@ -367,7 +367,7 @@ export function WhatsAppChatWidget() {
         whileTap={{ scale: 0.94 }}
         aria-label={open ? "Close WhatsApp chat" : "Chat with Alfa Energy Tech on WhatsApp"}
         aria-expanded={open}
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#2ee372] via-[#25D366] to-[#169b49] text-[#031c0f] shadow-[0_12px_32px_-4px_rgba(37,211,102,0.55),0_0_0_1px_rgba(255,255,255,0.28)_inset] hover:shadow-[0_16px_40px_-4px_rgba(37,211,102,0.75),0_0_0_1px_rgba(255,255,255,0.4)_inset] transition-shadow"
+        className="group relative flex h-[52px] w-[52px] md:h-14 md:w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#2ee372] via-[#25D366] to-[#169b49] text-[#031c0f] shadow-[0_12px_32px_-4px_rgba(37,211,102,0.55),0_0_0_1px_rgba(255,255,255,0.28)_inset] hover:shadow-[0_16px_40px_-4px_rgba(37,211,102,0.75),0_0_0_1px_rgba(255,255,255,0.4)_inset] transition-shadow"
       >
         {/* Subtle pulsing ring when closed */}
         {!open && (
@@ -387,7 +387,11 @@ export function WhatsAppChatWidget() {
 
         {/* Icon */}
         <span className="relative z-10 flex items-center justify-center">
-          {open ? <X className="h-6 w-6" /> : <WhatsAppIcon className="h-7 w-7" />}
+          {open ? (
+            <X className="h-5 w-5 md:h-6 md:w-6" />
+          ) : (
+            <WhatsAppIcon className="h-6 w-6 md:h-7 md:w-7" />
+          )}
         </span>
 
         {/* Online indicator dot */}
