@@ -104,7 +104,7 @@ export function Footer() {
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">Power Catalog</h3>
             <ul className="space-y-2 text-sm text-slate-400">
               <li><Link href="/shop?category=ups" className="hover:text-amber-400 transition">UPS Systems</Link></li>
-              <li><Link href="/shop?category=battery" className="hover:text-amber-400 transition">UPS &amp; Deep Cycle Batteries</Link></li>
+              <li><Link href="/shop?category=vrla-battery" className="hover:text-amber-400 transition">Battery Storage Systems</Link></li>
               <li><Link href="/shop?category=inverters" className="hover:text-amber-400 transition">Inverters &amp; Solar</Link></li>
               <li><Link href="/shop?category=isolation-transformer" className="hover:text-amber-400 transition">Isolation Transformers</Link></li>
               <li><Link href="/shop?category=accessories" className="hover:text-amber-400 transition">Power Accessories</Link></li>

@@ -75,7 +75,8 @@ const FALLBACK_SLIDES: HeroSlide[] = [
     id: 1,
     badge: "NEXT-GEN POWER PROTECTION",
     title: "Powering The Future, Today.",
-    subtitle: "True Online Double-Conversion UPS & Industrial Energy Systems",
+    subtitle:
+      "We help become more productive, efficient and sustainable With INTEGRATED POWER SOLUTIONS",
     description:
       "Zero-transfer-time power architectures engineered for Sri Lanka’s mission-critical data centers, healthcare facilities, and modern enterprises.",
     cta_label: "Explore Catalog",
@@ -119,8 +120,8 @@ const FALLBACK_SLIDES: HeroSlide[] = [
   {
     id: 4,
     badge: "SOLAR HYBRID & ISOLATION",
-    title: "Clean Energy Meets Galvanic Safety.",
-    subtitle: "Huawei Smart Inverters & 1–10 kVA Isolation Transformers",
+    title: "ENERGY STORAGE SOLUTIONS",
+    subtitle: "High-Performance Batteries for Solar, Industrial & Backup Power",
     description:
       "Engineered clean power conversion and medical-grade electrical isolation backed by Alfa Energy Tech’s certified Colombo engineering team.",
     cta_label: "Shop Inverters",
@@ -361,11 +362,19 @@ function HeroSliderStage({ slides }: { slides: HeroSlide[] }) {
                         : "text-4xl sm:text-5xl xl:text-[54px]"
                     }`}
                   >
-                    {current.title}
+                    {current.title === "Clean Energy Meets Galvanic Safety."
+                      ? "ENERGY STORAGE SOLUTIONS"
+                      : current.title}
                   </h1>
 
                   <p className="text-base sm:text-lg text-slate-200/95 leading-relaxed font-normal max-w-xl">
-                    {current.subtitle || current.description}
+                    {(current.subtitle ===
+                    "True Online Double-Conversion UPS & Industrial Energy Systems"
+                      ? "We help become more productive, efficient and sustainable With INTEGRATED POWER SOLUTIONS"
+                      : current.subtitle ===
+                        "Huawei Smart Inverters & 1–10 kVA Isolation Transformers"
+                      ? "High-Performance Batteries for Solar, Industrial & Backup Power"
+                      : current.subtitle) || current.description}
                   </p>
 
                   {design.pills && design.pills.length > 0 && (

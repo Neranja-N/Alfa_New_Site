@@ -12,6 +12,10 @@ import {
   HomeCategorySpotlightGrid,
   HomeEngineeringTelemetry,
 } from "@/components/home/HomeInteractiveSections";
+import {
+  GoogleReviewsCarousel,
+  type GoogleReviewsPayload,
+} from "@/components/about/GoogleReviewsCarousel";
 import type { BlogPost, Brand, Category, HeroSlide, Product } from "@/types";
 
 export const revalidate = 30;
@@ -35,10 +39,15 @@ export default async function HomePage() {
     brands: [],
   };
 
-  try {
-    data = await apiFetch<HomePayload>("/home", { revalidate: 30 });
-  } catch {
-    // Graceful empty fallback if API is offline during static analysis
+  const [homeRes, googleReviews] = await Promise.all([
+    apiFetch<HomePayload>("/home", { revalidate: 30 }).catch(() => null),
+    apiFetch<GoogleReviewsPayload>("/google-reviews", { revalidate: 60 }).catch(
+      () => null
+    ),
+  ]);
+
+  if (homeRes) {
+    data = homeRes;
   }
 
   return (
@@ -151,6 +160,11 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* 7B. Verified Google Business Reviews Carousel */}
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-10">
+        <GoogleReviewsCarousel payload={googleReviews} />
+      </div>
 
       {/* 8. Latest Knowledge Hub / Blog Posts */}
       {data.latest_posts.length > 0 && (

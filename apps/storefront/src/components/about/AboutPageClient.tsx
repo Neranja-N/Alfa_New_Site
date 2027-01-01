@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { apiFetch, mediaUrl } from "@/lib/api";
 import {
   ArrowUpRight,
   Award,
@@ -24,9 +25,9 @@ import {
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { KineticCounter } from "@/components/ui/KineticCounter";
 import {
-  GoogleReviewsCarousel,
-  type GoogleReviewsPayload,
-} from "@/components/about/GoogleReviewsCarousel";
+  PartnerReviewsSection,
+  type PartnerReviewPublic,
+} from "@/components/about/PartnerReviewsSection";
 
 const MILESTONES = [
   {
@@ -101,20 +102,34 @@ const PILLARS = [
   },
 ];
 
-const CLIENT_LOGOS = [
-  { name: "SriLankan Airlines", src: "/clients/srilankan-airlines.svg" },
-  { name: "LECO", src: "/clients/leco.png" },
-  { name: "Lanka Hospitals", src: "/clients/lanka-hospitals.png" },
-  { name: "Kings Hospital", src: "/clients/kings-hospital.png" },
-  { name: "Orange Electric", src: "/clients/orange-electric.svg" },
-  { name: "Ceylon Tea", src: "/clients/ceylon-tea.png" },
-  { name: "A. Baur & Co. / Martin Baur", src: "/clients/martin-baur.png" },
-  { name: "Macson", src: "/clients/macson.png" },
-  { name: "Orit Apparels", src: "/clients/orit.png" },
-  { name: "Hiru Media Network", src: "/clients/hiru.svg" },
-  { name: "AA Partner", src: "/clients/aa.svg" },
-  { name: "GPS Partner", src: "/clients/gps.jpg" },
+export interface ClientLogoPublic {
+  id: number;
+  name: string;
+  logo_url: string;
+}
+
+const FALLBACK_CLIENT_LOGOS: ClientLogoPublic[] = [
+  { id: 1, name: "SriLankan Airlines", logo_url: "/clients/srilankan-airlines.svg" },
+  { id: 2, name: "LECO", logo_url: "/clients/leco.png" },
+  { id: 3, name: "Lanka Hospitals", logo_url: "/clients/lanka-hospitals.png" },
+  { id: 4, name: "Kings Hospital", logo_url: "/clients/kings-hospital.png" },
+  { id: 5, name: "Orange Electric", logo_url: "/clients/orange-electric.svg" },
+  { id: 6, name: "Ceylon Tea", logo_url: "/clients/ceylon-tea.png" },
+  { id: 7, name: "A. Baur & Co. / Martin Baur", logo_url: "/clients/martin-baur.png" },
+  { id: 8, name: "Macson", logo_url: "/clients/macson.png" },
+  { id: 9, name: "Orit Apparels", logo_url: "/clients/orit.png" },
+  { id: 10, name: "Hiru Media Network", logo_url: "/clients/hiru.svg" },
+  { id: 11, name: "AA Partner", logo_url: "/clients/aa.svg" },
+  { id: 12, name: "GPS Partner", logo_url: "/clients/gps.jpg" },
 ];
+
+function resolveLogoSrc(url: string): string {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("/clients/")) {
+    return url;
+  }
+  return mediaUrl(url);
+}
 
 const MARKET_VERTICALS = [
   {
@@ -192,11 +207,27 @@ const MARKET_VERTICALS = [
 ];
 
 export function AboutPageClient({
-  googleReviews,
+  partnerReviews,
+  clientLogos,
 }: {
-  googleReviews?: GoogleReviewsPayload | null;
+  partnerReviews?: PartnerReviewPublic[] | null;
+  clientLogos?: ClientLogoPublic[] | null;
 }) {
   const [activeMilestone, setActiveMilestone] = useState(3);
+  const [liveLogos, setLiveLogos] = useState<ClientLogoPublic[]>(
+    clientLogos && clientLogos.length > 0 ? clientLogos : FALLBACK_CLIENT_LOGOS
+  );
+
+  // Always hydrate latest logos from API so Admin Pro additions/removals reflect immediately
+  useEffect(() => {
+    apiFetch<{ logos: ClientLogoPublic[] }>("/client-logos", { cache: "no-store" })
+      .then((res) => {
+        if (res && Array.isArray(res.logos)) {
+          setLiveLogos(res.logos.length > 0 ? res.logos : FALLBACK_CLIENT_LOGOS);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="relative overflow-hidden">
@@ -579,14 +610,14 @@ export function AboutPageClient({
             {/* Row 1 */}
             <div className="overflow-hidden py-1">
               <div className="animate-alfa-marquee items-center">
-                {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, i) => (
+                {[...liveLogos, ...liveLogos].map((client, i) => (
                   <div
-                    key={`r1-${i}`}
+                    key={`r1-${client.id}-${i}`}
                     className="mx-2.5 flex h-24 sm:h-28 w-48 sm:w-56 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white px-4 py-3 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.65)] hover:scale-[1.04] transition-transform duration-300"
                     title={client.name}
                   >
                     <img
-                      src={client.src}
+                      src={resolveLogoSrc(client.logo_url)}
                       alt={client.name}
                       className="h-16 sm:h-[74px] w-full object-contain"
                     />
@@ -598,14 +629,14 @@ export function AboutPageClient({
             {/* Row 2 Reverse */}
             <div className="overflow-hidden py-1">
               <div className="animate-alfa-marquee-reverse items-center">
-                {[...CLIENT_LOGOS.slice().reverse(), ...CLIENT_LOGOS.slice().reverse()].map((client, i) => (
+                {[...liveLogos.slice().reverse(), ...liveLogos.slice().reverse()].map((client, i) => (
                   <div
-                    key={`r2-${i}`}
+                    key={`r2-${client.id}-${i}`}
                     className="mx-2.5 flex h-24 sm:h-28 w-48 sm:w-56 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white px-4 py-3 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.65)] hover:scale-[1.04] transition-transform duration-300"
                     title={client.name}
                   >
                     <img
-                      src={client.src}
+                      src={resolveLogoSrc(client.logo_url)}
                       alt={client.name}
                       className="h-16 sm:h-[74px] w-full object-contain"
                     />
@@ -616,8 +647,8 @@ export function AboutPageClient({
           </div>
         </section>
 
-        {/* Animated Frosted-Glass Google Business Reviews Carousel */}
-        <GoogleReviewsCarousel payload={googleReviews} />
+        {/* Business Partner & Vendor Endorsements (Admin-Managed) */}
+        <PartnerReviewsSection reviews={partnerReviews} />
 
         {/* Bottom CTA */}
         <section className="glass-panel rounded-[2rem] p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">

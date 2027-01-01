@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -529,6 +530,25 @@ export function GoogleReviewsCarousel({
   payload?: GoogleReviewsPayload | null;
 }) {
   const [selected, setSelected] = useState<GoogleReviewPublic | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selected]);
   const row1Ref = useRef<MarqueeRowHandle | null>(null);
   const row2Ref = useRef<MarqueeRowHandle | null>(null);
 
@@ -667,103 +687,122 @@ export function GoogleReviewsCarousel({
         )}
       </div>
 
-      {/* Frosted-Glass Full Review & Owner Reply Lightbox Modal */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-xl flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="glass-strong w-full max-w-xl rounded-3xl p-6 sm:p-8 space-y-5 border border-white/15 max-h-[88vh] overflow-y-auto"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                  {selected.author_avatar ? (
-                    <img
-                      src={selected.author_avatar}
-                      alt={selected.author_name}
-                      referrerPolicy="no-referrer"
-                      className="h-12 w-12 shrink-0 rounded-full border border-white/15 object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/15 font-display text-base font-bold text-amber-300">
-                      {getInitials(selected.author_name)}
+      {/* Full Review & Owner Reply Lightbox Modal (Portaled to document.body for Safari & all browsers) */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {selected && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={() => setSelected(null)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Review by ${selected.author_name}`}
+                style={{
+                  position: "fixed",
+                  inset: 0,
+                  zIndex: 9999,
+                  WebkitBackdropFilter: "blur(12px)",
+                  backdropFilter: "blur(12px)",
+                }}
+                className="bg-black/80 flex items-center justify-center p-4 overflow-y-auto"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={(e) => e.stopPropagation()}
+                  style={{
+                    transform: "translateZ(0)",
+                    WebkitTransform: "translateZ(0)",
+                  }}
+                  className="relative z-10 w-full max-w-xl rounded-3xl bg-[#0b1326]/95 p-6 sm:p-8 space-y-5 border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.85)] max-h-[88dvh] overflow-y-auto my-auto"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      {selected.author_avatar ? (
+                        <img
+                          src={selected.author_avatar}
+                          alt={selected.author_name}
+                          referrerPolicy="no-referrer"
+                          className="h-12 w-12 shrink-0 rounded-full border border-white/15 object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/15 font-display text-base font-bold text-amber-300">
+                          {getInitials(selected.author_name)}
+                        </div>
+                      )}
+                      <div>
+                        <div className="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                          {selected.author_name}
+                          <GoogleGIcon className="h-4 w-4" />
+                        </div>
+                        <div className="text-xs text-slate-400">
+                          {[selected.relative_time, selected.author_meta]
+                            .filter(Boolean)
+                            .join(" • ")}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(null)}
+                      className="rounded-xl bg-white/10 p-2 text-slate-300 hover:bg-white/20 hover:text-white cursor-pointer"
+                      aria-label="Close review"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-1 text-amber-400">
+                      {Array.from({ length: selected.rating || 5 }).map((_, s) => (
+                        <Star key={s} className="h-4 w-4 fill-current" />
+                      ))}
+                    </div>
+                    {selected.topic && (
+                      <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-0.5 font-mono text-[10px] uppercase text-emerald-300">
+                        {selected.topic}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-sm sm:text-base text-slate-100 leading-relaxed whitespace-pre-line">
+                    {selected.comment}
+                  </p>
+
+                  {selected.owner_reply && (
+                    <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/[0.08] p-4 space-y-1.5">
+                      <div className="text-xs font-mono uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5" /> Response from Alfa Energy (Owner)
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+                        {selected.owner_reply}
+                      </p>
                     </div>
                   )}
-                  <div>
-                    <div className="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                      {selected.author_name}
-                      <GoogleGIcon className="h-4 w-4" />
-                    </div>
-                    <div className="text-xs text-slate-400">
-                      {[selected.relative_time, selected.author_meta]
-                        .filter(Boolean)
-                        .join(" • ")}
-                    </div>
+
+                  <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span className="text-slate-400">Verified Customer Feedback</span>
+                    <a
+                      href={summary.maps_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-amber-300 hover:underline inline-flex items-center gap-1"
+                    >
+                      View on Google <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  className="rounded-xl bg-white/10 p-2 text-slate-300 hover:bg-white/20 hover:text-white cursor-pointer"
-                  aria-label="Close review"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="flex items-center gap-1 text-amber-400">
-                  {Array.from({ length: selected.rating || 5 }).map((_, s) => (
-                    <Star key={s} className="h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                {selected.topic && (
-                  <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-0.5 font-mono text-[10px] uppercase text-emerald-300">
-                    {selected.topic}
-                  </span>
-                )}
-              </div>
-
-              <p className="text-sm sm:text-base text-slate-100 leading-relaxed whitespace-pre-line">
-                {selected.comment}
-              </p>
-
-              {selected.owner_reply && (
-                <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/[0.08] p-4 space-y-1.5">
-                  <div className="text-xs font-mono uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5" /> Response from Alfa Energy (Owner)
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">
-                    {selected.owner_reply}
-                  </p>
-                </div>
-              )}
-
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-slate-400">Verified Customer Feedback</span>
-                <a
-                  href={summary.maps_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-amber-300 hover:underline inline-flex items-center gap-1"
-                >
-                  View on Google <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

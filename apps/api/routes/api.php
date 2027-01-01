@@ -14,9 +14,11 @@ use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\CheckoutController;
+use App\Http\Controllers\Api\ClientLogoController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\GoogleReviewController;
 use App\Http\Controllers\Api\MetaCatalogFeedController;
+use App\Http\Controllers\Api\PartnerReviewController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\QuotationController;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +46,12 @@ Route::prefix('v1')->group(function () {
     // Verified Google Business Reviews & Public Google OAuth 2.0 Redirect Callback
     Route::get('/google-reviews', [GoogleReviewController::class, 'publicIndex']);
     Route::get('/admin/google-reviews/oauth/callback', [GoogleReviewController::class, 'oauthCallback'])->middleware('throttle:20,1');
+
+    // Business Partner & Vendor Endorsements (Admin-managed)
+    Route::get('/partner-reviews', [PartnerReviewController::class, 'publicIndex']);
+
+    // Clients & Institutions Powered by Alfa Logos (Admin-managed)
+    Route::get('/client-logos', [ClientLogoController::class, 'publicIndex']);
 
     // Contact Form (dispatches email to info@alfa.lk & logs inquiry)
     Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1');
@@ -156,6 +164,22 @@ Route::prefix('v1')->group(function () {
         Route::post('/google-reviews/sync-oauth', [GoogleReviewController::class, 'syncOAuth'])->middleware('staff:settings.manage');
         Route::post('/google-reviews/oauth/disconnect', [GoogleReviewController::class, 'disconnectOAuth'])->middleware('staff:settings.manage');
         Route::patch('/google-reviews/{id}/visibility', [GoogleReviewController::class, 'toggleVisibility'])->middleware('staff:settings.manage');
+
+        // Business Partner & Vendor Reviews (Admin-managed)
+        Route::get('/partner-reviews', [PartnerReviewController::class, 'adminIndex']);
+        Route::post('/partner-reviews', [PartnerReviewController::class, 'store'])->middleware('staff:settings.manage');
+        Route::put('/partner-reviews/{id}', [PartnerReviewController::class, 'update'])->middleware('staff:settings.manage');
+        Route::patch('/partner-reviews/{id}/visibility', [PartnerReviewController::class, 'toggleVisibility'])->middleware('staff:settings.manage');
+        Route::delete('/partner-reviews/{id}', [PartnerReviewController::class, 'destroy'])->middleware('staff:settings.manage');
+        Route::post('/partner-reviews/upload-logo', [PartnerReviewController::class, 'uploadLogo'])->middleware('staff:settings.manage');
+
+        // Clients & Institutions Powered by Alfa Logos (Admin-managed)
+        Route::get('/client-logos', [ClientLogoController::class, 'adminIndex']);
+        Route::post('/client-logos', [ClientLogoController::class, 'store'])->middleware('staff:settings.manage');
+        Route::put('/client-logos/{id}', [ClientLogoController::class, 'update'])->middleware('staff:settings.manage');
+        Route::patch('/client-logos/{id}/visibility', [ClientLogoController::class, 'toggleVisibility'])->middleware('staff:settings.manage');
+        Route::delete('/client-logos/{id}', [ClientLogoController::class, 'destroy'])->middleware('staff:settings.manage');
+        Route::post('/client-logos/upload', [ClientLogoController::class, 'upload'])->middleware('staff:settings.manage');
 
         // Settings, Hero Slides, Coupons, Categories, Staff, Audit Logs
         Route::get('/meta-feed', [MetaCatalogFeedController::class, 'adminOverview'])->middleware('staff:products.manage');

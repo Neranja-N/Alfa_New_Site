@@ -104,7 +104,7 @@ echo   [PASS] Storefront TypeScript clean.
 
 echo   Checking Admin Pro TypeScript...
 pushd "%ROOT%\apps\admin"
-call npx.cmd tsc --noEmit
+call npx.cmd tsc -b
 if errorlevel 1 (
     popd
     echo [ABORTED] Admin Pro TypeScript check failed. Fix errors before publishing.

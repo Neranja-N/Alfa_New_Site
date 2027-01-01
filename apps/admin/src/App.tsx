@@ -10,6 +10,8 @@ import {
   Mail,
   Share2,
   Star,
+  Building2,
+  Image as ImageIcon,
   ShieldCheck,
   LogOut,
   ExternalLink,
@@ -26,6 +28,8 @@ import { BlogPage } from "./pages/BlogPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { InquiriesPage } from "./pages/InquiriesPage";
 import { GoogleReviewsPage } from "./pages/GoogleReviewsPage";
+import { PartnerReviewsPage } from "./pages/PartnerReviewsPage";
+import { ClientLogosPage } from "./pages/ClientLogosPage";
 import { MetaCatalogPage } from "./pages/MetaCatalogPage";
 import { SettingsSecurityPage } from "./pages/SettingsSecurityPage";
 
@@ -132,6 +136,8 @@ export default function App() {
     { to: "/quotations", label: "Quotations", icon: FileText },
     { to: "/projects", label: "Projects Portfolio", icon: FolderKanban },
     { to: "/google-reviews", label: "Google Reviews", icon: Star },
+    { to: "/partner-reviews", label: "Partner Reviews", icon: Building2 },
+    { to: "/client-logos", label: "Client Logos", icon: ImageIcon },
     { to: "/inquiries", label: "Contact Inquiries", icon: Mail },
     { to: "/blog", label: "Blog CMS", icon: BookOpen },
     { to: "/settings", label: "Security & Config", icon: ShieldCheck },
@@ -227,6 +233,8 @@ export default function App() {
               <Route path="/quotations" element={<QuotationsPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/google-reviews" element={<GoogleReviewsPage />} />
+              <Route path="/partner-reviews" element={<PartnerReviewsPage />} />
+              <Route path="/client-logos" element={<ClientLogosPage />} />
               <Route path="/inquiries" element={<InquiriesPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/settings" element={<SettingsSecurityPage />} />

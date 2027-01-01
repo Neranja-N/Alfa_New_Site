@@ -61,7 +61,14 @@ export function Header() {
   useEffect(() => {
     apiFetch<{ categories: Category[] }>("/categories", { revalidate: 120 })
       .then((res) => {
-        const sorted = [...(res.categories || [])].sort((a, b) => {
+        const normalized = (res.categories || []).map((c) =>
+          c.slug === "vrla-battery" ||
+          c.name === "UPS & Deep Cycle Batteries" ||
+          c.name === "Storage Systems"
+            ? { ...c, name: "Battery Storage Systems" }
+            : c
+        );
+        const sorted = [...normalized].sort((a, b) => {
           const diff = (b.products_count ?? 0) - (a.products_count ?? 0);
           return diff !== 0 ? diff : a.name.localeCompare(b.name);
         });
