@@ -14,10 +14,11 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react
 import type { HeroSlide } from "@/types";
 
 interface SlideDesign {
-  mode: "cinema" | "studio";
+  mode: "cinema" | "studio" | "showcase";
   tabLabel: string;
   image?: string;
   alt?: string;
+  pills?: string[];
   studioWall: string;
   keyLight: string;
   accentHex: string;
@@ -54,14 +55,15 @@ const SLIDE_DESIGNS: SlideDesign[] = [
     accentHex: "#f2a21d",
   },
   {
-    mode: "studio",
+    mode: "showcase",
     tabLabel: "VRLA & Deep Cycle",
-    image: "/hero/alfa-vrla-batteries.webp",
-    alt: "Alfa Energy Tech Sealed VRLA & Deep Cycle Batteries",
+    image: "/hero/alfa-energy-storage-showcase.jpg?v=3",
+    alt: "Alfa Energy Storage Solutions — LiFePO4 Battery Modules & Deep Cycle VRLA Batteries",
+    pills: ["Lithium LiFePO4", "Deep Cycle VRLA"],
     studioWall:
-      "linear-gradient(115deg, #050a16 0%, #081926 40%, #0e2d3d 74%, #143f52 100%)",
+      "linear-gradient(115deg, #050a16 0%, #07161a 42%, #0c2624 76%, #10322b 100%)",
     keyLight:
-      "radial-gradient(ellipse 46% 60% at 72% 52%, rgba(255,255,255,0.24) 0%, rgba(52,211,153,0.16) 42%, transparent 74%)",
+      "radial-gradient(ellipse 46% 60% at 72% 52%, rgba(242,162,29,0.14) 0%, rgba(52,211,153,0.14) 44%, transparent 76%)",
     accentHex: "#34d399",
   },
 ];
@@ -209,6 +211,7 @@ function HeroSliderStage({ slides }: { slides: HeroSlide[] }) {
   const current = slides[safeIndex];
   const design = SLIDE_DESIGNS[safeIndex] || SLIDE_DESIGNS[1];
   const isCinema = design.mode === "cinema";
+  const isShowcase = design.mode === "showcase";
 
   return (
     <section
@@ -252,6 +255,41 @@ function HeroSliderStage({ slides }: { slides: HeroSlide[] }) {
                     style={{
                       background:
                         "linear-gradient(95deg, rgba(5,10,22,0.86) 0%, rgba(5,10,22,0.62) 38%, rgba(6,13,28,0.26) 72%, rgba(5,10,22,0.38) 100%)",
+                    }}
+                  />
+                </>
+              ) : isShowcase && design.image ? (
+                <>
+                  {/* Full-Bleed Architectural Energy Storage Showroom (Zero-Crop Right-Anchored 16:9 Stage) */}
+                  <div className="h-full w-full bg-[#050a16]" />
+                  <div className="hidden lg:block absolute inset-y-0 right-0 h-full aspect-[16/9]">
+                    <img
+                      src={design.image}
+                      alt={design.alt || current.title}
+                      className="h-full w-full object-cover object-center"
+                    />
+                    {/* Seamless Feathered Left-Edge Blend into Obsidian #050a16 */}
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, #050a16 0%, rgba(5,10,22,0.92) 14%, rgba(5,10,22,0.52) 28%, rgba(5,10,22,0.12) 40%, transparent 52%)",
+                      }}
+                    />
+                  </div>
+                  {/* Subtle Left Editorial Contrast & Top/Bottom Obsidian Vignette */}
+                  <div
+                    className="hidden lg:block absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(92deg, rgba(5,10,22,0.96) 0%, rgba(5,10,22,0.78) 28%, rgba(5,10,22,0.22) 44%, transparent 58%)",
+                    }}
+                  />
+                  <div
+                    className="hidden lg:block absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(5,10,22,0.42) 0%, transparent 20%, transparent 78%, rgba(5,10,22,0.86) 100%)",
                     }}
                   />
                 </>
@@ -330,6 +368,28 @@ function HeroSliderStage({ slides }: { slides: HeroSlide[] }) {
                     {current.subtitle || current.description}
                   </p>
 
+                  {design.pills && design.pills.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                      {design.pills.map((pill, pIdx) => (
+                        <span
+                          key={pill}
+                          className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-semibold tracking-wide backdrop-blur-md ${
+                            pIdx === 0
+                              ? "border-emerald-400/35 bg-emerald-500/12 text-emerald-200"
+                              : "border-amber-400/35 bg-amber-400/10 text-amber-200"
+                          }`}
+                        >
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              pIdx === 0 ? "bg-emerald-400" : "bg-amber-400"
+                            }`}
+                          />
+                          {pill}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {isCinema && current.description && (
                     <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed max-w-xl">
                       {current.description}
@@ -361,8 +421,8 @@ function HeroSliderStage({ slides }: { slides: HeroSlide[] }) {
               </AnimatePresence>
             </motion.div>
 
-            {/* RIGHT (Slides 2–4 ONLY): Grounded Architectural Studio Hardware Stage */}
-            {!isCinema && design.image && (
+            {/* RIGHT (Slides 2–3 Studio Stage) OR Mobile Framed Visual for Showcase Slide 4 */}
+            {!isCinema && !isShowcase && design.image && (
               <motion.div
                 style={{ y: prodScrollY, x: prodShiftX, translateY: prodShiftY }}
                 className="lg:col-span-7 flex flex-col items-center justify-end lg:justify-center will-change-transform"
@@ -386,6 +446,19 @@ function HeroSliderStage({ slides }: { slides: HeroSlide[] }) {
                   </motion.div>
                 </AnimatePresence>
               </motion.div>
+            )}
+
+            {isShowcase && design.image && (
+              <div className="lg:hidden w-full">
+                <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-[#050a16] shadow-[0_20px_45px_rgba(0,0,0,0.65)]">
+                  <img
+                    src={design.image}
+                    alt={design.alt || current.title}
+                    className="w-full aspect-[16/9] object-cover object-[72%_50%]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050a16]/55 via-transparent to-transparent" />
+                </div>
+              </div>
             )}
           </div>
         </div>
